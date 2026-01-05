@@ -1,4 +1,6 @@
 import DetailCard from "@/components/dashboad/DetailCard";
+import Subscriptions from "@/components/dashboad/Subscriptions";
+import UsersFromDifferentAreas from "@/components/dashboad/UsersFromDifferentAreas";
 import UsersSummary from "@/components/dashboad/UsersSummary";
 import { AdminLayout } from "@/components/layout";
 import HeadingButton from "@/components/ui/heading_button";
@@ -45,11 +47,13 @@ export default function Dashboard() {
       </div>
 
       {/* Grid for Last Three Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-2">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* First Grid Data  */}
         <div className="flex flex-col gap-5">
           <UsersSummary />
+          <Subscriptions />
         </div>
+        <UsersFromDifferentAreas />
       </div>
     </AdminLayout>
   );
