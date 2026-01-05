@@ -4,7 +4,7 @@ import SearchIcon from "@/icons/search-icon";
 export default function HeadingButton({ heading = "Dashboard" }) {
   return (
     <div className="w-full flex items-center justify-between">
-      <h2 className="app-text-secondary mt-4 md:mt-32 lg:mt-0 !font-[Poppins] !text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
+      <h2 className="app-text-secondary   lg:mt-0 !font-[Poppins] !text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
         {heading}
       </h2>
       <div className="flex items-center justify-center gap-2">

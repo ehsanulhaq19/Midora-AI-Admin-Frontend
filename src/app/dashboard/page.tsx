@@ -1,4 +1,5 @@
 import DetailCard from "@/components/dashboad/DetailCard";
+import UsersSummary from "@/components/dashboad/UsersSummary";
 import { AdminLayout } from "@/components/layout";
 import HeadingButton from "@/components/ui/heading_button";
 
@@ -26,7 +27,7 @@ export default function Dashboard() {
       </p>
 
       {/* Detail Cards */}
-      <div className="flex  flex-wrap items-start gap-6 ">
+      <div className="flex  flex-wrap items-start gap-6 mb-6 ">
         <DetailCard Title="Total Users" Value="10,000" Percentage="+5%" />
         <DetailCard
           Title="Active Users"
@@ -41,6 +42,14 @@ export default function Dashboard() {
           isSuccess={false}
         />
         <DetailCard Title="Subscriptions" Value="18,000" Percentage="+5%" />
+      </div>
+
+      {/* Grid for Last Three Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-2">
+        {/* First Grid Data  */}
+        <div className="flex flex-col gap-5">
+          <UsersSummary />
+        </div>
       </div>
     </AdminLayout>
   );
