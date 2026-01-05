@@ -236,25 +236,26 @@ export const AdminSidebar: React.FC = () => {
                 const liClass = item.id === "midora-products" ? "!mb-6" : "";
                 return (
                   <li key={item.id} className={liClass}>
-                    {isShrunk ? (
-                      <button
-                        type="button"
-                        className="w-full flex items-center justify-center p-3 rounded-lg transition-colors hover:bg-white/30 text-[#1F1740]"
-                        title={item.label}
-                      >
-                        <Icon width="24" height="24" />
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-colors hover:bg-white/30 text-[#1F1740]"
-                      >
-                        <Icon width="24" height="24" />
-                        <span className="text-base font-normal leading-[140%] font-[Poppins]">
-                          {item.label}
-                        </span>
-                      </button>
-                    )}
+                        {isShrunk ? (
+                          <Tooltip content={item.label} position="right">
+                            <button
+                              type="button"
+                              className="w-full flex items-center justify-center p-3 rounded-lg transition-colors hover:bg-white/30 text-[#1F1740]"
+                            >
+                              <Icon width="24" height="24" />
+                            </button>
+                          </Tooltip>
+                        ) : (
+                          <button
+                            type="button"
+                            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-colors hover:bg-white/30 text-[#1F1740]"
+                          >
+                            <Icon width="24" height="24" />
+                            <span className="text-base font-normal leading-[140%] font-[Poppins]">
+                              {item.label}
+                            </span>
+                          </button>
+                        )}
                   </li>
                 );
               })}

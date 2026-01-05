@@ -1,0 +1,104 @@
+import GreenLineSuccess from "@/icons/green-line-success";
+import InfoLineSuccess from "@/icons/info-line-success";
+
+export default function DetailCard({
+  Title = "Some Title",
+  Value = "10,000",
+  Percentage = "5.32%",
+  isSuccess = true,
+}) {
+  // Dynamic colors
+  const titleColor = isSuccess
+    ? "text-[var(--Color-Text-Text-Success,#30D5C8)]"
+    : "text-[var(--Color-Text-Text-Info,rgba(255,108,80,0.90))]";
+
+  const percentageBg = isSuccess
+    ? "bg-[var(--Color-Surface-Surface-Success,rgba(40,199,162,0.20))]"
+    : "bg-[var(--Color-Surface-Surface-Info,rgba(255,108,80,0.20))]";
+
+  const percentageText = isSuccess
+    ? "text-[var(--Color-Text-Text-Success,#30D5C8)]"
+    : "text-[var(--Color-Text-Text-Info,rgba(255,108,80,0.90))]";
+
+  return (
+    <div
+      className="
+        flex
+        p-6
+        flex-col
+        items-start
+        gap-4
+        flex-[1_0_0]
+        rounded-[28px]
+        bg-[color:var(--tokens-color-surface-surface-neutral)]
+        border-[1.5px]
+        border-[rgba(116,70,70,0.2)]
+      "
+    >
+      {/* Title */}
+      <p
+        className={`
+          overflow-hidden
+          text-ellipsis
+          text-[17px]
+          font-['Poppins']
+          font-medium
+          leading-[24px]
+          ${titleColor}
+        `}
+      >
+        {Title}
+      </p>
+
+      {/* Value + Chart */}
+      <div className="flex items-start self-stretch">
+        {/* Value + Percentage */}
+        <div className="flex flex-col items-start gap-1 flex-[1_0_0]">
+          {/* Value stays the same color */}
+          <p
+            className="
+              overflow-hidden
+              text-ellipsis
+              text-[34px]
+              font-['Plus_Jakarta_Sans']
+              font-bold
+              leading-[40px]
+              tracking-[-0.34px]
+              text-[var(--Color-Text-Text-Seconary,#1F1740)]
+            "
+          >
+            {Value}
+          </p>
+
+          {/* Percentage badge */}
+          <div
+            className={`
+              flex
+              p-1
+              items-center
+              justify-center
+              rounded-[16px]
+              ${percentageBg}
+            `}
+          >
+            <p
+              className={`
+                text-[13px]
+                font-['Plus_Jakarta_Sans']
+                font-semibold
+                leading-[16px]
+                ${percentageText}
+              `}
+            >
+              {Percentage}
+            </p>
+          </div>
+        </div>
+
+        {/* Chart */}
+        {isSuccess ? <GreenLineSuccess /> : <InfoLineSuccess />}
+
+      </div>
+    </div>
+  );
+}

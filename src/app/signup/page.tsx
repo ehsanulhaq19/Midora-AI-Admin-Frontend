@@ -11,6 +11,10 @@ export default function SignupPage() {
     router.push("/signup/forgot-password");
   };
 
+  const handleLoginClick = () => {
+    router.push("/dashboard");
+  };
+
   return (
     <div className="relative h-full w-auto bg-[color:var(--tokens-color-surface-surface-primary)]">
       <header className="relative top-[37px] left-[-2px] md:left-[44px] w-auto md:absolute h-[60px]">
@@ -51,7 +55,9 @@ export default function SignupPage() {
             >
               <CustomInput fullWidth placeholder="Username" />
               <CustomInput fullWidth type="password" placeholder="Password" />
-              <CustomButton fullWidth>Log In</CustomButton>
+              <CustomButton fullWidth onClick={handleLoginClick}>
+                Log In
+              </CustomButton>
               <div className="self-end">
                 <CustomButton
                   isAnchorTag

@@ -5,13 +5,20 @@ import CustomInput from "@/components/common/Input/CustomInput";
 
 export default function forgotPassword() {
   const router = useRouter();
- 
+
   const handleNewPasswordClick = () => {
     router.push("/signup/new-password");
   };
 
   return (
-    <div className="relative h-full w-auto bg-[color:var(--tokens-color-surface-surface-primary)]">
+    <div
+      className="relative h-full w-auto bg-cover bg-center"
+      style={{
+        backgroundImage: "url(/img/background-auth.png)",
+        backgroundColor: "rgba(255, 255, 255, 0.70)",
+        backdropFilter: "blur(10px)",
+      }}
+    >
       <header className="relative top-[37px] left-[-2px] md:left-[44px] w-auto md:absolute h-[60px]">
         <div className="max-w-7xl mx-auto ml-0">
           <div className="flex justify-center">
@@ -43,12 +50,14 @@ export default function forgotPassword() {
 
             <div
               className="flex w-full p-[24px] flex-col gap-[20px] items-center 
-        rounded-[24px] bg-white 
-        shadow-[ -6px_4px_33.2px_0_rgba(77,48,113,0.10) ]"
+        rounded-[24px]"
             >
               <CustomInput
                 fullWidth
                 placeholder="Write your registered email"
+                className="!bg-transparent border
+    border-[rgba(31,23,64,0.30)]
+    placeholder:text-[rgba(41,50,65,0.90)"
               />
               <CustomButton onClick={handleNewPasswordClick} fullWidth>
                 Send Email

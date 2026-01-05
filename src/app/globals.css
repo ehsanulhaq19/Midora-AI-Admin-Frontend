@@ -185,6 +185,17 @@
   --border-focus: var(--premitives-color-light-purple-1000);
   --border-error: #ef4444;
   --border-success: #10b981;
+
+  /* Admin Addons */
+  --Color-Text-Text-Success: #30d5c8; /* green text */
+  --Color-Text-Text-Info: rgba(255, 108, 80, 0.9); /* red/orange text */
+  --Color-Surface-Surface-Success: rgba(40, 199, 162, 0.2); /* green badge bg */
+  --Color-Surface-Surface-Info: rgba(
+    255,
+    108,
+    80,
+    0.2
+  ); /* red/orange badge bg */
 }
 
 /* Dark Mode CSS Variables - ChatGPT-inspired design */
