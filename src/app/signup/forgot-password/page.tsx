@@ -2,9 +2,11 @@
 import { useRouter } from "next/navigation";
 import CustomButton from "@/components/common/Button/CustomButton";
 import CustomInput from "@/components/common/Input/CustomInput";
+import { useTranslation } from '@/hooks/use-language'
 
 export default function forgotPassword() {
   const router = useRouter();
+  const { t } = useTranslation()
 
   const handleNewPasswordClick = () => {
     router.push("/signup/new-password");
@@ -45,7 +47,7 @@ export default function forgotPassword() {
         <div className="flex items-center justify-center">
           <div className="flex flex-col items-center justify-center gap-[36px] w-full max-w-[408px]">
             <h2 className="app-text-secondary lg:mt-0 text-center font-[Poppins] text-[36px] font-light leading-[36px] tracking-[-1.8px]">
-              Forgot Password
+              {t('signup.forgotPasswordTitle')}
             </h2>
 
             <div
@@ -54,13 +56,13 @@ export default function forgotPassword() {
             >
               <CustomInput
                 fullWidth
-                placeholder="Write your registered email"
+                placeholder={t('signup.emailPlaceholder')}
                 className="!bg-transparent border
     border-[rgba(31,23,64,0.30)]
     placeholder:text-[rgba(41,50,65,0.90)"
               />
               <CustomButton onClick={handleNewPasswordClick} fullWidth>
-                Send Email
+                {t('signup.sendEmail')}
               </CustomButton>
             </div>
 

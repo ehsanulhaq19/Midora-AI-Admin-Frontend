@@ -3,9 +3,11 @@ import CustomButton from "@/components/common/Button/CustomButton";
 import CustomInput from "@/components/common/Input/CustomInput";
 import { GroupWrapper } from "@/components/signup/group-wrapper";
 import { useRouter } from "next/navigation";
+import { useTranslation } from '@/hooks/use-language'
 
 export default function SignupPage() {
   const router = useRouter();
+  const { t } = useTranslation()
 
   const handleForgotPasswordClick = () => {
     router.push("/signup/forgot-password");
@@ -45,7 +47,7 @@ export default function SignupPage() {
         <div className="flex items-center justify-center">
           <div className="flex flex-col items-center justify-center gap-[36px] w-full max-w-[408px]">
             <h2 className="app-text-secondary mt-4 md:mt-32 lg:mt-0 text-center font-[Poppins] text-[36px] font-light leading-[36px] tracking-[-1.8px]">
-              Log In To Continue
+              {t('signup.loginTitle')}
             </h2>
 
             <div
@@ -53,10 +55,10 @@ export default function SignupPage() {
         rounded-[24px] bg-white 
         shadow-[ -6px_4px_33.2px_0_rgba(77,48,113,0.10) ]"
             >
-              <CustomInput fullWidth placeholder="Username" />
-              <CustomInput fullWidth type="password" placeholder="Password" />
+              <CustomInput fullWidth placeholder={t('signup.usernamePlaceholder')} />
+              <CustomInput fullWidth type="password" placeholder={t('signup.passwordPlaceholder')} />
               <CustomButton fullWidth onClick={handleLoginClick}>
-                Log In
+                {t('signup.loginButton')}
               </CustomButton>
               <div className="self-end">
                 <CustomButton
@@ -64,16 +66,16 @@ export default function SignupPage() {
                   className="cursor-pointer"
                   onClick={handleForgotPasswordClick}
                 >
-                  Forgot Password?
+                  {t('signup.forgotPassword')}
                 </CustomButton>
               </div>
             </div>
 
             <p className="mt-[4px] text-center text-[#A1A1A1] font-SF-Pro text-[14px] font-normal leading-normal">
-              By continuing, you acknowledge&nbsp;
+              {t('signup.byContinuing')}&nbsp;
               <span>our </span>
               <span className="text-[#2C1D3D] underline font-SF-Pro text-[14px] font-normal leading-normal">
-                Privacy Policy
+                {t('signup.privacyPolicy')}
               </span>
             </p>
           </div>

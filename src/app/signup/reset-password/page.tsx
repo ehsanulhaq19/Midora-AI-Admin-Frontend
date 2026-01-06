@@ -1,7 +1,9 @@
 import CustomButton from "@/components/common/Button/CustomButton";
 import CustomInput from "@/components/common/Input/CustomInput";
+import { useTranslation } from '@/hooks/use-language'
 
 export default function resetPassword() {
+  const { t } = useTranslation()
   return (
     <div
       className="relative h-full w-auto bg-cover bg-center"
@@ -37,7 +39,7 @@ export default function resetPassword() {
         <div className="flex items-center justify-center">
           <div className="flex flex-col items-center justify-center gap-[36px] w-full max-w-[408px]">
             <h2 className="app-text-secondary lg:mt-0 text-center font-[Poppins] text-[36px] font-light leading-[36px] tracking-[-1.8px]">
-              Reset Password
+              {t('signup.resetPasswordTitle')}
             </h2>
 
             <div
@@ -47,7 +49,7 @@ export default function resetPassword() {
               <CustomInput
                 fullWidth
                 type="password"
-                placeholder="Password"
+                placeholder={t('signup.passwordPlaceholder')}
                 className="!bg-transparent border
     border-[rgba(31,23,64,0.30)]
     placeholder:text-[rgba(41,50,65,0.90)"
@@ -55,12 +57,12 @@ export default function resetPassword() {
               <CustomInput
                 fullWidth
                 type="password"
-                placeholder="Confirm Password"
+                placeholder={t('signup.confirmPasswordPlaceholder')}
                 className="!bg-transparent border
     border-[rgba(31,23,64,0.30)]
     placeholder:text-[rgba(41,50,65,0.90)"
               />
-              <CustomButton fullWidth>Set Password</CustomButton>
+              <CustomButton fullWidth>{t('signup.setPasswordButton')}</CustomButton>
             </div>
 
             <p className="mt-[4px] text-center text-[#A1A1A1] font-SF-Pro text-[14px] font-normal leading-normal">
