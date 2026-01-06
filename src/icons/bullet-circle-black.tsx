@@ -3,6 +3,7 @@ import React from "react";
 const BulletCircleBlack: React.FC<React.SVGProps<SVGSVGElement>> = ({
   width = 5.015,
   height = 5.015,
+  fill = "#1F1740",
   ...props
 }) => (
   <svg
@@ -14,7 +15,7 @@ const BulletCircleBlack: React.FC<React.SVGProps<SVGSVGElement>> = ({
     {...props}
   >
     <g clip-path="url(#clip0_804_9952)">
-      <circle cx="2.50748" cy="2.50748" r="2.50748" fill="#1F1740" />
+      <circle cx="2.50748" cy="2.50748" r="2.50748" fill={fill} />
     </g>
   </svg>
 );

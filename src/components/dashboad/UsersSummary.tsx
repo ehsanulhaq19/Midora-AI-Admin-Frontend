@@ -1,8 +1,6 @@
-import LinePurple from "@/icons/line-purple";
+// Responsive segmented bar replaces many SVG ticks
 import { CustomSelect } from "../common/Input/CustomSelect";
-import LineGreen from "@/icons/line-green";
-import LineYellow from "@/icons/line-yellow";
-import LineBlue from "@/icons/line-blue";
+// removed individual line imports
 import UsersCard from "./UsersSummaryCard";
 
 export default function UsersSummary({
@@ -73,18 +71,34 @@ export default function UsersSummary({
         </div>
       </div>
 
-      <div className="flex overflow-x-hidden  gap-4">
-        <div className="flex gap-3">
-          <LinePurple className=" flex-shrink-0 rotate-90" />
-        </div>
-        <div className="flex gap-3">
-          <LineGreen className=" flex-shrink-0 rotate-90" />
-        </div>
-        <div className="flex gap-3">
-          <LineYellow className=" flex-shrink-0 rotate-90" />
-        </div>
-        <div className="flex gap-3">
-          <LineBlue className=" flex-shrink-0 rotate-90" />
+      {/* Responsive segmented bar using repeating-linear-gradient per segment */}
+      <div className="w-full">
+        <div className="h-[5px] rounded-full overflow-hidden">
+          <div className="flex w-full h-full gap-2 items-center">
+            {[
+              { color: 'var(--premitives-color-light-purple-1000, #6b4392)', w: 28 },
+              { color: 'var(--Color-Surface-Surface-Success)', w: 24 },
+              { color: 'var(--Color-Border-Border-Info)', w: 14 },
+              { color: 'var(--Color-Text-Text-Seconary, #1f17407b)', w: 34 },
+            ].map((s, i) => (
+              <div
+                key={i}
+                style={{ flex: s.w }}
+                className="h-full rounded-sm"
+                aria-hidden
+                title={`segment-${i}`}
+              >
+                <div
+                  className="h-full w-full rounded-sm"
+                  style={{
+                    backgroundImage: `repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 6px, rgba(255,255,255,0) 6px 12px), linear-gradient(${s.color}, ${s.color})`,
+                    backgroundSize: 'auto',
+                    backgroundRepeat: 'repeat',
+                  }}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

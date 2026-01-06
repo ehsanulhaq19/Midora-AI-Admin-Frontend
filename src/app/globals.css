@@ -2,7 +2,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap");
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -191,13 +191,19 @@
   /* Admin Addons */
   --Color-Text-Text-Success: #30d5c8; /* green text */
   --Color-Text-Text-Info: rgba(255, 108, 80, 0.9); /* red/orange text */
-  --Color-Surface-Surface-Success: rgba(40, 199, 162, 0.2); /* green badge bg */
+  --Color-Border-Border-Info: #ff6c504d; /* red/orange text */
+  --Color-Text-Text-Warning: #f40;
+
+  --Color-Text-Text-Seconary: #1f1740; /* secondary text (used in dashboard) */
+  --Color-Surface-Surface-Success: #28c7a233;
+  --Color-Surface-Surface-Error: #ff44004d;
   --Color-Surface-Surface-Info: rgba(
     255,
     108,
     80,
     0.2
   ); /* red/orange badge bg */
+  --Color-Surface-Surface-Primary: #ffffff; /* primary surface for admin cards */
 }
 
 /* Dark Mode CSS Variables - ChatGPT-inspired design */
@@ -460,6 +466,71 @@ html[data-theme="dark"] body {
 }
 
 @layer components {
+  /* ===== Table (TanStack) ===== */
+  .table-root {
+    border-collapse: collapse;
+    border-spacing: 0;
+    width: 100%;
+    table-layout: fixed; /* enable ellipsis */
+  }
+
+  .table-content-styles {
+    overflow: hidden;
+    color: #281d1b;
+
+    text-overflow: ellipsis;
+    font-family: "Public Sans";
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px; /* 133.333% */
+    letter-spacing: -0.075px;
+  }
+
+  .table-header-cell {
+    overflow: hidden;
+    color: #281d1b;
+    text-overflow: ellipsis;
+    font-family: Poppins, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 140%; /* 22.4px */
+    letter-spacing: -0.8px;
+    white-space: nowrap;
+  }
+
+  .table-body-cell {
+    overflow: hidden;
+    color: #281d1b;
+    text-overflow: ellipsis;
+    font-family: "Public Sans", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px; /* 133.333% */
+    letter-spacing: -0.075px;
+    white-space: nowrap;
+    background: transparent; /* remove white cell backgrounds */
+  }
+
+  .table-header-row {
+    background: transparent;
+  }
+
+  .table-row {
+    background: transparent; /* no white row background */
+  }
+
+  .table-cell-pad {
+    padding: 12px 0; /* vertical padding only; horizontal gaps handled separately */
+  }
+
+  /* Insert 8px horizontal gap between adjacent columns while keeping the first column flush */
+  .table-root th + th,
+  .table-root td + td {
+    padding-left: 8px;
+  }
   /* ===== APP FONT SIZE CLASSES ===== */
   .app-text-xs {
     font-size: 10px;

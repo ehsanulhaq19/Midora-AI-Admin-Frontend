@@ -64,7 +64,7 @@ export default function AgeMetricsChart() {
             {AGE_DATA.map((item, index) => (
               <div key={index} className="flex flex-col items-start">
                 <div className="flex items-center gap-2">
-                  <BulletCircleBlack className="w-3 h-3" />
+                  <BulletCircleBlack className="w-[6px] h-[6px] " />
                   <p className="text-[#1F1740] font-Inter text-[12px] font-medium leading-normal">
                     {item.value}
                   </p>
@@ -79,12 +79,12 @@ export default function AgeMetricsChart() {
       </div>
 
       <div className="w-full flex items-center justify-center mt-6">
-          <div className="w-[300px] h-[300px] pt-2">
+          <div className="w-[260px] h-[260px] pt-2">
             <ReactApexChart
               options={options}
               series={series}
               type="donut"
-              height={300}
+              height={240}
             />
           </div>
       </div>
