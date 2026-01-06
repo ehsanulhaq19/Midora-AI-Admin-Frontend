@@ -85,7 +85,7 @@ export default function CustomTable({
       </div>
 
       <div className="w-full overflow-x-auto">
-        <table className="table-root">
+        <table className="table-root  min-w-max">
           <thead>
             {table.getHeaderGroups().map((headerGroup) => (
               <tr

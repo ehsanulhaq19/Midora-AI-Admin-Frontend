@@ -49,20 +49,33 @@ export default function AgeMetricsChart() {
         },
       },
     },
-    // make the last slice a solid grey so it displays fully
     colors: ["#0B8AF6", "#3BC29B", "#FFEA00", "#9ea3aa"],
     stroke: { colors: ["transparent"] },
+    // Let the chart size itself to its container. Use Tailwind to make
+    // the container responsive instead of forcing a chart width here.
     responsive: [
       {
         breakpoint: 640,
-        options: { chart: { width: 150 } },
+        options: {
+          plotOptions: {
+            pie: {
+              donut: { size: "70%" },
+            },
+          },
+          // reduce the data label font size on small screens
+          dataLabels: {
+            style: {
+              fontSize: "9px",
+            },
+          },
+        },
       },
     ],
   };
 
   return (
     <div className="p-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row items-center justify-between">
         <p className="text-[#1F1740] font-Inter text-[15px] font-medium leading-normal whitespace-nowrap mb-4">
             {t('dashboard.age.title')}
           </p>
@@ -87,14 +100,16 @@ export default function AgeMetricsChart() {
       </div>
 
       <div className="w-full flex items-center justify-center mt-6">
-          <div className="w-[260px] h-[260px] pt-2">
-            <ReactApexChart
-              options={options}
-              series={series}
-              type="donut"
-              height={240}
-            />
-          </div>
+        {/* responsive container: smaller on mobile, fixed on larger screens */}
+        <div className="w-60 h-60 sm:w-[260px] sm:h-[260px] pt-2">
+          <ReactApexChart
+            options={options}
+            series={series}
+            type="donut"
+            width="100%"
+            height="100%"
+          />
+        </div>
       </div>
     </div>
   );

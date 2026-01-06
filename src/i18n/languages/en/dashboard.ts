@@ -5,7 +5,7 @@
 export const dashboard = {
   totalUsers: 'Total Users',
   last7days: 'Last 7 days',
-  newUpcomingUsers: 'New Upcoming Users',
+  newUpcomingUsers: 'New Users',
   activeUsers: 'Active Users',
   inactiveUsers: 'Inactive Users',
   abusiveUsers: 'Abusive Users',
