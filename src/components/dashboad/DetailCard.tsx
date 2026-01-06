@@ -4,9 +4,10 @@ import InfoLineSuccess from "@/icons/info-line-success";
 export default function DetailCard({
   Title = "Some Title",
   Value = "10,000",
-  Percentage = "5.32%",
-  isSuccess = true,
+  Percentage = "+5.32%",
 }) {
+  // Determine success based on first character of Percentage
+  const isSuccess = Percentage.trim().startsWith("+");
   // Dynamic colors
   const titleColor = isSuccess
     ? "text-[var(--Color-Text-Text-Success,#30D5C8)]"
@@ -97,7 +98,6 @@ export default function DetailCard({
 
         {/* Chart */}
         {isSuccess ? <GreenLineSuccess /> : <InfoLineSuccess />}
-
       </div>
     </div>
   );

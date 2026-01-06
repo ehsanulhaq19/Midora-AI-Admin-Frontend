@@ -24,7 +24,7 @@ export default function CountryProgressBar({
       </div>
 
       {/* Progress bar */}
-      <div className="w-[311px] h-[6px] rounded-full bg-[rgba(107,67,146,0.15)] overflow-hidden">
+      <div className="w-full h-[6px] rounded-full bg-[rgba(107,67,146,0.15)] overflow-hidden">
         <div className="h-full rounded-full bg-[var(--premitives-color-brand-purple-1000)]" style={{ width: `${progress}%` }} />
       </div>
 

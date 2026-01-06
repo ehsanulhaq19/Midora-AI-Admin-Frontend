@@ -200,14 +200,12 @@ export default function Dashboard() {
         <DetailCard
           Title="Active Users"
           Value="12,000"
-          Percentage="+5%"
-          isSuccess={false}
+          Percentage="-5%"
         />
         <DetailCard
           Title="Total Queries"
           Value="11,000"
-          Percentage="+5%"
-          isSuccess={false}
+          Percentage="-5%"
         />
         <DetailCard Title="Subscriptions" Value="18,000" Percentage="+5%" />
       </div>
