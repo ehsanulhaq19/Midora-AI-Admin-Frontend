@@ -1,5 +1,6 @@
 "use client";
 import { CustomSelect } from "../common/Input/CustomSelect";
+import { useTranslation } from '@/hooks/use-language'
 import dynamic from "next/dynamic";
 import { ApexOptions } from "apexcharts";
 
@@ -8,6 +9,7 @@ const ReactApexChart = dynamic(() => import("react-apexcharts"), {
 });
 
 export default function Subscriptions() {
+  const { t } = useTranslation()
   // Dummy data shaped to your reference
   const categories = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const data = [5500, 6200, 7800, 6000, 4800, 3600, 3200];
@@ -125,10 +127,10 @@ export default function Subscriptions() {
       <div className="flex flex-col justify-center items-start gap-[8.358px]">
         <div className="flex w-full justify-between items-start">
           <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[14px] font-normal leading-[15.045px] tracking-[-0.418px]">
-            Subscriptions
+            {t('dashboard.subscriptions')}
           </p>
           <p className="self-start">
-            <CustomSelect options={[{ value: "last7days", label: "Last 7 days" }]} />
+            <CustomSelect options={[{ value: "last7days", label: t('dashboard.last7days') }]} />
           </p>
         </div>
       </div>

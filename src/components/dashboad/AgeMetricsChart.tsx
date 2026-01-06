@@ -2,21 +2,29 @@
 import dynamic from "next/dynamic";
 import { ApexOptions } from "apexcharts";
 import BulletCircleBlack from "@/icons/bullet-circle-black";
+import { tArray } from '@/i18n'
 
 const ReactApexChart = dynamic(() => import("react-apexcharts"), {
   ssr: false,
 });
 
-const AGE_DATA = [
+const AGE_DATA_DEFAULT = [
   { value: "55%", label: "20–25 years" },
   { value: "17%", label: "26–30 years" },
   { value: "8%", label: "31–40 years" },
   { value: "20%", label: "41–50 years" },
 ];
 
+import { useTranslation } from '@/hooks/use-language'
+
 export default function AgeMetricsChart() {
+  const { t } = useTranslation()
   const series = [55, 17, 8, 20];
-  const labels = AGE_DATA.map((d) => d.label);
+  // Use translations for labels if present, otherwise fall back to defaults
+  const labelsFromI18n = tArray('dashboard.age.labels')
+  const labels = Array.isArray(labelsFromI18n) && labelsFromI18n.length ? labelsFromI18n : AGE_DATA_DEFAULT.map((d) => d.label);
+
+  const displayItems = labels.map((label, i) => ({ label, value: `${series[i]}%` }))
 
   const options: ApexOptions = {
     chart: { type: "donut", toolbar: { show: false } },
@@ -56,12 +64,12 @@ export default function AgeMetricsChart() {
     <div className="p-6">
       <div className="flex items-center justify-between">
         <p className="text-[#1F1740] font-Inter text-[15px] font-medium leading-normal whitespace-nowrap mb-4">
-          Age Metrics
-        </p>
+            {t('dashboard.age.title')}
+          </p>
 
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-6">
-            {AGE_DATA.map((item, index) => (
+            {displayItems.map((item, index) => (
               <div key={index} className="flex flex-col items-start">
                 <div className="flex items-center gap-2">
                   <BulletCircleBlack className="w-[6px] h-[6px] " />

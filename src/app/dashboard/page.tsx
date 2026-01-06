@@ -8,6 +8,7 @@ import { AdminLayout } from "@/components/layout";
 import HeadingButton from "@/components/ui/heading_button";
 import BulletCircleBlack from "@/icons/bullet-circle-black";
 import ActionsMenu from "@/components/common/ActionsMenu";
+import { useTranslation } from '@/hooks/use-language'
 
 // Dummy data for the table
 const dummyData = [
@@ -63,9 +64,12 @@ const dummyData = [
   },
 ];
 
-const columns = [
+export default function Dashboard() {
+  const { t } = useTranslation()
+
+  const columns = [
   {
-    header: "Name",
+    header: t('dashboard.columns.name'),
     accessorKey: "name",
     cell: (info: any) => (
       <div className="flex items-start gap-2">
@@ -88,28 +92,28 @@ const columns = [
     ),
   },
   {
-    header: "Subscription",
+    header: t('dashboard.columns.subscription'),
     accessorKey: "subscription",
     cell: (info: any) => (
       <p className="table-content-styles">{info.getValue()}</p>
     ),
   },
   {
-    header: "Active Since",
+    header: t('dashboard.columns.activeSince'),
     accessorKey: "activeSince",
     cell: (info: any) => {
       return <span className={`table-content-styles`}>{info.getValue()}</span>;
     },
   },
   {
-    header: "Queries Consumed",
+    header: t('dashboard.columns.queriesConsumed'),
     accessorKey: "queriesConsumed",
     cell: (info: any) => {
       return <span className={`table-content-styles`}>{info.getValue()}</span>;
     },
   },
   {
-    header: "Status",
+    header: t('dashboard.columns.status'),
     accessorKey: "status",
     cell: (info: any) => {
       let colorClass = "";
@@ -146,7 +150,7 @@ const columns = [
     },
   },
   {
-    header: "Actions",
+    header: t('dashboard.columns.actions'),
     accessorKey: "actions",
     cell: (info: any) => {
       return (
@@ -156,11 +160,11 @@ const columns = [
             align="right"
             actions={[
               {
-                label: "Edit",
+                label: t('common.edit'),
                 onClick: () => console.log("Edit", info.row.original),
               },
               {
-                label: "Delete",
+                label: t('common.delete'),
                 onClick: () => console.log("Delete", info.row.original),
               },
             ]}
@@ -170,8 +174,6 @@ const columns = [
     },
   },
 ];
-
-export default function Dashboard() {
   return (
     <AdminLayout>
       {/* Your page content here */}
@@ -191,23 +193,23 @@ export default function Dashboard() {
     tracking-[-1px]
   "
       >
-        Key Metrics
+        {t('dashboard.keyMetrics')}
       </p>
 
       {/* Detail Cards */}
       <div className="flex  flex-wrap items-start gap-6 mb-6 ">
-        <DetailCard Title="Total Users" Value="10,000" Percentage="+5%" />
+        <DetailCard Title={t('dashboard.totalUsers')} Value="10,000" Percentage="+5%" />
         <DetailCard
-          Title="Active Users"
+          Title={t('dashboard.activeUsers')}
           Value="12,000"
           Percentage="-5%"
         />
         <DetailCard
-          Title="Total Queries"
+          Title={t('dashboard.totalQueries')}
           Value="11,000"
           Percentage="-5%"
         />
-        <DetailCard Title="Subscriptions" Value="18,000" Percentage="+5%" />
+        <DetailCard Title={t('dashboard.subscriptions')} Value="18,000" Percentage="+5%" />
       </div>
 
       {/* Grid for Last Three Cards */}
@@ -221,7 +223,7 @@ export default function Dashboard() {
       </div>
 
       {/* Table */}
-      <CustomTable tableName="New Users" columns={columns} data={dummyData} />
+      <CustomTable tableName={t('dashboard.newUpcomingUsers')} columns={columns} data={dummyData} />
     </AdminLayout>
-  );
+  )
 }

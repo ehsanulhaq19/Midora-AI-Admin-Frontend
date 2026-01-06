@@ -1,5 +1,6 @@
 // Responsive segmented bar replaces many SVG ticks
 import { CustomSelect } from "../common/Input/CustomSelect";
+import { useTranslation } from '@/hooks/use-language'
 // removed individual line imports
 import UsersCard from "./UsersSummaryCard";
 
@@ -8,6 +9,7 @@ export default function UsersSummary({
   Percentage = "+3.4%",
   isSuccess = true,
 }) {
+  const { t } = useTranslation()
   const percentageBg = isSuccess
     ? "bg-[var(--Color-Surface-Surface-Success,rgba(40,199,162,0.20))]"
     : "bg-[var(--Color-Surface-Surface-Info,rgba(255,108,80,0.20))]";
@@ -23,11 +25,11 @@ export default function UsersSummary({
         {/* Total Users + Last 7 days Container */}
         <div className="flex w-full justify-between items-start">
           <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[14px] font-normal leading-[15.045px] tracking-[-0.418px]">
-            Total Users
+            {t('dashboard.totalUsers')}
           </p>
           <p className="self-start">
             <CustomSelect
-              options={[{ value: "last7days", label: "Last 7 days" }]}
+              options={[{ value: "last7days", label: t('dashboard.last7days') }]}
             />
           </p>
         </div>
@@ -105,25 +107,25 @@ export default function UsersSummary({
       {/* Users Card */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-[10.87px]">
         <UsersCard
-          Title="New Upcoming Users"
+          Title={t('dashboard.newUpcomingUsers')}
           Value="1,1K"
           Percentage="+3.4%"
           BulletColor="Purple"
         />
         <UsersCard
-          Title="Active Users"
+          Title={t('dashboard.activeUsers')}
           Value="2,3K"
           Percentage="+11.4%"
           BulletColor="Green"
         />
         <UsersCard
-          Title="Inactive Users"
+          Title={t('dashboard.inactiveUsers')}
           Value="1,1K"
           Percentage="+3.4%"
           BulletColor="Yellow"
         />
         <UsersCard
-          Title="Abusive Users"
+          Title={t('dashboard.abusiveUsers')}
           Value="1,6K"
           Percentage="+7.0%"
           BulletColor="Black"
