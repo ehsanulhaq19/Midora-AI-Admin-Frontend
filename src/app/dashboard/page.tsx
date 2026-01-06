@@ -150,18 +150,18 @@ const columns = [
     accessorKey: "actions",
     cell: (info: any) => {
       return (
-        <div className="flex items-start">
+        <div className="flex items-start justify-start">
           <ActionsMenu
             className="overflow-hidden truncate text-[#281D1B] text-[15px] leading-[20px] font-normal"
             align="right"
             actions={[
               {
-                label: "Add",
-                onClick: () => console.log("Add", info.row.original),
-              },
-              {
                 label: "Edit",
                 onClick: () => console.log("Edit", info.row.original),
+              },
+              {
+                label: "Delete",
+                onClick: () => console.log("Delete", info.row.original),
               },
             ]}
           />

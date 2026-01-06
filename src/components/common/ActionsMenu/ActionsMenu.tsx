@@ -67,7 +67,7 @@ export default function ActionsMenu({
       ref={containerRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative inline-block ${className}`}
+      className={`relative inline-block  ${className}`}
     >
       <button
         type="button"

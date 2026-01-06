@@ -66,6 +66,15 @@ export default function CustomTable({
     getCoreRowModel: getCoreRowModel(),
   });
 
+  const headerCount = table.getHeaderGroups()[0]?.headers.length ?? 0;
+
+  const gridTemplateColumns =
+    headerCount > 2
+      ? `220px repeat(${Math.max(0, headerCount - 2)}, 1fr) 120px`
+      : headerCount === 2
+      ? "1fr 120px"
+      : "1fr";
+
   return (
     <div className={`p-6 bg-[color:var(--tokens-color-surface-surface-neutral)] rounded-2xl ${className ?? ""}`}>
       <div className="flex w-full items-start justify-between mb-4">
@@ -79,9 +88,22 @@ export default function CustomTable({
         <table className="table-root">
           <thead>
             {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className="table-header-row">
-                {headerGroup.headers.map((header) => (
-                  <th key={header.id} className="table-header-cell table-cell-pad text-left">
+              <tr
+                key={headerGroup.id}
+                className="table-header-row"
+                style={{ display: "grid", gridTemplateColumns, gap: "8px", alignItems: "center" }}
+              >
+                {headerGroup.headers.map((header, idx) => (
+                  <th
+                    key={header.id}
+                    className="table-header-cell table-cell-pad text-left"
+                    style={{
+                      display: "block",
+                      ...(idx === headerCount - 1
+                        ? { justifySelf: "start", textAlign: "left", paddingLeft: 16 }
+                        : {}),
+                    }}
+                  >
                     {header.isPlaceholder ? null : (
                       <span className="truncate block" title={String(header.column.columnDef.header ?? "")}>
                         {flexRender(header.column.columnDef.header, header.getContext())}
@@ -94,9 +116,17 @@ export default function CustomTable({
           </thead>
           <tbody>
             {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="table-row">
-                {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className="table-body-cell table-cell-pad">
+              <tr key={row.id} className="table-row" style={{ display: "grid", gridTemplateColumns, gap: "8px", alignItems: "center" }}>
+                {row.getVisibleCells().map((cell, idx) => (
+                  <td
+                    key={cell.id}
+                    className="table-body-cell table-cell-pad"
+                    // Left-align the action trigger but offset it by the same left padding
+                    style={{
+                      display: "block",
+                      ...(idx === headerCount - 1 ? { justifySelf: "start", textAlign: "left", paddingLeft: 16 } : {}),
+                    }}
+                  >
                     <span className="truncate block" title={String(cell.getValue() ?? "")}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </span>
