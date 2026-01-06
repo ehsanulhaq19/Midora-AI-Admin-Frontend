@@ -1,3 +1,4 @@
+import AgeMetricsChart from "./AgeMetricsChart";
 import UsersByCountry from "./UsersByCountry";
 
 export default function UsersFromDifferentAreas() {
@@ -21,6 +22,7 @@ export default function UsersFromDifferentAreas() {
 
       {/* Users By Country */}
       <UsersByCountry />
+      <AgeMetricsChart />
     </div>
   );
 }

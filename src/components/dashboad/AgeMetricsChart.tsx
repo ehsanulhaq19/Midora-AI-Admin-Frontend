@@ -1,0 +1,93 @@
+"use client";
+import dynamic from "next/dynamic";
+import { ApexOptions } from "apexcharts";
+import BulletCircleBlack from "@/icons/bullet-circle-black";
+
+const ReactApexChart = dynamic(() => import("react-apexcharts"), {
+  ssr: false,
+});
+
+const AGE_DATA = [
+  { value: "55%", label: "20–25 years" },
+  { value: "17%", label: "26–30 years" },
+  { value: "8%", label: "31–40 years" },
+  { value: "20%", label: "41–50 years" },
+];
+
+export default function AgeMetricsChart() {
+  const series = [55, 17, 8, 20];
+  const labels = AGE_DATA.map((d) => d.label);
+
+  const options: ApexOptions = {
+    chart: { type: "donut", toolbar: { show: false } },
+    labels,
+    legend: { show: false },
+    dataLabels: {
+      enabled: true,
+      offsetY: 0,
+      style: {
+        colors: ["#FFF"],
+        fontFamily: "Inter",
+        fontSize: "12px",
+        fontWeight: 400,
+      },
+      textAnchor: "middle",
+      dropShadow: { enabled: false },
+    },
+    plotOptions: {
+      pie: {
+        donut: {
+          size: "60%",
+        },
+      },
+    },
+    // make the last slice a solid grey so it displays fully
+    colors: ["#0B8AF6", "#3BC29B", "#FFEA00", "#9ea3aa"],
+    stroke: { colors: ["transparent"] },
+    responsive: [
+      {
+        breakpoint: 640,
+        options: { chart: { width: 150 } },
+      },
+    ],
+  };
+
+  return (
+    <div className="p-6">
+      <div className="flex items-center justify-between">
+        <p className="text-[#1F1740] font-Inter text-[15px] font-medium leading-normal whitespace-nowrap mb-4">
+          Age Metrics
+        </p>
+
+        <div className="flex items-center gap-6">
+          <div className="flex items-center gap-6">
+            {AGE_DATA.map((item, index) => (
+              <div key={index} className="flex flex-col items-start">
+                <div className="flex items-center gap-2">
+                  <BulletCircleBlack className="w-3 h-3" />
+                  <p className="text-[#1F1740] font-Inter text-[12px] font-medium leading-normal">
+                    {item.value}
+                  </p>
+                </div>
+                <p className="text-[#1F1740] font-Inter text-[10px] font-normal leading-normal">
+                  {item.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="w-full flex items-center justify-center mt-6">
+          <div className="w-[300px] h-[300px] pt-2">
+            <ReactApexChart
+              options={options}
+              series={series}
+              type="donut"
+              height={300}
+            />
+          </div>
+      </div>
+    </div>
+  );
+}
