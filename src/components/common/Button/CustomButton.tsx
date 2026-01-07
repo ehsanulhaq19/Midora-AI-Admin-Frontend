@@ -3,6 +3,7 @@ import React from "react";
 interface CustomButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
+  isLoading?: boolean;
   variant?: "primary" | "secondary" | "outline";
   fullWidth?: boolean;
   isAnchorTag?: boolean; // new prop
@@ -13,6 +14,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   variant = "primary",
   fullWidth = false,
   isAnchorTag = false,
+  isLoading = false,
   className = "",
   ...props
 }) => {
@@ -26,6 +28,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
           text-[14px]
           font-[510]
           leading-normal
+          ${isLoading ? "opacity-50 cursor-not-allowed" : ""}
           ${className}
         `}
         {...props}

@@ -31,8 +31,8 @@ export const AuthGuard: React.FC<AuthGuardProps> = ({
       
       if (!isAuthenticated && !hasValidTokens) {
         const currentPath = window.location.pathname
-        const signupUrl = `/signup${currentPath !== '/signup' ? `?returnUrl=${encodeURIComponent(currentPath)}` : ''}`
-        router.push(signupUrl)
+        const loginUrl = `/login${currentPath !== '/login' ? `?returnUrl=${encodeURIComponent(currentPath)}` : ''}`
+        router.push(loginUrl)
       }
     }
   }, [isAuthenticated, isLoading, router])

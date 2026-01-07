@@ -24,6 +24,25 @@ export default function AgeMetricsChart() {
   const labelsFromI18n = tArray('dashboard.age.labels')
   const labels = Array.isArray(labelsFromI18n) && labelsFromI18n.length ? labelsFromI18n : AGE_DATA_DEFAULT.map((d) => d.label);
 
+  // define slice colors separately so we can compute per-slice dataLabel colors
+  const sliceColors = ["#0B8AF6", "#FFEA00", "#3BC29B",  "#ffffff"];
+
+  function isLightHex(hex: string) {
+    const c = hex.replace('#', '');
+    const r = parseInt(c.substring(0, 2), 16);
+    const g = parseInt(c.substring(2, 4), 16);
+    const b = parseInt(c.substring(4, 6), 16);
+    const brightness = r * 0.299 + g * 0.587 + b * 0.114;
+    return brightness > 200;
+  }
+
+  let dataLabelColors = sliceColors.map((c) => (isLightHex(c) ? '#333' : '#FFFFFF'));
+  dataLabelColors = dataLabelColors.map((col, idx) => {
+    const hex = (sliceColors[idx] || '').toLowerCase();
+    if (hex === '#ffea00') return '#FFFFFF';
+    return col;
+  });
+
   const displayItems = labels.map((label, i) => ({ label, value: `${series[i]}%` }))
 
   const options: ApexOptions = {
@@ -34,7 +53,7 @@ export default function AgeMetricsChart() {
       enabled: true,
       offsetY: 0,
       style: {
-        colors: ["#FFF"],
+        colors: dataLabelColors,
         fontFamily: "Inter",
         fontSize: "12px",
         fontWeight: 400,
@@ -49,8 +68,14 @@ export default function AgeMetricsChart() {
         },
       },
     },
-    colors: ["#0B8AF6", "#3BC29B", "#FFEA00", "#9ea3aa"],
+    colors: sliceColors,
     stroke: { colors: ["transparent"] },
+    tooltip: {
+      enabled: true,
+      theme: 'light',
+      style: { fontFamily: 'Inter', fontSize: '12px' },
+      y: { formatter: (val) => String(val) + '%' },
+    },
     // Let the chart size itself to its container. Use Tailwind to make
     // the container responsive instead of forcing a chart width here.
     responsive: [

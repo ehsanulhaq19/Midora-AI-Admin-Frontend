@@ -8,7 +8,7 @@ interface ProtectAllPagesProps {
   children: React.ReactNode
 }
 
-const publicPrefixes = ['/signup']
+const publicPrefixes = ['/login']
 
 const ProtectAllPages: React.FC<ProtectAllPagesProps> = ({ children }) => {
   const pathname = usePathname() || '/'

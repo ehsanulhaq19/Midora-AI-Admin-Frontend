@@ -1,6 +1,6 @@
 // Responsive segmented bar replaces many SVG ticks
 import { CustomSelect } from "../common/Input/CustomSelect";
-import { useTranslation } from '@/hooks/use-language'
+import { useTranslation } from "@/hooks/use-language";
 // removed individual line imports
 import UsersCard from "./UsersSummaryCard";
 
@@ -9,7 +9,7 @@ export default function UsersSummary({
   Percentage = "+3.4%",
   isSuccess = true,
 }) {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
   const percentageBg = isSuccess
     ? "bg-[var(--Color-Surface-Surface-Success,rgba(40,199,162,0.20))]"
     : "bg-[var(--Color-Surface-Surface-Info,rgba(255,108,80,0.20))]";
@@ -25,11 +25,13 @@ export default function UsersSummary({
         {/* Total Users + Last 7 days Container */}
         <div className="flex w-full justify-between items-start">
           <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[14px] font-normal leading-[15.045px] tracking-[-0.418px]">
-            {t('dashboard.totalUsers')}
+            {t("dashboard.totalUsers")}
           </p>
           <p className="self-start">
             <CustomSelect
-              options={[{ value: "last7days", label: t('dashboard.last7days') }]}
+              options={[
+                { value: "last7days", label: t("dashboard.last7days") },
+              ]}
             />
           </p>
         </div>
@@ -78,10 +80,13 @@ export default function UsersSummary({
         <div className="h-[5px] rounded-full overflow-hidden">
           <div className="flex w-full h-full gap-2 items-center">
             {[
-              { color: 'var(--premitives-color-light-purple-1000, #6b4392)', w: 28 },
-              { color: 'var(--Color-Surface-Surface-Success)', w: 24 },
-              { color: 'var(--Color-Border-Border-Info)', w: 14 },
-              { color: 'var(--Color-Text-Text-Seconary, #1f17407b)', w: 34 },
+              {
+                color: "#6b59b5",
+                w: 28,
+              },
+              { color: "var(--Color-Surface-Surface-Success)", w: 24 },
+              { color: "var(--Color-Border-Border-Info)", w: 14 },
+              { color: "#95A1FC", w: 34 },
             ].map((s, i) => (
               <div
                 key={i}
@@ -94,8 +99,8 @@ export default function UsersSummary({
                   className="h-full w-full rounded-sm"
                   style={{
                     backgroundImage: `repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 6px, rgba(255,255,255,0) 6px 12px), linear-gradient(${s.color}, ${s.color})`,
-                    backgroundSize: 'auto',
-                    backgroundRepeat: 'repeat',
+                    backgroundSize: "auto",
+                    backgroundRepeat: "repeat",
                   }}
                 />
               </div>
@@ -107,25 +112,25 @@ export default function UsersSummary({
       {/* Users Card */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-[10.87px]">
         <UsersCard
-          Title={t('dashboard.newUpcomingUsers')}
+          Title={t("dashboard.newUpcomingUsers")}
           Value="1,1K"
           Percentage="+3.4%"
           BulletColor="Purple"
         />
         <UsersCard
-          Title={t('dashboard.activeUsers')}
+          Title={t("dashboard.activeUsers")}
           Value="2,3K"
           Percentage="+11.4%"
           BulletColor="Green"
         />
         <UsersCard
-          Title={t('dashboard.inactiveUsers')}
+          Title={t("dashboard.inactiveUsers")}
           Value="1,1K"
           Percentage="+3.4%"
           BulletColor="Yellow"
         />
         <UsersCard
-          Title={t('dashboard.abusiveUsers')}
+          Title={t("dashboard.abusiveUsers")}
           Value="1,6K"
           Percentage="+7.0%"
           BulletColor="Black"

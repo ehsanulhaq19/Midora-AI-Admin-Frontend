@@ -12,7 +12,7 @@ export default function Subscriptions() {
   const { t } = useTranslation()
   // Dummy data shaped to your reference
   const categories = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  const data = [5500, 6200, 7800, 6000, 4800, 3600, 3200];
+  const data = [1000, 6200, 2000, 6000, 4800, 3600, 3200];
   const maxVal = Math.max(...data);
   const maxIndex = data.findIndex((v) => v === maxVal);
 
@@ -81,9 +81,6 @@ export default function Subscriptions() {
       crosshairs: { show: false },
     },
     yaxis: {
-      min: 1000,
-      max: 11000,
-      tickAmount: 11,
       labels: {
         formatter: function (val) {
           return (val / 1000).toFixed(0) + "K";
@@ -103,16 +100,7 @@ export default function Subscriptions() {
       strokeColors: "#6B4392",
       strokeWidth: 2,
     },
-    annotations: {
-      xaxis: [
-        {
-          x: categories[maxIndex],
-          borderColor: "rgba(107, 67, 146, 0.25)",
-          strokeDashArray: 0,
-          opacity: 1,
-        },
-      ],
-    },
+    // annotations removed: no vertical marker line
     tooltip: {
       enabled: true,
       y: { formatter: (val) => String(val) },

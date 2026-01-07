@@ -6,7 +6,7 @@
 import { common } from './common'
 import { welcome } from './welcome'
 import { dashboard } from './dashboard'
-import { signup } from './signup'
+import { signup } from './login'
 
 export const enTranslations = {
   common,
