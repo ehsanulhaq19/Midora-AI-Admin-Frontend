@@ -1,45 +1,51 @@
-import type { Metadata, Viewport } from 'next'
-import Script from 'next/script'
-import { Inter } from 'next/font/google'
-import '@/app/globals.css'
-import { AppProviders } from '@/components/providers/AppProviders'
- 
-const inter = Inter({ subsets: ['latin'] })
+import type { Metadata, Viewport } from "next";
+import Script from "next/script";
+import { Inter } from "next/font/google";
+import "@/app/globals.css";
+import { AppProviders } from "@/components/providers/AppProviders";
+import ProtectAllPages from "@/components/auth/ProtectAllPages";
+
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3001'),
-  title: 'Midora AI Admin - Admin Dashboard',
-  description: 'Admin dashboard for managing the Midora AI platform',
-  keywords: ['Admin', 'Dashboard', 'Midora AI', 'Management'],
-  authors: [{ name: 'Midora AI Team' }],
-  creator: 'Midora AI',
-  publisher: 'Midora AI',
-  robots: 'noindex, nofollow',
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001"
+  ),
+  title: "Midora AI Admin - Admin Dashboard",
+  description: "Admin dashboard for managing the Midora AI platform",
+  keywords: ["Admin", "Dashboard", "Midora AI", "Management"],
+  authors: [{ name: "Midora AI Team" }],
+  creator: "Midora AI",
+  publisher: "Midora AI",
+  robots: "noindex, nofollow",
+  icons: {
+    icon: [{ url: "/favicon-light.svg" }],
+  },
   openGraph: {
-    title: 'Midora AI Admin - Admin Dashboard',
-    description: 'Admin dashboard for managing the Midora AI platform',
-    url: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3001',
-    siteName: 'Midora AI Admin',
-    locale: 'en_US',
-    type: 'website',
+    title: "Midora AI Admin - Admin Dashboard",
+    description: "Admin dashboard for managing the Midora AI platform",
+    url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001",
+    siteName: "Midora AI Admin",
+    locale: "en_US",
+    type: "website",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Midora AI Admin - Admin Dashboard',
-    description: 'Admin dashboard for managing the Midora AI platform',
+    card: "summary_large_image",
+    title: "Midora AI Admin - Admin Dashboard",
+    description: "Admin dashboard for managing the Midora AI platform",
   },
-}
+};
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
-  themeColor: '#a855f7',
-}
+  themeColor: "#a855f7",
+};
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -117,11 +123,8 @@ export default function RootLayout({
             `,
           }}
         />
-        <AppProviders>
-          {children}
-        </AppProviders>
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
-  )
+  );
 }
-

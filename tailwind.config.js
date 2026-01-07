@@ -304,10 +304,9 @@ module.exports = {
         xs: '2px',
       },
       boxShadow: {
-        'purple-soft': '-6px 4px 33.2px 0 #4D30711A',
-      },
+    'purple-soft': '-6px 4px 33.2px 0 #4D30711A',
+  },
     },
   },
   plugins: [],
 }
-
