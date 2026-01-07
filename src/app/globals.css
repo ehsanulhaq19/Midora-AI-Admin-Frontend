@@ -190,7 +190,7 @@
 
   /* Admin Addons */
   --Color-Text-Text-Success: #30d5c8; /* green text */
-  --Color-Text-Text-Info: rgba(255, 108, 80, 0.9); /* red/orange text */
+  --Color-Text-Text-Info: #ff6c50e6; /* red/orange text */
   --Color-Border-Border-Info: #ff6c504d; /* red/orange text */
   --Color-Text-Text-Warning: #f40;
 
@@ -204,6 +204,10 @@
     0.2
   ); /* red/orange badge bg */
   --Color-Surface-Surface-Primary: #ffffff; /* primary surface for admin cards */
+}
+
+.css-hlgwow {
+  padding: 0 !important;
 }
 
 /* Dark Mode CSS Variables - ChatGPT-inspired design */

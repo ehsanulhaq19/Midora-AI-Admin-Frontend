@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ChevronDown } from "@/icons/chevron-down";
+import Select, { SingleValue, StylesConfig } from "react-select";
 
 interface Option {
   value: string | number;
@@ -11,6 +11,7 @@ interface Option {
 interface CustomSelectProps {
   options: Option[];
   className?: string;
+  variant?: "primary" | "secondary";
   compact?: boolean;
   placeholder?: string;
   defaultValue?: string | number;
@@ -21,78 +22,89 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   options,
   className = "",
   placeholder,
+  variant = "primary",
   defaultValue,
   onChange,
 }) => {
-  const [open, setOpen] = React.useState(false);
   const [selected, setSelected] = React.useState<Option | null>(() => {
     if (defaultValue !== undefined) {
       const v = String(defaultValue);
       return options.find((o) => String(o.value) === v) ?? null;
     }
-    return null;
+    return options[0] ?? null; // auto-select first
   });
 
-  const rootRef = React.useRef<HTMLDivElement | null>(null);
+  const handleChange = (option: SingleValue<Option>) => {
+    setSelected(option ?? null);
 
-  React.useEffect(() => {
-    const onDoc = (e: MouseEvent) => {
-      if (!rootRef.current) return;
-      if (!rootRef.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", onDoc);
-    return () => document.removeEventListener("mousedown", onDoc);
-  }, []);
-
-  function handleSelect(opt: Option) {
-    setSelected(opt);
-    setOpen(false);
-    if (onChange) {
-      // emulate native select event: create a synthetic event with target.value
-      const ev = { target: { value: opt.value } } as unknown as React.ChangeEvent<HTMLSelectElement>;
+    if (onChange && option) {
+      const ev = {
+        target: { value: option.value },
+      } as unknown as React.ChangeEvent<HTMLSelectElement>;
       onChange(ev);
     }
-  }
+  };
+
+  const customStyles: StylesConfig<Option> = {
+    control: (provided, state) => ({
+      ...provided,
+      padding: variant === "secondary" ? "12px" : "8px",
+      minHeight: variant === "secondary" ? "40px" : "auto",
+      borderRadius: "6.687px",
+      borderColor: "#d1d5db",
+      fontFamily: "Poppins",
+      fontWeight: variant === "secondary" ? 400 : 400,
+      fontSize: variant === "secondary" ? "16px" : "11.504px",
+      lineHeight: variant === "secondary" ? "140%" : "15.045px",
+      textAlign: "center",
+      cursor: "pointer",
+      boxShadow: state.isFocused ? "0 0 0 2px rgba(0,0,0,0.05)" : "none",
+    }),
+    singleValue: (provided) => ({
+      ...provided,
+      color:
+        variant === "secondary"
+          ? "var(--Color-Text-Text-Inactive-2, rgba(41, 50, 65, 0.50))"
+          : "var(--Color-Text-Text-Seconary,#1F1740)",
+      textAlign: "center",
+      width: "100%",
+      fontFamily: "Poppins",
+      fontWeight: variant === "secondary" ? 400 : 400,
+      fontSize: variant === "secondary" ? "16px" : "11.504px",
+      lineHeight: variant === "secondary" ? "140%" : "15.045px",
+    }),
+    menu: (provided) => ({
+      ...provided,
+      borderRadius: "0.5rem",
+      overflow: "hidden",
+      marginTop: "0.5rem",
+      zIndex: 50,
+    }),
+    option: (provided, state) => ({
+      ...provided,
+      textAlign: "center",
+      cursor: "pointer",
+      backgroundColor: "#f3f4f6",
+      color: "var(--Color-Text-Text-Seconary,#1F1740)",
+    }),
+    indicatorSeparator: () => ({ display: "none" }),
+    dropdownIndicator: (provided) => ({
+      ...provided,
+      color: "#000",
+      padding: "0 0.2rem",
+      marginLeft: "12px", // gap between label and chevron
+    }),
+  };
 
   return (
-    <div ref={rootRef} className={`relative ${className}`}>
-        <button
-        type="button"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        onClick={() => setOpen((s) => !s)}
-        className={`flex items-center justify-between w-full px-3 py-2 pr-12 rounded-lg border bg-white text-[var(--Color-Text-Text-Seconary,#1F1740)] text-[11.504px] font-['Poppins'] font-normal leading-[15.045px] tracking-[-0.418px] cursor-pointer`}
-      >
-        <span className="truncate text-center w-full">
-          {selected ? selected.label : placeholder ?? options[0]?.label}
-        </span>
-        <span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
-          <ChevronDown className="w-[15px] h-[15px]" />
-        </span>
-      </button>
-
-      {open && (
-        <ul
-          role="listbox"
-          tabIndex={-1}
-          className="absolute left-0 right-0 mt-2 rounded-lg bg-white border shadow-lg overflow-hidden z-50"
-        >
-          {options.map((opt) => {
-            const isSel = selected ? String(selected.value) === String(opt.value) : false;
-            return (
-              <li
-                key={opt.value}
-                role="option"
-                aria-selected={isSel}
-                onClick={() => handleSelect(opt)}
-                className={`w-full text-center px-4 py-2 cursor-pointer ${isSel ? 'bg-[#81878d] text-white' : 'text-[var(--Color-Text-Text-Seconary,#1F1740)]'}`}
-              >
-                {opt.label}
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
+    <Select
+      className={className}
+      options={options}
+      value={selected}
+      onChange={handleChange}
+      placeholder={placeholder}
+      styles={customStyles}
+      isSearchable={false}
+    />
   );
 };
