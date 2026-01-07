@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   creator: "Midora AI",
   publisher: "Midora AI",
   robots: "noindex, nofollow",
+  icons: {
+    icon: [{ url: "/favicon-light.svg" }],
+  },
   openGraph: {
     title: "Midora AI Admin - Admin Dashboard",
     description: "Admin dashboard for managing the Midora AI platform",
