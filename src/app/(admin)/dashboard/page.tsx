@@ -241,6 +241,8 @@ export default function Dashboard() {
       <CustomTable
         tableName={t("dashboard.newUpcomingUsers")}
         columns={columns}
+        showTableName={true}
+        showBottomBorder={false}
         data={dummyData}
       />
     </>
