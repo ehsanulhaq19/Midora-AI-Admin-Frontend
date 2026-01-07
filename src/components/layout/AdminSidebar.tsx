@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useRouter, usePathname } from "next/navigation";
 import DashboardIcon from "@/icons/dashboard-icon";
 import UsersIcon from "@/icons/users-icon";
 import PaymentIcon from "@/icons/payment-icon";
@@ -52,6 +53,10 @@ export const AdminSidebar: React.FC = () => {
 
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
+
+  const router = useRouter();
+  const pathname = usePathname();
+  const currentRoot = (pathname || "").split("/")?.[1] || "";
 
   // Auto-detect mobile/tablet screens and update state
   useEffect(() => {
@@ -234,28 +239,47 @@ export const AdminSidebar: React.FC = () => {
                 const Icon = item.icon;
                 // add extra 24px gap after Midora Products
                 const liClass = item.id === "midora-products" ? "!mb-6" : "";
+                const isSelected = currentRoot === item.id;
                 return (
                   <li key={item.id} className={liClass}>
-                        {isShrunk ? (
-                          <Tooltip content={item.label} position="right">
-                            <button
-                              type="button"
-                              className="w-full flex items-center justify-center p-3 rounded-lg transition-colors hover:bg-white/30 text-[#1F1740]"
-                            >
-                              <Icon width="24" height="24" />
-                            </button>
-                          </Tooltip>
-                        ) : (
-                          <button
-                            type="button"
-                            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-colors hover:bg-white/30 text-[#1F1740]"
-                          >
-                            <Icon width="24" height="24" />
-                            <span className="text-base font-normal leading-[140%] font-[Poppins]">
-                              {item.label}
-                            </span>
-                          </button>
-                        )}
+                    {isShrunk ? (
+                      <Tooltip content={item.label} position="right">
+                        <button
+                          type="button"
+                          onClick={() => router.push(`/${item.id}`)}
+                          className={`w-full flex items-center justify-center p-3 rounded-lg transition-colors ${
+                            isSelected
+                              ? "text-[var(--tokens-color-text-text-brand)]"
+                              : "text-[#1F1740]"
+                          } `}
+                        >
+                          <Icon
+                            width="24"
+                            height="24"
+                            className={
+                              isSelected
+                                ? "text-[var(--tokens-color-text-text-brand)]"
+                                : "text-[#1F1740]"
+                            }
+                          />
+                        </button>
+                      </Tooltip>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => router.push(`/${item.id}`)}
+                        className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-colors ${
+                          isSelected
+                            ? "text-[var(--tokens-color-text-text-brand)]"
+                            : "text-[#1F1740]"
+                        } `}
+                      >
+                        <Icon width="24" height="24" />
+                        <span className="text-base font-normal leading-[140%] font-[Poppins]">
+                          {item.label}
+                        </span>
+                      </button>
+                    )}
                   </li>
                 );
               })}
