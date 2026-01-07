@@ -1,6 +1,9 @@
 "use client";
 import CustomTable from "@/components/common/Table/CustomTable";
 import DetailCard from "@/components/dashboad/DetailCard";
+import Subscriptions from "@/components/dashboad/Subscriptions";
+import UsersFromDifferentAreas from "@/components/dashboad/UsersFromDifferentAreas";
+import UsersSummary from "@/components/dashboad/UsersSummary";
 import { AdminLayout } from "@/components/layout";
 import HeadingButton from "@/components/ui/heading_button";
 import BulletCircleBlack from "@/icons/bullet-circle-black";
@@ -178,12 +181,11 @@ export default function Dashboard() {
       },
     },
   ];
-
   return (
-    <AdminLayout>
+    <>
       {/* Your page content here */}
       <div className="mb-[36px]">
-        <HeadingButton heading="Users" />
+        <HeadingButton />
       </div>
 
       {/* Key Metrics */}
@@ -225,12 +227,22 @@ export default function Dashboard() {
         />
       </div>
 
+      {/* Grid for Last Three Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+        {/* First Grid Data  */}
+        <div className="flex flex-col gap-5">
+          <UsersSummary />
+          <Subscriptions />
+        </div>
+        <UsersFromDifferentAreas />
+      </div>
+
       {/* Table */}
       <CustomTable
         tableName={t("dashboard.newUpcomingUsers")}
         columns={columns}
         data={dummyData}
       />
-    </AdminLayout>
+    </>
   );
 }

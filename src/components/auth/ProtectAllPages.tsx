@@ -12,8 +12,8 @@ const publicPrefixes = ['/login']
 
 const ProtectAllPages: React.FC<ProtectAllPagesProps> = ({ children }) => {
   const pathname = usePathname() || '/'
-//   const isPublic = publicPrefixes.some((prefix) => pathname.startsWith(prefix))
-  const isPublic = true
+  const isPublic = publicPrefixes.some((prefix) => pathname.startsWith(prefix))
+  // const isPublic = true
 
   if (isPublic) return <>{children}</>
 
