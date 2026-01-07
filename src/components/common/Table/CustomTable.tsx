@@ -35,11 +35,12 @@ export default function CustomTable({
   const headerCount = table.getHeaderGroups()[0]?.headers.length ?? 0;
 
   const gridTemplateColumns =
-    headerCount > 2
-      ? `220px repeat(${Math.max(0, headerCount - 2)}, 1fr) 120px`
-      : headerCount === 2
-      ? "1fr 120px"
-      : "1fr";
+  headerCount > 2
+    ? `220px repeat(${Math.max(0, headerCount - 2)}, minmax(200px, 1fr)) 120px`
+    : headerCount === 2
+    ? "minmax(200px, 1fr) 120px"
+    : "minmax(200px, 1fr)";
+
 
   return (
     <div

@@ -240,7 +240,7 @@ export default function Users() {
       </div>
 
       {/* Details Card*/}
-      <div className="flex w-full gap-6 flex-wrap items-start justify-between mb-6">
+      <div className="pt-10 lg:pt-0 flex w-full gap-6 flex-wrap items-start justify-between mb-6">
         {/* Cards container */}
         <div className="flex gap-6 flex-wrap flex-1">
           <DetailsCard

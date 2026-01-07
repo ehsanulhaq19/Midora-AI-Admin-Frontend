@@ -3,8 +3,8 @@ import SearchIcon from "@/icons/search-icon";
 
 export default function HeadingButton({ heading = "Dashboard" }) {
   return (
-    <div className="w-full flex items-center justify-between">
-      <h2 className="app-text-secondary   lg:mt-0 !font-[Poppins] !text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
+    <div className="w-full flex items-center justify-between lg:static fixed top-0 left-0 right-0 z-50 bg-[color:var(--tokens-color-surface-surface-neutral)] px-4 py-3 lg:px-0 lg:py-0 lg:z-auto lg:bg-transparent">
+      <h2 className="app-text-secondary ml-10 lg:ml-0 lg:mt-0 !font-[Poppins] !text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
         {heading}
       </h2>
       <div className="flex items-center justify-center gap-2">
