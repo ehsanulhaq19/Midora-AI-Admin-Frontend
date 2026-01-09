@@ -1,6 +1,4 @@
 "use client";
-
-import { useMemo } from "react";
 import {
   ColumnDef,
   flexRender,
