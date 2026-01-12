@@ -197,9 +197,12 @@
 
   --Color-Text-Text-Seconary: #1f1740; /* secondary text (used in dashboard) */
   --Color-Surface-Surface-Success: #28c7a233;
+  --Color-Surface-Surface-Neutral: #2932410d;
+
   --Color-Surface-Surface-Accent: #d1adf933;
   --Color-Surface-Surface-Warning: #f2c6194d;
   --Color-Surface-Surface-Button-Inactive: #6b439266;
+  
 
 
   --Color-Surface-Surface-Error: #ff44004d;

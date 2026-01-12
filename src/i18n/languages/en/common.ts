@@ -11,6 +11,7 @@ export const common = {
   save: 'Save',
   delete: 'Delete',
   edit: 'Edit',
+  details:"Details",
   close: 'Close',
   back: 'Back',
   next: 'Next',
