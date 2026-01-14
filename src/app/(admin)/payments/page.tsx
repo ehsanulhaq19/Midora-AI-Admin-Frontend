@@ -7,12 +7,16 @@ import { useTranslation } from "@/hooks/use-language";
 import DetailsCard from "@/components/users/DetailsCard";
 import { CustomSelect } from "@/components/common/Input/CustomSelect";
 import VisaIcon from "@/icons/visa-icon";
+import CustomDrawer from "@/components/ui/CustomDrawer";
+import React from "react";
+import PaymentDetails from "@/components/payments/PaymentDetails";
 
 // Dummy data for the table
 const dummyData = [
   {
     id: 1,
-    amount: "$ 12.340.00",
+    transactionNumber: "#886949474",
+    amount: "$ 12,340.00",
     paymentBy: "Bastian Krueger",
     activeSince: "2022-01-15",
     status: "Successful",
@@ -23,8 +27,9 @@ const dummyData = [
   },
   {
     id: 2,
-    amount: "$ 12.340.00",
-    paymentBy: "Bastian Krueger",
+    transactionNumber: "#886949474",
+    amount: "$ 12,340.00",
+    paymentBy: "William Krueger",
     activeSince: "2022-01-15",
     status: "Failed",
     paymentMethod: "Visa",
@@ -34,8 +39,9 @@ const dummyData = [
   },
   {
     id: 3,
-    amount: "$ 12.340.00",
-    paymentBy: "Bastian Krueger",
+    transactionNumber: "#886949474",
+    amount: "$ 12,340.00",
+    paymentBy: "Brock Krueger",
     activeSince: "2022-01-15",
     status: "Incomplete",
     paymentMethod: "Visa",
@@ -45,8 +51,9 @@ const dummyData = [
   },
   {
     id: 4,
-    amount: "$ 12.340.00",
-    paymentBy: "Bastian Krueger",
+    transactionNumber: "#886949474",
+    amount: "$ 12,340.00",
+    paymentBy: "Eren Krueger",
     activeSince: "2022-01-15",
     status: "Pending",
     paymentMethod: "Visa",
@@ -56,8 +63,9 @@ const dummyData = [
   },
   {
     id: 5,
-    amount: "$ 12.340.00",
-    paymentBy: "Bastian Krueger",
+    transactionNumber: "#886949474",
+    amount: "$ 12,340.00",
+    paymentBy: "Jean Krueger",
     activeSince: "2022-01-15",
     status: "Successful",
     paymentMethod: "Visa",
@@ -69,6 +77,10 @@ const dummyData = [
 
 export default function Payments() {
   const { t } = useTranslation();
+  const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const [selectedPayment, setSelectedPayment] = React.useState<any | null>(
+    null
+  );
 
   const columns = [
     {
@@ -184,7 +196,10 @@ export default function Payments() {
               actions={[
                 {
                   label: t("common.details"),
-                  onClick: () => console.log("Details", info.row.original),
+                  onClick: () => {
+                    setSelectedPayment(info.row.original);
+                    setDrawerOpen(true);
+                  },
                 },
               ]}
             />
@@ -198,7 +213,7 @@ export default function Payments() {
     <>
       {/* Your page content here */}
       <div className="mb-[36px]">
-        <HeadingButton heading="Users" />
+        <HeadingButton heading="Payments" />
       </div>
 
       {/* Details Card*/}
@@ -248,6 +263,13 @@ export default function Payments() {
         className="!bg-white"
         data={dummyData}
       />
+
+      {/* Payment Details Drawer */}
+      {drawerOpen && (
+        <CustomDrawer title="Payment Details" open={drawerOpen} onClose={() => setDrawerOpen(false)}>
+          <PaymentDetails data={selectedPayment} />
+        </CustomDrawer>
+      )}
     </>
   );
 }

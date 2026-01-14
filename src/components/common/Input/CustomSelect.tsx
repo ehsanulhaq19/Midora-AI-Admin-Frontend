@@ -101,6 +101,9 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       cursor: "pointer",
       backgroundColor: "#f3f4f6",
       color: "var(--Color-Text-Text-Seconary,#1F1740)",
+      "&:active": {
+        backgroundColor: "#f3f4f6", // remove default active blue
+      },
     }),
     indicatorSeparator: () => ({ display: "none" }),
     dropdownIndicator: (provided) => ({
