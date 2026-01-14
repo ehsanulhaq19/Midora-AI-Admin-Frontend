@@ -1,7 +1,275 @@
+"use client";
+import CustomTable from "@/components/common/Table/CustomTable";
+import HeadingButton from "@/components/ui/heading_button";
+import BulletCircleBlack from "@/icons/bullet-circle-black";
+import ActionsMenu from "@/components/common/ActionsMenu";
+import { useTranslation } from "@/hooks/use-language";
+import DetailsCard from "@/components/users/DetailsCard";
+import { CustomSelect } from "@/components/common/Input/CustomSelect";
+import VisaIcon from "@/icons/visa-icon";
+import CustomDrawer from "@/components/ui/CustomDrawer";
+import React from "react";
+import PaymentDetails from "@/components/payments/PaymentDetails";
+
+// Dummy data for the table
+const dummyData = [
+  {
+    id: 1,
+    transactionNumber: "#886949474",
+    amount: "$ 12,340.00",
+    paymentBy: "Bastian Krueger",
+    activeSince: "2022-01-15",
+    status: "Successful",
+    paymentMethod: "Visa",
+    paymentCard: "...9231",
+    invoiceId: "2022-01-15",
+    actions: "Details",
+  },
+  {
+    id: 2,
+    transactionNumber: "#886949474",
+    amount: "$ 12,340.00",
+    paymentBy: "William Krueger",
+    activeSince: "2022-01-15",
+    status: "Failed",
+    paymentMethod: "Visa",
+    paymentCard: "...9231",
+    invoiceId: "2022-01-15",
+    actions: "Details",
+  },
+  {
+    id: 3,
+    transactionNumber: "#886949474",
+    amount: "$ 12,340.00",
+    paymentBy: "Brock Krueger",
+    activeSince: "2022-01-15",
+    status: "Incomplete",
+    paymentMethod: "Visa",
+    paymentCard: "...9231",
+    invoiceId: "2022-01-15",
+    actions: "Details",
+  },
+  {
+    id: 4,
+    transactionNumber: "#886949474",
+    amount: "$ 12,340.00",
+    paymentBy: "Eren Krueger",
+    activeSince: "2022-01-15",
+    status: "Pending",
+    paymentMethod: "Visa",
+    paymentCard: "...9231",
+    invoiceId: "2022-01-15",
+    actions: "Details",
+  },
+  {
+    id: 5,
+    transactionNumber: "#886949474",
+    amount: "$ 12,340.00",
+    paymentBy: "Jean Krueger",
+    activeSince: "2022-01-15",
+    status: "Successful",
+    paymentMethod: "Visa",
+    paymentCard: "...9231",
+    invoiceId: "2022-01-15",
+    actions: "Details",
+  },
+];
+
 export default function Payments() {
+  const { t } = useTranslation();
+  const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const [selectedPayment, setSelectedPayment] = React.useState<any | null>(
+    null
+  );
+
+  const columns = [
+    {
+      header: "Amount",
+      accessorKey: "amount",
+      cell: (info: any) => (
+        <p className="table-content-styles-light">{info.getValue()}</p>
+      ),
+    },
+    {
+      header: "Payment By",
+      accessorKey: "paymentBy",
+      cell: (info: any) => (
+        <div className="flex items-center gap-2">
+          <div className="w-[40px] h-[40px]  rounded-full border border-[rgba(0,0,0,0)] bg-gray-300 overflow-hidden">
+            <img
+              src={`https://i.pravatar.cc/150?u=${info.getValue()}`}
+              alt="User Avatar"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col items-start">
+            <p className="overflow-hidden text-ellipsis table-content-styles-light">
+              {info.getValue()}
+            </p>
+          </div>
+        </div>
+      ),
+    },
+    {
+      header: "Active Since",
+      accessorKey: "activeSince",
+      cell: (info: any) => (
+        <p className="table-content-styles-light">{info.getValue()}</p>
+      ),
+    },
+    {
+      header: "Status",
+      accessorKey: "status",
+      cell: (info: any) => {
+        let colorClass = "";
+        let bulletColor = "";
+        const status = info.getValue();
+        if (status === "Successful") {
+          colorClass =
+            "text-[var(--Color-Text-Text-Success,#30D5C8)] bg-[var(--Color-Surface-Surface-Success)]";
+          bulletColor = "#30D5C8";
+        } else if (status === "Failed") {
+          colorClass =
+            "text-[var(--Color-Text-Text-Warning,#f40)] bg-[var(--Color-Surface-Surface-Error)]";
+          bulletColor = "#f40";
+        } else if (status === "Incomplete") {
+          colorClass =
+            "text-[var(--Color-Text-Text-Primary)] bg-[var(--Color-Surface-Surface-Neutral)]";
+          bulletColor = "rgba(41, 50, 65, 0.90)";
+        } else if (status === "Pending") {
+          colorClass =
+            "text-[var(--Color-Text-Text-Info)] bg-[var(--Color-Surface-Surface-Info)]";
+          bulletColor = "rgba(255, 108, 80, 0.90)";
+        }
+
+        return (
+          <div className={`flex items-start `}>
+            <div
+              className={`${colorClass} flex items-center justify-center pt-[6px] pb-[6px] pr-[10px] pl-[10px] gap-[10px] rounded-2xl`}
+            >
+              <BulletCircleBlack
+                className="w-[6px] h-[6px]"
+                fill={bulletColor}
+              />
+              <span
+                className={`text-inherit overflow-hidden  text-center text-ellipsis font-['Public_Sans'] text-[15px] font-medium leading-[20px]`}
+              >
+                {status}
+              </span>{" "}
+            </div>
+          </div>
+        );
+      },
+    },
+    {
+      header: "Payment Method",
+      accessorKey: "paymentMethod",
+      cell: (info: any) => {
+        return (
+          <div className="flex gap-2 items-center">
+            <span className={`table-content-styles-light`}>
+              {info.getValue() === "Visa" && <VisaIcon fill="#000" />}
+            </span>
+            <span className={`table-content-styles-light`}>
+              {info.row.original.paymentCard}
+            </span>
+          </div>
+        );
+      },
+    },
+    {
+      header: "Invoice ID",
+      accessorKey: "invoiceId",
+      cell: (info: any) => (
+        <p className="table-content-styles-light">{info.getValue()}</p>
+      ),
+    },
+    {
+      header: "Actions",
+      accessorKey: "actions",
+      cell: (info: any) => {
+        return (
+          <div className="flex items-start justify-start">
+            <ActionsMenu
+              className="overflow-hidden truncate text-[#281D1B] text-[15px] leading-[20px] font-normal"
+              align="right"
+              actions={[
+                {
+                  label: t("common.details"),
+                  onClick: () => {
+                    setSelectedPayment(info.row.original);
+                    setDrawerOpen(true);
+                  },
+                },
+              ]}
+            />
+          </div>
+        );
+      },
+    },
+  ];
+
   return (
-    <div className="flex items-center h-screen justify-center">
-      <p>Payments Page Will Appear Here</p>
-    </div>
+    <>
+      {/* Your page content here */}
+      <div className="mb-[36px]">
+        <HeadingButton heading="Payments" />
+      </div>
+
+      {/* Details Card*/}
+      <div className="pt-10 lg:pt-0 flex w-full gap-6 flex-wrap items-start justify-between mb-7">
+        {/* Cards container */}
+        <div className="flex gap-6 flex-wrap flex-1">
+          <DetailsCard
+            title="Active Payments"
+            titleColor="var(--Color-Text-Text-Success, #30D5C8)"
+          />
+          <DetailsCard
+            title="In-active Payments"
+            titleColor="var(--Color-Text-Text-Brand, #6B4392)"
+          />
+          <DetailsCard
+            title="Failed Payments"
+            titleColor="var(--Color-Text-Text-Info, #ff6c50e6)"
+          />
+        </div>
+
+        {/* Select */}
+        <div className="flex flex-wrap items-start gap-5">
+          <CustomSelect
+            variant="secondary"
+            mode="date"
+            options={[{ value: "last7days", label: "Date" }]}
+          />
+          <CustomSelect
+            variant="secondary"
+            options={[{ value: "last7days", label: "All Payments" }]}
+          />
+          <CustomSelect
+            variant="secondary"
+            options={[{ value: "last7days", label: "Status" }]}
+          />
+          <CustomSelect
+            variant="secondary"
+            options={[{ value: "last7days", label: "Payment Method" }]}
+          />
+        </div>
+      </div>
+
+      {/* Table */}
+      <CustomTable
+        tableName={t("dashboard.newUpcomingUsers")}
+        columns={columns}
+        className="!bg-white"
+        data={dummyData}
+      />
+
+      {/* Payment Details Drawer */}
+      {drawerOpen && (
+        <CustomDrawer title="Payment Details" open={drawerOpen} onClose={() => setDrawerOpen(false)}>
+          <PaymentDetails data={selectedPayment} />
+        </CustomDrawer>
+      )}
+    </>
   );
 }
