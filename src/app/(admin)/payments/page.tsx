@@ -266,7 +266,11 @@ export default function Payments() {
 
       {/* Payment Details Drawer */}
       {drawerOpen && (
-        <CustomDrawer title="Payment Details" open={drawerOpen} onClose={() => setDrawerOpen(false)}>
+        <CustomDrawer
+          title="Payment Details"
+          open={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+        >
           <PaymentDetails data={selectedPayment} />
         </CustomDrawer>
       )}

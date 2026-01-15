@@ -733,19 +733,19 @@ html[data-theme="dark"] body {
   }
 
   .btn-primary {
-    @apply btn bg-surface-button text-white hover:bg-primary-600 focus:ring-primary shadow-lg hover:shadow-xl hover:scale-105;
+    @apply btn bg-surface-button text-white hover:bg-primary-600 shadow-lg hover:shadow-xl hover:scale-105;
   }
 
   .btn-secondary {
-    @apply btn bg-secondary-500 text-white hover:bg-secondary-600 focus:ring-secondary-500 hover:scale-105;
+    @apply btn bg-secondary-500 text-white hover:bg-secondary-600 hover:scale-105;
   }
 
   .btn-outline {
-    @apply btn border-2 border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white focus:ring-primary-500 hover:scale-105;
+    @apply btn border-2 border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white hover:scale-105;
   }
 
   .btn-ghost {
-    @apply btn text-primary-500 hover:bg-primary-50 focus:ring-primary-500;
+    @apply btn text-primary-500 hover:bg-primary-50;
   }
 
   .btn-accent {
@@ -791,6 +791,87 @@ html[data-theme="dark"] body {
 
   .glow-effect {
     @apply animate-glow;
+  }
+
+  /* Pagination component styles */
+  .pagination-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: var(--tokens-color-surface-surface-neutral);
+    border-radius: 12px;
+  }
+
+  .pagination-info {
+    color: var(--Color-Text-Text-Seconary, #1f1740);
+    font-size: 14px;
+  }
+
+  .pagination-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .pagination-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .pagination-link {
+    background: transparent;
+    color: rgba(107,67,146,0.6);
+    border: none;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .pagination-link:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .pagination-pages {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .pagination-button {
+    min-width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: transparent;
+    border: none;
+    color: rgba(107,67,146,0.8);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .pagination-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .pagination-button.active {
+    background: var(--tokens-color-surface-surface-card-purple, #6b4392);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(107,67,146,0.28);
+    transform: translateY(-4px);
+  }
+
+  .pagination-select select.input {
+    min-width: 72px;
+    padding: 8px 10px;
+    border-radius: 8px;
   }
 
   /* Dark mode component overrides */

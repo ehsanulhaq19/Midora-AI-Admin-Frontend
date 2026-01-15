@@ -5,7 +5,10 @@ import {
   getCoreRowModel,
   useReactTable,
 } from "@tanstack/react-table";
+import TablePagination from "./TablePagination";
 import { CustomSelect } from "../Input/CustomSelect";
+import React from "react";
+import { ChevronsLeft, ChevronLeft, ChevronRight, ChevronsRight } from "lucide-react";
 
 type CustomTableProps = {
   tableName?: string;
@@ -14,6 +17,9 @@ type CustomTableProps = {
   showTableName?: boolean;
   showBottomBorder?: boolean;
   className?: string;
+  isPagination?: boolean;
+  initialPageSize?: number;
+  paginationTextFirst?: boolean;
 };
 
 export default function CustomTable({
@@ -23,9 +29,23 @@ export default function CustomTable({
   columns,
   data,
   className,
+  isPagination = false,
+  initialPageSize = 10,
 }: CustomTableProps) {
+  // Pagination state (client-side)
+  const [pageIndex, setPageIndex] = React.useState(0);
+  const [pageSize, setPageSize] = React.useState(initialPageSize);
+
+  const safeData = (data ?? []) as any[];
+
+  const paginatedData = React.useMemo(() => {
+    if (!isPagination) return safeData;
+    const start = pageIndex * pageSize;
+    return safeData.slice(start, start + pageSize);
+  }, [safeData, pageIndex, pageSize, isPagination]);
+
   const table = useReactTable({
-    data: data as any[],
+    data: paginatedData as any[],
     columns: columns as ColumnDef<any, any>[],
     getCoreRowModel: getCoreRowModel(),
   });
@@ -153,6 +173,19 @@ export default function CustomTable({
           </tbody>
         </table>
       </div>
+      {isPagination && (
+        <TablePagination
+          total={safeData.length}
+          pageIndex={pageIndex}
+          pageSize={pageSize}
+          onPageChange={(p) => setPageIndex(p)}
+          onPageSizeChange={(s) => {
+            setPageSize(s)
+            setPageIndex(0)
+          }}
+          simple={true}
+        />
+      )}
     </div>
   );
 }
