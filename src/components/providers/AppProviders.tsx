@@ -7,6 +7,7 @@ import { ThemeInitializer } from "@/components/ui/theme-initializer";
 import { ReduxProvider } from "@/components/providers/ReduxProvider";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "react-hot-toast";
 
 interface AppProvidersProps {
   children: React.ReactNode;
@@ -44,6 +45,7 @@ export const AppProviders: React.FC<AppProvidersProps> = ({ children }) => {
           <ThemeInitializer />
           <ReduxProvider>
             <div className="min-h-screen app-bg-primary">{children}</div>
+            <Toaster position="top-right" />
           </ReduxProvider>
         </ThemeProvider>
       </LanguageProvider>

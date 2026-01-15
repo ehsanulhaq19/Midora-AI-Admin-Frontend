@@ -62,7 +62,7 @@ export const useLogin = () => {
       }
     },
     onError: (error: any) => {
-      const errorMessage = error.response?.data?.message || error.message || 'Login failed'
+      const errorMessage = error.response?.data?.detail?.error_message || error.message || 'Login failed'
       toast.error(errorMessage)
       console.error('Login error:', error)
     },

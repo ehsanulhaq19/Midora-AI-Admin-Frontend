@@ -1,4 +1,5 @@
 export const users = {
+    title: 'Users',
     columns: {
         name: 'Name',
         subscription: 'Subscription',
@@ -8,4 +9,14 @@ export const users = {
         plan: "Plan",
         actions: 'Actions',
     },
+    cards: {
+        paidUsers: 'Paid Users',
+        unpaidUsers: 'Unpaid Users',
+        abusiveUsers: 'Abusive Users',
+        inactiveUsers: 'Inactive Users',
+    },
+    filters: {
+        allUsers: 'All Users',
+        sortBy: 'Sort By',
+    }
 }

@@ -1,7 +1,25 @@
 import { ChevronDown } from "@/icons/chevron-down";
 import SearchIcon from "@/icons/search-icon";
+import { LogOut } from "lucide-react";
+import { useLogout } from "@/api/hooks/useAuth";
+import React, { useState, useRef, useEffect } from "react";
 
 export default function HeadingButton({ heading = "Dashboard" }) {
+  const logout = useLogout()
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement | null>(null)
+  const closeTimer = useRef<number | null>(null)
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
   return (
     <div className="w-full flex items-center justify-between lg:static fixed top-0 left-0 right-0 z-50 bg-[color:var(--tokens-color-surface-surface-neutral)] px-4 py-3 lg:px-0 lg:py-0 lg:z-auto lg:bg-transparent">
       <h2 className="app-text-secondary ml-10 lg:ml-0 lg:mt-0 !font-[Poppins] !text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
@@ -12,27 +30,74 @@ export default function HeadingButton({ heading = "Dashboard" }) {
           <SearchIcon width={18} height={18} />
         </div>
 
-        <div className="flex items-center justify-center gap-2">
-          <div className="flex items-center justify-center w-[48px] h-[48px] pt-[11px] pb-[13px] bg-[rgb(238,242,255)] rounded-[36px]">
-            <p
-              className="
-      text-[#4F46E5]
-      text-center
-      font-['Plus_Jakarta_Sans']
-      text-[18px]
-      font-extrabold
-      leading-[24px]
-      tracking-[-0.144px]
-    "
-            >
-              SL
-            </p>
+        <div
+          ref={ref}
+          className="relative"
+          tabIndex={0}
+          onMouseEnter={() => {
+            // cancel any pending close
+            if (closeTimer.current) {
+              window.clearTimeout(closeTimer.current)
+              closeTimer.current = null
+            }
+            setOpen(true)
+          }}
+          onMouseLeave={() => {
+            // small delay to allow pointer to move into dropdown
+            if (closeTimer.current) window.clearTimeout(closeTimer.current)
+            closeTimer.current = window.setTimeout(() => {
+              setOpen(false)
+              closeTimer.current = null
+            }, 160)
+          }}
+          onFocus={() => setOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              setOpen((v) => !v)
+            }
+            if (e.key === 'Escape') setOpen(false)
+          }}
+          aria-haspopup="menu"
+          aria-expanded={open}
+        >
+          <div className="flex items-center cursor-pointer gap-2">
+            <div className="flex items-center justify-center w-[48px] h-[48px] pt-[11px] pb-[13px] bg-[rgb(238,242,255)] rounded-[36px]">
+              <p className="text-[#4F46E5] text-center font-['Plus_Jakarta_Sans'] text-[18px] font-extrabold leading-[24px] tracking-[-0.144px]">SL</p>
+            </div>
+            <ChevronDown className="w-6 h-6" />
           </div>
 
-          {/* Chevron Down */}
-          <ChevronDown className="w-6 h-6" />
+          {open && (
+            <div
+              onMouseEnter={() => {
+                if (closeTimer.current) {
+                  window.clearTimeout(closeTimer.current)
+                  closeTimer.current = null
+                }
+              }}
+              onMouseLeave={() => {
+                if (closeTimer.current) window.clearTimeout(closeTimer.current)
+                closeTimer.current = window.setTimeout(() => {
+                  setOpen(false)
+                  closeTimer.current = null
+                }, 160)
+              }}
+              className="absolute right-0 mt-3 w-48 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50 transition ease-in-out duration-150"
+            >
+              <div className="py-2">
+                <button
+                  onClick={() => { logout.mutate(); setOpen(false) }}
+                  className="w-full flex items-center gap-2 px-4 py-2 text-sm text-left hover:bg-gray-50"
+                >
+                  <LogOut size={16} />
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
-  );
+  )
 }

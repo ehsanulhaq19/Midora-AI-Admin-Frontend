@@ -63,6 +63,7 @@ async function makeApiCall<T>({
   } catch (error: any) {
     const axiosError = error as AxiosError;
     const response = axiosError.response;
+    const SESSION_TOAST_ID = "session-expired";
 
     // Handle 401 Unauthorized - Try to refresh token
     if (response?.status === 401 && !_retry && !noAuth) {
@@ -96,20 +97,22 @@ async function makeApiCall<T>({
         }
       } catch (refreshError) {
         // Refresh token failed - logout user
-        toast.error("Session expired. Please log in again.");
+        toast.error("Session expired. Please log in again.", { id: SESSION_TOAST_ID });
         tokenManager.clearTokens();
-        
+
         setTimeout(() => {
           window.location.href = "/login";
         }, 1500);
-        
+
+        // Throw to let callers handle the failure as needed
         throw refreshError;
       }
     }
 
     // Handle other 401 errors (after retry or if refresh failed)
-    if (response?.status === 401) {
-      toast.error("Session expired or invalid. Please log in again.");
+    // Don't show a session-expired toast for no-auth requests (e.g. login)
+    if (response?.status === 401 && !noAuth) {
+      toast.error("Session expired or invalid. Please log in again.", { id: SESSION_TOAST_ID });
       tokenManager.clearTokens();
 
       setTimeout(() => {

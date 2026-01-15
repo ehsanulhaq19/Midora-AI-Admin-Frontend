@@ -84,14 +84,14 @@ export default function Payments() {
 
   const columns = [
     {
-      header: "Amount",
+      header: t("payments.columns.amount"),
       accessorKey: "amount",
       cell: (info: any) => (
         <p className="table-content-styles-light">{info.getValue()}</p>
       ),
     },
     {
-      header: "Payment By",
+      header: t("payments.columns.paymentBy"),
       accessorKey: "paymentBy",
       cell: (info: any) => (
         <div className="flex items-center gap-2">
@@ -111,14 +111,14 @@ export default function Payments() {
       ),
     },
     {
-      header: "Active Since",
+      header: t("payments.columns.activeSince"),
       accessorKey: "activeSince",
       cell: (info: any) => (
         <p className="table-content-styles-light">{info.getValue()}</p>
       ),
     },
     {
-      header: "Status",
+      header: t("payments.columns.status"),
       accessorKey: "status",
       cell: (info: any) => {
         let colorClass = "";
@@ -154,7 +154,7 @@ export default function Payments() {
               <span
                 className={`text-inherit overflow-hidden  text-center text-ellipsis font-['Public_Sans'] text-[15px] font-medium leading-[20px]`}
               >
-                {status}
+                {t(`payments.statuses.${String(status).toLowerCase()}`)}
               </span>{" "}
             </div>
           </div>
@@ -162,7 +162,7 @@ export default function Payments() {
       },
     },
     {
-      header: "Payment Method",
+      header: t("payments.columns.paymentMethod"),
       accessorKey: "paymentMethod",
       cell: (info: any) => {
         return (
@@ -178,14 +178,14 @@ export default function Payments() {
       },
     },
     {
-      header: "Invoice ID",
+      header: t("payments.columns.invoiceId"),
       accessorKey: "invoiceId",
       cell: (info: any) => (
         <p className="table-content-styles-light">{info.getValue()}</p>
       ),
     },
     {
-      header: "Actions",
+      header: t("payments.columns.actions"),
       accessorKey: "actions",
       cell: (info: any) => {
         return (
@@ -213,7 +213,7 @@ export default function Payments() {
     <>
       {/* Your page content here */}
       <div className="mb-[36px]">
-        <HeadingButton heading="Payments" />
+        <HeadingButton heading={t("payments.title")} />
       </div>
 
       {/* Details Card*/}
@@ -221,15 +221,15 @@ export default function Payments() {
         {/* Cards container */}
         <div className="flex gap-6 flex-wrap flex-1">
           <DetailsCard
-            title="Active Payments"
+            title={t("payments.cards.activePayments")}
             titleColor="var(--Color-Text-Text-Success, #30D5C8)"
           />
           <DetailsCard
-            title="In-active Payments"
+            title={t("payments.cards.inactivePayments")}
             titleColor="var(--Color-Text-Text-Brand, #6B4392)"
           />
           <DetailsCard
-            title="Failed Payments"
+            title={t("payments.cards.failedPayments")}
             titleColor="var(--Color-Text-Text-Info, #ff6c50e6)"
           />
         </div>
@@ -239,26 +239,26 @@ export default function Payments() {
           <CustomSelect
             variant="secondary"
             mode="date"
-            options={[{ value: "last7days", label: "Date" }]}
+            options={[{ value: "last7days", label: t("payments.filters.date") }]}
           />
           <CustomSelect
             variant="secondary"
-            options={[{ value: "last7days", label: "All Payments" }]}
+            options={[{ value: "last7days", label: t("payments.filters.allPayments") }]}
           />
           <CustomSelect
             variant="secondary"
-            options={[{ value: "last7days", label: "Status" }]}
+            options={[{ value: "last7days", label: t("payments.filters.status") }]}
           />
           <CustomSelect
             variant="secondary"
-            options={[{ value: "last7days", label: "Payment Method" }]}
+            options={[{ value: "last7days", label: t("payments.filters.paymentMethod") }]}
           />
         </div>
       </div>
 
       {/* Table */}
       <CustomTable
-        tableName={t("dashboard.newUpcomingUsers")}
+        tableName={t("payments.tableName")}
         columns={columns}
         className="!bg-white"
         data={dummyData}
@@ -267,7 +267,7 @@ export default function Payments() {
       {/* Payment Details Drawer */}
       {drawerOpen && (
         <CustomDrawer
-          title="Payment Details"
+          title={t("payments.detailsTitle")}
           open={drawerOpen}
           onClose={() => setDrawerOpen(false)}
         >

@@ -236,7 +236,7 @@ export default function Users() {
     <>
       {/* Your page content here */}
       <div className="mb-[36px]">
-        <HeadingButton heading="Users" />
+        <HeadingButton heading={t("users.title")} />
       </div>
 
       {/* Details Card*/}
@@ -244,19 +244,19 @@ export default function Users() {
         {/* Cards container */}
         <div className="flex gap-6 flex-wrap flex-1">
           <DetailsCard
-            title="Paid Users"
+            title={t("users.cards.paidUsers")}
             titleColor="var(--Color-Text-Text-Success, #30D5C8)"
           />
           <DetailsCard
-            title="Unpaid Users"
+            title={t("users.cards.unpaidUsers")}
             titleColor="var(--Color-Text-Text-Brand, #6B4392)"
           />
           <DetailsCard
-            title="Abusive Users"
+            title={t("users.cards.abusiveUsers")}
             titleColor="var(--Color-Text-Text-Info, #ff6c50e6)"
           />
           <DetailsCard
-            title="Inactive Users"
+            title={t("users.cards.inactiveUsers")}
             titleColor="var(--Color-Text-Text-Warning, #f40)"
           />
         </div>
@@ -265,11 +265,11 @@ export default function Users() {
         <div className="flex items-start gap-5">
           <CustomSelect
             variant="secondary"
-            options={[{ value: "last7days", label: "All Users" }]}
+            options={[{ value: "last7days", label: t("users.filters.allUsers") }]}
           />
           <CustomSelect
             variant="secondary"
-            options={[{ value: "last7days", label: "Sort By" }]}
+            options={[{ value: "last7days", label: t("users.filters.sortBy") }]}
           />
         </div>
       </div>

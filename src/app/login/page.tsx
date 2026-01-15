@@ -8,6 +8,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useLogin } from "@/api/hooks/useAuth";
 import { useEffect } from 'react';
+import toast from "react-hot-toast";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -110,12 +111,6 @@ export default function SignupPage() {
               >
                 {t("signup.loginButton")}
               </CustomButton>
-
-              {loginMutation.isError && (
-                <div className="w-full text-red-500 text-sm text-center">
-                  {loginMutation.error?.message || "Login failed. Please try again."}
-                </div>
-              )}
 
               <div className="self-end">
                 <CustomButton
