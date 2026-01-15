@@ -3,7 +3,6 @@ import Script from "next/script";
 import { Inter } from "next/font/google";
 import "@/app/globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
-import ProtectAllPages from "@/components/auth/ProtectAllPages";
 
 const inter = Inter({ subsets: ["latin"] });
 

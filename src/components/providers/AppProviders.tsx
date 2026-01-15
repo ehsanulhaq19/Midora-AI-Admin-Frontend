@@ -1,42 +1,52 @@
-'use client'
+"use client";
 
-import React, { useEffect, useState } from 'react'
-import { ThemeProvider } from '@/hooks/use-theme'
-import { LanguageProvider } from '@/hooks/use-language'
-import { ThemeInitializer } from '@/components/ui/theme-initializer'
-import { ReduxProvider } from '@/components/providers/ReduxProvider'
+import React, { useEffect, useState } from "react";
+import { ThemeProvider } from "@/hooks/use-theme";
+import { LanguageProvider } from "@/hooks/use-language";
+import { ThemeInitializer } from "@/components/ui/theme-initializer";
+import { ReduxProvider } from "@/components/providers/ReduxProvider";
+
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 interface AppProvidersProps {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
-/**
- * Wraps all client-side providers and defers rendering until after mount
- * to avoid SSR/CSR hydration mismatches around Suspense boundaries.
- */
 export const AppProviders: React.FC<AppProvidersProps> = ({ children }) => {
-  const [mounted, setMounted] = useState(false)
+  const [mounted, setMounted] = useState(false);
+
+  // Create QueryClient once
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 60 * 1000, // 1 min
+            refetchOnWindowFocus: true,
+          },
+        },
+      })
+  );
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
+    setMounted(true);
+  }, []);
 
-  // Render a minimal, stable shell during SSR/initial hydration
+  // Prevent hydration mismatch
   if (!mounted) {
-    return <div className="min-h-screen app-bg-primary" />
+    return <div className="min-h-screen app-bg-primary" />;
   }
 
   return (
-    <LanguageProvider>
-      <ThemeProvider>
-        <ThemeInitializer />
-        <ReduxProvider>
-          <div className="min-h-screen app-bg-primary">
-            {children}
-          </div>
-        </ReduxProvider>
-      </ThemeProvider>
-    </LanguageProvider>
-  )
-}
-
+    <QueryClientProvider client={queryClient}>
+      <LanguageProvider>
+        <ThemeProvider>
+          <ThemeInitializer />
+          <ReduxProvider>
+            <div className="min-h-screen app-bg-primary">{children}</div>
+          </ReduxProvider>
+        </ThemeProvider>
+      </LanguageProvider>
+    </QueryClientProvider>
+  );
+};

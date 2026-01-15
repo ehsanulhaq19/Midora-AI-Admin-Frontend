@@ -1,6 +1,5 @@
 export type UserRole = 'user' | 'admin' | 'moderator'
 
-
 export interface User {
     id: string
     email: string
@@ -12,5 +11,37 @@ export interface User {
     emailVerified: boolean
     createdAt: Date
     updatedAt: Date
+}
+
+// API Request Types
+export interface LoginRequest {
+    email: string
+    password: string
+}
+
+export interface RefreshTokenRequest {
+    refresh_token: string
+}
+
+// API Response Types
+export interface AuthTokens {
+    access_token: string
+    refresh_token: string
+    token_type: string
+}
+
+export interface LoginResponse {
+    success: boolean
+    data: AuthTokens
+}
+
+export interface RefreshTokenResponse {
+    success: boolean
+    data: AuthTokens
+}
+
+export interface UserResponse {
+    success: boolean
+    data: User
 }
 

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useAppSelector } from '@/store/hooks'
 import { Spinner } from '@/components/ui/loaders'
 import { tokenManager } from '@/lib/token-manager'
+import { useInitializeAuth } from '@/api/hooks/useAuth'
 
 interface AuthGuardProps {
   children: React.ReactNode
@@ -24,9 +25,18 @@ export const AuthGuard: React.FC<AuthGuardProps> = ({
 }) => {
   const router = useRouter()
   const { isAuthenticated, isLoading } = useAppSelector((state) => state.auth)
+  const initAuthMutation = useInitializeAuth()
+
+  // Initialize auth from cookies on mount
+  useEffect(() => {
+    const hasValidTokens = tokenManager.hasValidTokens()
+    if (hasValidTokens && !isAuthenticated) {
+      initAuthMutation.mutate()
+    }
+  }, [])
 
   useEffect(() => {
-    if (!isLoading) {
+    if (!isLoading && !initAuthMutation.isPending) {
       const hasValidTokens = tokenManager.hasValidTokens()
       
       if (!isAuthenticated && !hasValidTokens) {
@@ -35,9 +45,9 @@ export const AuthGuard: React.FC<AuthGuardProps> = ({
         router.push(loginUrl)
       }
     }
-  }, [isAuthenticated, isLoading, router])
+  }, [isAuthenticated, isLoading, initAuthMutation.isPending, router])
 
-  if (isLoading) {
+  if (isLoading || initAuthMutation.isPending) {
     return <>{fallback}</>
   }
 

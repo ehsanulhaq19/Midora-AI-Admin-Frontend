@@ -6,14 +6,16 @@ import { useRouter } from "next/navigation";
 import { useTranslation } from "@/hooks/use-language";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { useState } from 'react';
+import { useLogin } from "@/api/hooks/useAuth";
+import { useEffect } from 'react';
 
 export default function SignupPage() {
   const router = useRouter();
   const { t } = useTranslation();
+  const loginMutation = useLogin();
 
   const validationSchema = Yup.object().shape({
-    username: Yup.string().required("Username is required"),
+    username: Yup.string().email("Please enter a valid email").required("Email is required"),
     password: Yup.string()
       .required("Password is required")
       .min(8, "Password must be at least 8 characters"),
@@ -23,15 +25,17 @@ export default function SignupPage() {
     initialValues: { username: "", password: "" },
     validationSchema,
     onSubmit: async (values) => {
-      setIsLoading(true);
-      // simulate async login
-      await new Promise((res) => setTimeout(res, 1000));
-      router.push("/dashboard");
-      setIsLoading(false);
+      loginMutation.mutate({
+        email: values.username,
+        password: values.password,
+      });
     },
   });
 
-  const [isLoading, setIsLoading] = useState(false);
+  // Redirect to dashboard if already authenticated
+  useEffect(() => {
+    // This will be handled by the login mutation's onSuccess callback
+  }, []);
 
   const handleForgotPasswordClick = () => {
     router.push("/login/forgot-password");
@@ -101,11 +105,17 @@ export default function SignupPage() {
               <CustomButton
                 fullWidth
                 type="submit"
-                isLoading={isLoading}
-                disabled={isLoading || formik.isSubmitting}
+                isLoading={loginMutation.isPending}
+                disabled={loginMutation.isPending || formik.isSubmitting}
               >
                 {t("signup.loginButton")}
               </CustomButton>
+
+              {loginMutation.isError && (
+                <div className="w-full text-red-500 text-sm text-center">
+                  {loginMutation.error?.message || "Login failed. Please try again."}
+                </div>
+              )}
 
               <div className="self-end">
                 <CustomButton
