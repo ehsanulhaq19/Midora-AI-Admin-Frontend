@@ -1,118 +1,91 @@
 "use client";
+import React from "react";
 import CustomTable from "@/components/common/Table/CustomTable";
 import DetailCard from "@/components/dashboad/DetailCard";
 import Subscriptions from "@/components/dashboad/Subscriptions";
 import UsersFromDifferentAreas from "@/components/dashboad/UsersFromDifferentAreas";
 import UsersSummary from "@/components/dashboad/UsersSummary";
-import { AdminLayout } from "@/components/layout";
 import HeadingButton from "@/components/ui/heading_button";
 import BulletCircleBlack from "@/icons/bullet-circle-black";
 import ActionsMenu from "@/components/common/ActionsMenu";
 import { useTranslation } from "@/hooks/use-language";
 import { useAnalytics } from "@/api/hooks/useDashboard";
 import { ScreenLoader } from "@/components/ui/loaders";
-
-// Dummy data for the table
-const dummyData = [
-  {
-    id: 1,
-    name: "Alice Johnson",
-    email: "alice@example.com",
-    subscription: "Pro",
-    activeSince: "2022-01-15",
-    queriesConsumed: 120,
-    status: "Active",
-    actions: "Edit",
-  },
-  {
-    id: 2,
-    name: "Bob Smith",
-    email: "bob@example.com",
-    subscription: "Basic",
-    activeSince: "2021-11-05",
-    queriesConsumed: 85,
-    status: "Suspended",
-    actions: "Edit",
-  },
-  {
-    id: 3,
-    name: "Carol Young",
-    email: "carol@example.com",
-    subscription: "Pro",
-    activeSince: "2022-06-20",
-    queriesConsumed: 200,
-    status: "Active",
-    actions: "Edit",
-  },
-  {
-    id: 4,
-    name: "David Lee",
-    email: "david@example.com",
-    subscription: "Basic",
-    activeSince: "2021-08-10",
-    queriesConsumed: 50,
-    status: "Pending",
-    actions: "Edit",
-  },
-  {
-    id: 5,
-    name: "Eva Green",
-    email: "eva@example.com",
-    subscription: "Pro",
-    activeSince: "2023-02-28",
-    queriesConsumed: 95,
-    status: "Active",
-    actions: "Edit",
-  },
-];
+import { useUsers } from "@/api/hooks/useUsers";
 
 export default function Dashboard() {
   const { t } = useTranslation();
-  const { data: analyticsData, isLoading, error } = useAnalytics();
+  const [page, setPage] = React.useState(1);
+  const [pageSize, setPageSize] = React.useState(1);
+
+  const {
+    data: analyticsData,
+    isLoading: isLoadingAnalytics,
+    error,
+  } = useAnalytics();
+  const { data, isLoading: isLoadingUsers } = useUsers({
+    page,
+    limit: pageSize,
+    order_by: "-created_at",
+    last7days: true,
+  });
+
+  if (isLoadingAnalytics) return <ScreenLoader />;
 
   const columns = [
     {
-      header: t("dashboard.columns.name"),
-      accessorKey: "name",
-      cell: (info: any) => (
-        <div className="flex items-start gap-2">
-          <div className="w-[40px] h-[40px]  rounded-full border border-[rgba(0,0,0,0)] bg-gray-300 overflow-hidden">
-            <img
-              src={`https://i.pravatar.cc/150?u=${info.getValue()}`}
-              alt="User Avatar"
-              className="w-full h-full object-cover"
-            />
+      header: t("users.columns.name"),
+      accessorKey: "first_name", // or any existing key, just needed for sorting
+      cell: (info: any) => {
+        const { first_name, last_name, username } = info.row.original;
+
+        const fullName = [first_name, last_name].filter(Boolean).join(" ");
+
+        return (
+          <div className="flex items-start gap-2">
+            <div className="w-[40px] h-[40px] rounded-full bg-gray-300 overflow-hidden">
+              <img
+                src={`https://i.pravatar.cc/150?u=${username}`}
+                alt={fullName}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="flex flex-col items-start">
+              <p className="overflow-hidden text-ellipsis text-[#281D1B] font-['Public_Sans'] text-[15px] font-bold leading-[20px] tracking-[-0.075px] line-clamp-1">
+                {fullName}
+              </p>
+
+              <span className="overflow-hidden text-ellipsis text-[rgba(46,25,20,0.62)] font-['Public_Sans'] text-[13px] font-normal leading-[16px] tracking-[-0.065px]">
+                @{username}
+              </span>
+            </div>
           </div>
-          <div className="flex flex-col items-start">
-            <p className="overflow-hidden text-ellipsis text-[#281D1B] font-['Public_Sans'] text-[15px] font-bold leading-[20px] tracking-[-0.075px] self-stretch line-clamp-1">
-              {info.getValue()}
-            </p>
-            <span className="overflow-hidden text-ellipsis text-[rgba(46,25,20,0.62)] font-['Public_Sans'] text-[13px] font-normal leading-[16px] tracking-[-0.065px]">
-              {info.getValue()}
-            </span>
-          </div>
-        </div>
-      ),
+        );
+      },
     },
     {
       header: t("dashboard.columns.subscription"),
-      accessorKey: "subscription",
+      accessorKey: "active_plan",
       cell: (info: any) => (
-        <p className="table-content-styles">{info.getValue()}</p>
+        <p className="table-content-styles">{info.getValue() || "-"}</p>
       ),
     },
     {
       header: t("dashboard.columns.activeSince"),
-      accessorKey: "activeSince",
+      accessorKey: "active_since",
       cell: (info: any) => {
+        const value = info.getValue();
         return (
-          <span className={`table-content-styles`}>{info.getValue()}</span>
+          <span className="table-content-styles">
+            {value ? value.split("T")[0] : "-"}
+          </span>
         );
       },
     },
     {
       header: t("dashboard.columns.queriesConsumed"),
-      accessorKey: "queriesConsumed",
+      accessorKey: "total_queries_consumed",
       cell: (info: any) => {
         return (
           <span className={`table-content-styles`}>{info.getValue()}</span>
@@ -123,21 +96,25 @@ export default function Dashboard() {
       header: t("dashboard.columns.status"),
       accessorKey: "status",
       cell: (info: any) => {
+        const { is_active, is_verified } = info.row.original;
         let colorClass = "";
         let bulletColor = "";
-        const status = info.getValue();
-        if (status === "Active") {
+        let status = "";
+        if (is_active === true && is_verified === true) {
           colorClass =
             "text-[var(--Color-Text-Text-Success,#30D5C8)] bg-[var(--Color-Surface-Surface-Success)]";
           bulletColor = "#30D5C8";
-        } else if (status === "Suspended") {
+          status = "Active";
+        } else if (is_active === false) {
           colorClass =
             "text-[var(--Color-Text-Text-Warning,#f40)] bg-[var(--Color-Surface-Surface-Error)]";
           bulletColor = "#f40";
-        } else {
+          status = "Suspended";
+        } else if (is_verified === false) {
           colorClass =
             "text-[var(--Color-Text-Text-Info)] bg-[var(--Color-Surface-Surface-Info)]";
           bulletColor = "rgba(255,108,80,0.9)";
+          status = "Pending";
         }
 
         return (
@@ -185,10 +162,6 @@ export default function Dashboard() {
     },
   ];
 
-  if (isLoading) {
-    return <ScreenLoader />;
-  }
-
   if (error) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -196,6 +169,8 @@ export default function Dashboard() {
       </div>
     );
   }
+
+  const tableData = data?.items || [];
 
   return (
     <>
@@ -274,7 +249,17 @@ export default function Dashboard() {
         columns={columns}
         showTableName={true}
         showBottomBorder={false}
-        data={dummyData}
+        showSkeleton={isLoadingUsers}
+        isPagination={true}
+        data={tableData}
+        serverTotal={data?.meta?.total}
+        pageIndexProp={page - 1}
+        pageSizeProp={pageSize}
+        onPageChange={(p) => setPage(p + 1)}
+        onPageSizeChange={(s) => {
+          setPageSize(s);
+          setPage(1);
+        }}
       />
     </>
   );

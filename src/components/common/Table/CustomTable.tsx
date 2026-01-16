@@ -8,7 +8,6 @@ import {
 import TablePagination from "./TablePagination";
 import { CustomSelect } from "../Input/CustomSelect";
 import React from "react";
-import { ChevronsLeft, ChevronLeft, ChevronRight, ChevronsRight } from "lucide-react";
 
 type CustomTableProps = {
   tableName?: string;
@@ -19,6 +18,13 @@ type CustomTableProps = {
   className?: string;
   isPagination?: boolean;
   initialPageSize?: number;
+  showSkeleton?: boolean;
+  // Server-side pagination props
+  serverTotal?: number;
+  pageIndexProp?: number; // zero-based
+  pageSizeProp?: number;
+  onPageChange?: (pageIndex: number) => void; // zero-based
+  onPageSizeChange?: (pageSize: number) => void;
   paginationTextFirst?: boolean;
 };
 
@@ -26,11 +32,18 @@ export default function CustomTable({
   tableName = "New Users",
   showTableName = false,
   showBottomBorder = true,
+  showSkeleton = false,
   columns,
   data,
   className,
   isPagination = false,
-  initialPageSize = 10,
+  initialPageSize = 1,
+  // server-side pagination props (may be undefined)
+  serverTotal,
+  pageIndexProp,
+  pageSizeProp,
+  onPageChange,
+  onPageSizeChange,
 }: CustomTableProps) {
   // Pagination state (client-side)
   const [pageIndex, setPageIndex] = React.useState(0);
@@ -38,11 +51,21 @@ export default function CustomTable({
 
   const safeData = (data ?? []) as any[];
 
+  const serverMode =
+    typeof pageIndexProp === "number" ||
+    typeof pageSizeProp === "number" ||
+    typeof serverTotal === "number";
+
+  const effectivePageIndex = pageIndexProp ?? pageIndex;
+  const effectivePageSize = pageSizeProp ?? pageSize;
+
   const paginatedData = React.useMemo(() => {
     if (!isPagination) return safeData;
+    // If server-side mode is enabled, parent controls paging and we should not slice locally
+    if (serverMode) return safeData;
     const start = pageIndex * pageSize;
     return safeData.slice(start, start + pageSize);
-  }, [safeData, pageIndex, pageSize, isPagination]);
+  }, [safeData, pageIndex, pageSize, isPagination, serverMode]);
 
   const table = useReactTable({
     data: paginatedData as any[],
@@ -175,13 +198,19 @@ export default function CustomTable({
       </div>
       {isPagination && (
         <TablePagination
-          total={safeData.length}
-          pageIndex={pageIndex}
-          pageSize={pageSize}
-          onPageChange={(p) => setPageIndex(p)}
+          total={serverTotal ?? safeData.length}
+          pageIndex={effectivePageIndex}
+          pageSize={effectivePageSize}
+          onPageChange={(p) => {
+            if (onPageChange) onPageChange(p);
+            else setPageIndex(p);
+          }}
           onPageSizeChange={(s) => {
-            setPageSize(s)
-            setPageIndex(0)
+            if (onPageSizeChange) onPageSizeChange(s);
+            else {
+              setPageSize(s);
+              setPageIndex(0);
+            }
           }}
           simple={true}
         />
