@@ -8,6 +8,8 @@ import {
 import TablePagination from "./TablePagination";
 import { CustomSelect } from "../Input/CustomSelect";
 import React from "react";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 type CustomTableProps = {
   tableName?: string;
@@ -148,51 +150,90 @@ export default function CustomTable({
             ))}
           </thead>
           <tbody>
-            {table.getRowModel().rows.map((row) => (
-              <tr
-                key={row.id}
-                className="table-row"
-                style={{
-                  display: "grid",
-                  gridTemplateColumns,
-                  gap: "8px",
-                  alignItems: "center",
-                  borderBottom: showBottomBorder
-                    ? "1px solid var(--Color-Border-Border-Inactive, rgba(41, 50, 65, 0.10))"
-                    : undefined,
-                }}
-              >
-                {row.getVisibleCells().map((cell, idx) => (
-                  <td
-                    key={cell.id}
-                    className="table-body-cell table-cell-pad"
-                    // Left-align the action trigger but offset it by the same left padding
-                    style={{
-                      display: "block",
-                      paddingTop: showBottomBorder ? 30 : undefined,
-                      paddingBottom: showBottomBorder ? 30 : undefined,
-                      ...(idx === headerCount - 1
-                        ? {
-                            justifySelf: showBottomBorder ? "end" : "start",
-                            textAlign: "left",
-                            paddingLeft: 16,
-                          }
-                        : {}),
-                    }}
-                  >
-                    <span
-                      className="truncate block"
-                      title={String(cell.getValue() ?? "")}
+            {showSkeleton ? (
+              Array.from({ length: isPagination ? effectivePageSize : Math.max(5, headerCount || 1) }).map((_, rIdx) => (
+                <tr
+                  key={`skeleton-${rIdx}`}
+                  className="table-row"
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns,
+                    gap: "8px",
+                    alignItems: "center",
+                    borderBottom: showBottomBorder
+                      ? "1px solid var(--Color-Border-Border-Inactive, rgba(41, 50, 65, 0.10))"
+                      : undefined,
+                  }}
+                >
+                  {Array.from({ length: Math.max(1, headerCount) }).map((__, cIdx) => (
+                    <td
+                      key={`skeleton-cell-${rIdx}-${cIdx}`}
+                      className="table-body-cell table-cell-pad"
+                      style={{
+                        display: "block",
+                        paddingTop: showBottomBorder ? 30 : undefined,
+                        paddingBottom: showBottomBorder ? 30 : undefined,
+                        ...(cIdx === headerCount - 1
+                          ? {
+                              justifySelf: showBottomBorder ? "end" : "start",
+                              textAlign: "left",
+                              paddingLeft: 16,
+                            }
+                          : {}),
+                      }}
                     >
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext()
-                      )}
-                    </span>
-                  </td>
-                ))}
-              </tr>
-            ))}
+                      <Skeleton height={16} />
+                    </td>
+                  ))}
+                </tr>
+              ))
+            ) : (
+              table.getRowModel().rows.map((row) => (
+                <tr
+                  key={row.id}
+                  className="table-row"
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns,
+                    gap: "8px",
+                    alignItems: "center",
+                    borderBottom: showBottomBorder
+                      ? "1px solid var(--Color-Border-Border-Inactive, rgba(41, 50, 65, 0.10))"
+                      : undefined,
+                  }}
+                >
+                  {row.getVisibleCells().map((cell, idx) => (
+                    <td
+                      key={cell.id}
+                      className="table-body-cell table-cell-pad"
+                      // Left-align the action trigger but offset it by the same left padding
+                      style={{
+                        display: "block",
+                        paddingTop: showBottomBorder ? 30 : undefined,
+                        paddingBottom: showBottomBorder ? 30 : undefined,
+                        ...(idx === headerCount - 1
+                          ? {
+                              justifySelf: showBottomBorder ? "end" : "start",
+                              textAlign: "left",
+                              paddingLeft: 16,
+                            }
+                          : {}),
+                      }}
+                    >
+                      <span
+                        className="truncate block"
+                        title={String(cell.getValue() ?? "")}
+                      >
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext()
+                        )}
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>

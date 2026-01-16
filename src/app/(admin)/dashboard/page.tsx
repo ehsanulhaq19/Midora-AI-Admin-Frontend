@@ -16,7 +16,7 @@ import { useUsers } from "@/api/hooks/useUsers";
 export default function Dashboard() {
   const { t } = useTranslation();
   const [page, setPage] = React.useState(1);
-  const [pageSize, setPageSize] = React.useState(1);
+  const [pageSize, setPageSize] = React.useState(2);
 
   const {
     data: analyticsData,
