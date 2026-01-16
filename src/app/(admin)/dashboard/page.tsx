@@ -9,6 +9,8 @@ import HeadingButton from "@/components/ui/heading_button";
 import BulletCircleBlack from "@/icons/bullet-circle-black";
 import ActionsMenu from "@/components/common/ActionsMenu";
 import { useTranslation } from "@/hooks/use-language";
+import { useAnalytics } from "@/api/hooks/useDashboard";
+import { ScreenLoader } from "@/components/ui/loaders";
 
 // Dummy data for the table
 const dummyData = [
@@ -66,6 +68,7 @@ const dummyData = [
 
 export default function Dashboard() {
   const { t } = useTranslation();
+  const { data: analyticsData, isLoading, error } = useAnalytics();
 
   const columns = [
     {
@@ -181,6 +184,19 @@ export default function Dashboard() {
       },
     },
   ];
+
+  if (isLoading) {
+    return <ScreenLoader />;
+  }
+
+  if (error) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <p className="text-red-500">Failed to load analytics data</p>
+      </div>
+    );
+  }
+
   return (
     <>
       {/* Your page content here */}
@@ -207,22 +223,31 @@ export default function Dashboard() {
       <div className="flex  flex-wrap items-start gap-6 mb-6 ">
         <DetailCard
           Title={t("dashboard.totalUsers")}
-          Value="10,000"
+          Value={
+            analyticsData?.overall_metrics.total_users.toLocaleString() || "0"
+          }
           Percentage="+5%"
         />
         <DetailCard
           Title={t("dashboard.activeUsers")}
-          Value="12,000"
+          Value={
+            analyticsData?.overall_metrics.active_users.toLocaleString() || "0"
+          }
           Percentage="-5%"
         />
         <DetailCard
           Title={t("dashboard.totalQueries")}
-          Value="11,000"
+          Value={
+            analyticsData?.overall_metrics.total_queries.toLocaleString() || "0"
+          }
           Percentage="-5%"
         />
         <DetailCard
           Title={t("dashboard.subscriptions")}
-          Value="18,000"
+          Value={
+            analyticsData?.overall_metrics.active_subscriptions.toLocaleString() ||
+            "0"
+          }
           Percentage="+5%"
         />
       </div>
@@ -231,7 +256,13 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
         {/* First Grid Data  */}
         <div className="flex flex-col gap-5">
-          <UsersSummary />
+          <UsersSummary
+            userMetrics={analyticsData?.user_metrics}
+            activeUsers={
+              analyticsData?.overall_metrics.active_users.toLocaleString() ||
+              "0"
+            }
+          />
           <Subscriptions />
         </div>
         <UsersFromDifferentAreas />

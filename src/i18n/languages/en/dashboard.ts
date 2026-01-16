@@ -8,6 +8,7 @@ export const dashboard = {
   newUpcomingUsers: 'New Users',
   activeUsers: 'Active Users',
   inactiveUsers: 'Inactive Users',
+  verifiedUsers: 'Verified Users',
   abusiveUsers: 'Abusive Users',
   subscriptions: 'Subscriptions',
   usersByCountry: 'Users By Country',

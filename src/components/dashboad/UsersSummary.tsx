@@ -3,12 +3,22 @@ import { CustomSelect } from "../common/Input/CustomSelect";
 import { useTranslation } from "@/hooks/use-language";
 // removed individual line imports
 import UsersCard from "./UsersSummaryCard";
+import { UserMetrics } from "@/api/dashboard/types";
+
+type UsersSummaryProps = {
+  userMetrics: UserMetrics;
+  activeUsers?: string;
+  Value?: string;
+  Percentage?: string;
+  isSuccess?: boolean;
+};
 
 export default function UsersSummary({
+  userMetrics,
   Value = "10,000",
   Percentage = "+3.4%",
   isSuccess = true,
-}) {
+}: UsersSummaryProps) {
   const { t } = useTranslation();
   const percentageBg = isSuccess
     ? "bg-[var(--Color-Surface-Surface-Success,rgba(40,199,162,0.20))]"
@@ -48,7 +58,7 @@ export default function UsersSummary({
               text-[var(--Color-Text-Text-Seconary,#1F1740)]
             "
           >
-            {Value}
+            {userMetrics.total_users || Value}
           </p>
           {/* Percentage badge */}
           <div
@@ -119,19 +129,19 @@ export default function UsersSummary({
         />
         <UsersCard
           Title={t("dashboard.activeUsers")}
-          Value="2,3K"
+          Value={String(userMetrics.active_users) || "1,6K"}
           Percentage="+11.4%"
           BulletColor="Green"
         />
         <UsersCard
           Title={t("dashboard.inactiveUsers")}
-          Value="1,1K"
+          Value={String(userMetrics.inactive_users) || "1,6K"}
           Percentage="+3.4%"
           BulletColor="Yellow"
         />
         <UsersCard
-          Title={t("dashboard.abusiveUsers")}
-          Value="1,6K"
+          Title={t("dashboard.verifiedUsers")}
+          Value={String(userMetrics.verified_users) || "1,6K"}
           Percentage="+7.0%"
           BulletColor="Black"
         />
