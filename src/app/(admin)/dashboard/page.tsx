@@ -13,6 +13,70 @@ import { useAnalytics } from "@/api/hooks/useDashboard";
 import { ScreenLoader } from "@/components/ui/loaders";
 import { useUsers } from "@/api/hooks/useUsers";
 
+// Client-shaped dummy data (matches table columns / API shape)
+const clientDummyData = [
+  {
+    uuid: "user-1",
+    first_name: "Alice",
+    last_name: "Johnson",
+    username: "alicej",
+    email: "alice@example.com",
+    active_plan: "Pro",
+    active_since: "2022-01-15T10:00:00Z",
+    total_queries_consumed: 120,
+    is_active: true,
+    is_verified: true,
+  },
+  {
+    uuid: "user-2",
+    first_name: "Bob",
+    last_name: "Smith",
+    username: "bobsmith",
+    email: "bob@example.com",
+    active_plan: "Basic",
+    active_since: "2021-11-05T08:30:00Z",
+    total_queries_consumed: 85,
+    is_active: false,
+    is_verified: true,
+  },
+  {
+    uuid: "user-3",
+    first_name: "Carol",
+    last_name: "Young",
+    username: "caroly",
+    email: "carol@example.com",
+    active_plan: "Pro",
+    active_since: "2022-06-20T12:15:00Z",
+    total_queries_consumed: 200,
+    is_active: true,
+    is_verified: true,
+  },
+  {
+    uuid: "user-4",
+    first_name: "David",
+    last_name: "Lee",
+    username: "davidl",
+    email: "david@example.com",
+    active_plan: "Basic",
+    active_since: "2021-08-10T09:00:00Z",
+    total_queries_consumed: 50,
+    is_active: true,
+    is_verified: false,
+  },
+  {
+    uuid: "user-5",
+    first_name: "Eva",
+    last_name: "Green",
+    username: "evag",
+    email: "eva@example.com",
+    active_plan: "Pro",
+    active_since: "2023-02-28T14:20:00Z",
+    total_queries_consumed: 95,
+    is_active: true,
+    is_verified: true,
+  },
+];
+
 export default function Dashboard() {
   const { t } = useTranslation();
   const [page, setPage] = React.useState(1);
@@ -231,13 +295,12 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
         {/* First Grid Data  */}
         <div className="flex flex-col gap-5">
-          <UsersSummary
-            userMetrics={analyticsData?.user_metrics}
-            activeUsers={
-              analyticsData?.overall_metrics.active_users.toLocaleString() ||
-              "0"
-            }
-          />
+          {analyticsData?.user_metrics && (
+            <UsersSummary
+              userMetrics={analyticsData.user_metrics}
+              activeUsers={analyticsData.overall_metrics.active_users.toLocaleString()}
+            />
+          )}
           <Subscriptions />
         </div>
         <UsersFromDifferentAreas />

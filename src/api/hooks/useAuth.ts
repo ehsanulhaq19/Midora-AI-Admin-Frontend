@@ -6,6 +6,7 @@ import { loginSuccess, logout as logoutAction, initializeAuth } from '@/store/sl
 import { tokenManager } from '@/lib/token-manager'
 import * as authApi from '../auth/authApi'
 import type { LoginRequest, User } from '../auth/types'
+import type { ForgotPasswordRequest, ForgotPasswordResponse } from '../auth/types'
 
 /**
  * Custom hook for user login
@@ -229,6 +230,26 @@ export const useInitializeAuth = () => {
     onError: (error) => {
       console.error('Auth initialization error:', error)
       tokenManager.clearTokens()
+    },
+  })
+}
+
+/**
+ * Hook to initiate forgot-password flow
+ */
+export const useForgotPassword = () => {
+  return useMutation({
+    mutationFn: (payload: ForgotPasswordRequest) => authApi.forgotPassword(payload),
+    onSuccess: (response: ForgotPasswordResponse) => {
+      if (response?.success) {
+        toast.success(response.data?.message || 'Password reset code sent')
+      } else {
+        toast.error('Failed to send password reset code')
+      }
+    },
+    onError: (error: any) => {
+      const msg = error?.response?.data?.detail?.error_message || error.message || 'Failed to send password reset code'
+      toast.error(msg)
     },
   })
 }

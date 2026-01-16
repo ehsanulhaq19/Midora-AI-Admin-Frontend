@@ -45,3 +45,15 @@ export interface UserResponse {
     data: User
 }
 
+export interface ForgotPasswordRequest {
+    email: string
+}
+
+export interface ForgotPasswordResponse {
+    success: boolean
+    data: {
+        message: string
+        email: string
+    }
+}
+

@@ -65,3 +65,15 @@ export const logout = async (): Promise<void> => {
     method: 'POST',
   })
 }
+
+/**
+ * Initiate forgot-password flow by sending an OTP/code to user's email
+ */
+export const forgotPassword = async (payload: { email: string }) => {
+  return makeApiCall<any>({
+    url: 'auth/forgot-password',
+    method: 'POST',
+    data: payload,
+    noAuth: true,
+  })
+}

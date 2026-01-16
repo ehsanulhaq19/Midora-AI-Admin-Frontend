@@ -5,6 +5,7 @@ import CustomInput from "@/components/common/Input/CustomInput";
 import { useTranslation } from "@/hooks/use-language";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { useForgotPassword } from "@/api/hooks/useAuth";
 
 export default function forgotPassword() {
   const router = useRouter();
@@ -14,12 +15,17 @@ export default function forgotPassword() {
     email: Yup.string().email("Invalid email").required("Email is required"),
   });
 
+  const forgotMutation = useForgotPassword();
+
   const formik = useFormik({
     initialValues: { email: "" },
     validationSchema,
     onSubmit: (values) => {
-      // TODO: call forgot-password API
-      router.push("/login/new-password");
+      forgotMutation.mutate(values, {
+        onSuccess: () => {
+          router.push("/login/new-password");
+        },
+      });
     },
   });
 
@@ -79,7 +85,7 @@ export default function forgotPassword() {
               <CustomButton
                 type="submit"
                 fullWidth
-                disabled={formik.isSubmitting}
+                disabled={forgotMutation.isPending}
               >
                 {t("signup.sendEmail")}
               </CustomButton>
