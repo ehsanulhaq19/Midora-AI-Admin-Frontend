@@ -15,6 +15,7 @@ type CustomTableProps = {
   tableName?: string;
   columns?: ColumnDef<any, any>[];
   data?: any[];
+  noPadding?: boolean;
   showTableName?: boolean;
   showBottomBorder?: boolean;
   className?: string;
@@ -35,6 +36,7 @@ export default function CustomTable({
   showTableName = false,
   showBottomBorder = true,
   showSkeleton = false,
+  noPadding = false,
   columns,
   data,
   className,
@@ -88,7 +90,7 @@ export default function CustomTable({
   return (
     <div
       className={`${
-        showBottomBorder ? "p-1" : "p-6"
+        showBottomBorder ? "p-1" : noPadding ? "p-0" : "p-6"
       } bg-[color:var(--tokens-color-surface-surface-neutral)] rounded-2xl ${
         className ?? ""
       }`}

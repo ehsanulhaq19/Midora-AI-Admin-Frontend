@@ -1,5 +1,6 @@
 export const users = {
     title: 'Users',
+    profile: "User Profile",
     columns: {
         name: 'Name',
         subscription: 'Subscription',

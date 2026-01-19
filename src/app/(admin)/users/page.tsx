@@ -6,6 +6,8 @@ import ActionsMenu from "@/components/common/ActionsMenu";
 import { useTranslation } from "@/hooks/use-language";
 import DetailsCard from "@/components/users/DetailsCard";
 import { CustomSelect } from "@/components/common/Input/CustomSelect";
+import { useState } from "react";
+import UserProfileModal from "@/components/users/UserProfileModal";
 
 // Dummy data for the table
 const dummyData = [
@@ -16,7 +18,7 @@ const dummyData = [
     subscription: "Pro",
     activeSince: "2022-01-15",
     queriesConsumed: 120,
-    status: "Active",
+    status: "Unpaid",
     plan: "Lite",
     actions: "Edit",
   },
@@ -27,7 +29,7 @@ const dummyData = [
     subscription: "Basic",
     activeSince: "2021-11-05",
     queriesConsumed: 85,
-    status: "Suspended",
+    status: "Abusive",
     plan: "Custom",
     actions: "Edit",
   },
@@ -38,7 +40,7 @@ const dummyData = [
     subscription: "Pro",
     activeSince: "2022-06-20",
     queriesConsumed: 200,
-    status: "Active",
+    status: "Paid",
     plan: "Power",
     actions: "Edit",
   },
@@ -49,7 +51,7 @@ const dummyData = [
     subscription: "Basic",
     activeSince: "2021-08-10",
     queriesConsumed: 50,
-    status: "Pending",
+    status: "Paid",
     plan: "Power Plus",
     actions: "Edit",
   },
@@ -60,7 +62,7 @@ const dummyData = [
     subscription: "Pro",
     activeSince: "2023-02-28",
     queriesConsumed: 95,
-    status: "Active",
+    status: "Paid",
     plan: "Power Plus",
     actions: "Edit",
   },
@@ -68,6 +70,8 @@ const dummyData = [
 
 export default function Users() {
   const { t } = useTranslation();
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState<any | null>(null);
 
   const columns = [
     {
@@ -129,11 +133,11 @@ export default function Users() {
         let colorClass = "";
         let bulletColor = "";
         const status = info.getValue();
-        if (status === "Active") {
+        if (status === "Paid") {
           colorClass =
             "text-[var(--Color-Text-Text-Success,#30D5C8)] bg-[var(--Color-Surface-Surface-Success)]";
           bulletColor = "#30D5C8";
-        } else if (status === "Suspended") {
+        } else if (status === "Abusive") {
           colorClass =
             "text-[var(--Color-Text-Text-Warning,#f40)] bg-[var(--Color-Surface-Surface-Error)]";
           bulletColor = "#f40";
@@ -224,6 +228,13 @@ export default function Users() {
                   label: t("common.delete"),
                   onClick: () => console.log("Delete", info.row.original),
                 },
+                {
+                  label: "Profile",
+                  onClick: () => {
+                    setSelectedUser(info.row.original);
+                    setIsProfileModalOpen(true);
+                  },
+                },
               ]}
             />
           </div>
@@ -235,52 +246,66 @@ export default function Users() {
   return (
     <>
       {/* Your page content here */}
-      <div className="mb-[36px]">
-        <HeadingButton heading={t("users.title")} />
-      </div>
 
-      {/* Details Card*/}
-      <div className="pt-10 lg:pt-0 flex w-full gap-6 flex-wrap items-start justify-between mb-6">
-        {/* Cards container */}
-        <div className="flex gap-6 flex-wrap flex-1">
-          <DetailsCard
-            title={t("users.cards.paidUsers")}
-            titleColor="var(--Color-Text-Text-Success, #30D5C8)"
-          />
-          <DetailsCard
-            title={t("users.cards.unpaidUsers")}
-            titleColor="var(--Color-Text-Text-Brand, #6B4392)"
-          />
-          <DetailsCard
-            title={t("users.cards.abusiveUsers")}
-            titleColor="var(--Color-Text-Text-Info, #ff6c50e6)"
-          />
-          <DetailsCard
-            title={t("users.cards.inactiveUsers")}
-            titleColor="var(--Color-Text-Text-Warning, #f40)"
+      {!isProfileModalOpen && (
+        <div>
+          {" "}
+          <div className="mb-[36px]">
+            <HeadingButton heading={t("users.title")} />
+          </div>
+          <div className="pt-10 lg:pt-0 flex w-full gap-6 flex-wrap items-start justify-between mb-6">
+            {/* Cards container */}
+            <div className="flex gap-6 flex-wrap flex-1">
+              <DetailsCard
+                title={t("users.cards.paidUsers")}
+                titleColor="var(--Color-Text-Text-Success, #30D5C8)"
+              />
+              <DetailsCard
+                title={t("users.cards.unpaidUsers")}
+                titleColor="var(--Color-Text-Text-Brand, #6B4392)"
+              />
+              <DetailsCard
+                title={t("users.cards.abusiveUsers")}
+                titleColor="var(--Color-Text-Text-Info, #ff6c50e6)"
+              />
+              <DetailsCard
+                title={t("users.cards.inactiveUsers")}
+                titleColor="var(--Color-Text-Text-Warning, #f40)"
+              />
+            </div>
+
+            {/* Select */}
+            <div className="flex items-start gap-5">
+              <CustomSelect
+                variant="secondary"
+                options={[
+                  { value: "last7days", label: t("users.filters.allUsers") },
+                ]}
+              />
+              <CustomSelect
+                variant="secondary"
+                options={[
+                  { value: "last7days", label: t("users.filters.sortBy") },
+                ]}
+              />
+            </div>
+          </div>
+          {/* Table */}
+          <CustomTable
+            tableName={t("dashboard.newUpcomingUsers")}
+            columns={columns}
+            className="!bg-white"
+            data={dummyData}
           />
         </div>
+      )}
 
-        {/* Select */}
-        <div className="flex items-start gap-5">
-          <CustomSelect
-            variant="secondary"
-            options={[{ value: "last7days", label: t("users.filters.allUsers") }]}
-          />
-          <CustomSelect
-            variant="secondary"
-            options={[{ value: "last7days", label: t("users.filters.sortBy") }]}
-          />
-        </div>
-      </div>
-
-      {/* Table */}
-      <CustomTable
-        tableName={t("dashboard.newUpcomingUsers")}
-        columns={columns}
-        className="!bg-white"
-        data={dummyData}
-      />
+      {isProfileModalOpen && (
+        <UserProfileModal
+          onBack={() => setIsProfileModalOpen(false)}
+          user={selectedUser}
+        />
+      )}
     </>
   );
 }

@@ -4,7 +4,7 @@ interface CustomButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
   isLoading?: boolean;
-  variant?: "primary" | "secondary" | "outline";
+  variant?: "primary" | "secondary" | "third";
   fullWidth?: boolean;
   isAnchorTag?: boolean; // new prop
 }
@@ -18,6 +18,24 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   className = "",
   ...props
 }) => {
+  // Variant styles
+  let variantClasses = "";
+  switch (variant) {
+    case "secondary":
+      variantClasses =
+        "bg-[#6B4392] text-[#FFFEFE] px-[36px] py-[18px] text-[16px] font-['SF Pro'] font-normal leading-normal tracking-[-0.48px]";
+      break;
+    case "third":
+      variantClasses =
+        "bg-[var(--Color-Surface-Surface-Button-Inactive)] text-[var(--Color-Text-Text-Brand,#6B4392)] px-[36px] py-[18px] text-[16px] font-['SF Pro'] font-normal leading-normal tracking-[-0.48px]";
+      break;
+    case "primary":
+    default:
+      variantClasses =
+        "bg-surface-button-active text-[#FFFEFE] px-[74px] py-[18px] text-base font-SF-Pro font-normal leading-normal tracking-[-0.03em]";
+      break;
+  }
+
   if (isAnchorTag) {
     return (
       <span
@@ -43,25 +61,18 @@ const CustomButton: React.FC<CustomButtonProps> = ({
       className={`
         flex
         ${fullWidth ? "w-full" : "w-[360px]"}
-        px-[74px]
-        py-[18px]
         justify-center
         items-center
         gap-[10px]
         rounded-[12px]
-        bg-surface-button-active
-        text-[#FFFEFE]
-        font-SF-Pro
-        text-base
-        font-normal
-        leading-normal
-        tracking-[-0.03em]
         transition-all
         duration-200
         hover:opacity-90
         active:scale-[0.98]
         disabled:opacity-50
         disabled:cursor-not-allowed
+        ${variantClasses}
+        ${isLoading ? "opacity-50 cursor-not-allowed" : ""}
         ${className}
       `}
       {...props}
