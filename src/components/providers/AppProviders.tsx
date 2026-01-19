@@ -7,6 +7,7 @@ import { ThemeInitializer } from "@/components/ui/theme-initializer";
 import { ReduxProvider } from "@/components/providers/ReduxProvider";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { Toaster } from "react-hot-toast";
 
 interface AppProvidersProps {
@@ -22,7 +23,6 @@ export const AppProviders: React.FC<AppProvidersProps> = ({ children }) => {
       new QueryClient({
         defaultOptions: {
           queries: {
-            staleTime: 60 * 1000, // 1 min
             refetchOnWindowFocus: true,
           },
         },
@@ -49,6 +49,9 @@ export const AppProviders: React.FC<AppProvidersProps> = ({ children }) => {
           </ReduxProvider>
         </ThemeProvider>
       </LanguageProvider>
+
+      {/* React Query DevTools */}
+      <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   );
 };

@@ -4,13 +4,15 @@ import { useTranslation } from "@/hooks/use-language";
 // removed individual line imports
 import UsersCard from "./UsersSummaryCard";
 import { UserMetrics } from "@/api/dashboard/types";
+import Skeleton from "react-loading-skeleton";
 
 type UsersSummaryProps = {
-  userMetrics: UserMetrics;
+  userMetrics?: UserMetrics;
   activeUsers?: string;
   Value?: string;
   Percentage?: string;
   isSuccess?: boolean;
+  loading?: boolean;
 };
 
 export default function UsersSummary({
@@ -18,6 +20,7 @@ export default function UsersSummary({
   Value = "10,000",
   Percentage = "+3.4%",
   isSuccess = true,
+  loading = false,
 }: UsersSummaryProps) {
   const { t } = useTranslation();
   const percentageBg = isSuccess
@@ -58,7 +61,11 @@ export default function UsersSummary({
               text-[var(--Color-Text-Text-Seconary,#1F1740)]
             "
           >
-            {userMetrics.total_users || Value}
+            {loading ? (
+              <Skeleton width={90} height={34} borderRadius={6} />
+            ) : (
+              String(userMetrics?.total_users ?? Value)
+            )}
           </p>
           {/* Percentage badge */}
           <div
@@ -123,27 +130,31 @@ export default function UsersSummary({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-[10.87px]">
         <UsersCard
           Title={t("dashboard.newUpcomingUsers")}
-          Value="1,1K"
-          Percentage="+3.4%"
+          Value={loading ? undefined : "1,1K"}
+          Percentage={loading ? undefined : "+3.4%"}
           BulletColor="Purple"
+          loading={loading}
         />
         <UsersCard
           Title={t("dashboard.activeUsers")}
-          Value={String(userMetrics.active_users) || "1,6K"}
-          Percentage="+11.4%"
+          Value={loading ? undefined : String(userMetrics?.active_users ?? "1,6K")}
+          Percentage={loading ? undefined : "+11.4%"}
           BulletColor="Green"
+          loading={loading}
         />
         <UsersCard
           Title={t("dashboard.inactiveUsers")}
-          Value={String(userMetrics.inactive_users) || "1,6K"}
-          Percentage="+3.4%"
+          Value={loading ? undefined : String(userMetrics?.inactive_users ?? "1,6K")}
+          Percentage={loading ? undefined : "+3.4%"}
           BulletColor="Yellow"
+          loading={loading}
         />
         <UsersCard
           Title={t("dashboard.verifiedUsers")}
-          Value={String(userMetrics.verified_users) || "1,6K"}
-          Percentage="+7.0%"
+          Value={loading ? undefined : String(userMetrics?.verified_users ?? "1,6K")}
+          Percentage={loading ? undefined : "+7.0%"}
           BulletColor="Black"
+          loading={loading}
         />
       </div>
     </div>

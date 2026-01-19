@@ -80,7 +80,7 @@ const clientDummyData = [
 export default function Dashboard() {
   const { t } = useTranslation();
   const [page, setPage] = React.useState(1);
-  const [pageSize, setPageSize] = React.useState(2);
+  const [pageSize, setPageSize] = React.useState(10);
 
   const {
     data: analyticsData,
@@ -94,7 +94,7 @@ export default function Dashboard() {
     last7days: true,
   });
 
-  if (isLoadingAnalytics) return <ScreenLoader />;
+  // show inline skeletons while analytics load (no full-screen replacement)
 
   const columns = [
     {
@@ -266,6 +266,7 @@ export default function Dashboard() {
             analyticsData?.overall_metrics.total_users.toLocaleString() || "0"
           }
           Percentage="+5%"
+          loading={isLoadingAnalytics}
         />
         <DetailCard
           Title={t("dashboard.activeUsers")}
@@ -273,6 +274,7 @@ export default function Dashboard() {
             analyticsData?.overall_metrics.active_users.toLocaleString() || "0"
           }
           Percentage="-5%"
+          loading={isLoadingAnalytics}
         />
         <DetailCard
           Title={t("dashboard.totalQueries")}
@@ -280,6 +282,7 @@ export default function Dashboard() {
             analyticsData?.overall_metrics.total_queries.toLocaleString() || "0"
           }
           Percentage="-5%"
+          loading={isLoadingAnalytics}
         />
         <DetailCard
           Title={t("dashboard.subscriptions")}
@@ -288,6 +291,7 @@ export default function Dashboard() {
             "0"
           }
           Percentage="+5%"
+          loading={isLoadingAnalytics}
         />
       </div>
 
@@ -295,12 +299,11 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
         {/* First Grid Data  */}
         <div className="flex flex-col gap-5">
-          {analyticsData?.user_metrics && (
             <UsersSummary
-              userMetrics={analyticsData.user_metrics}
-              activeUsers={analyticsData.overall_metrics.active_users.toLocaleString()}
+              userMetrics={analyticsData?.user_metrics}
+              activeUsers={analyticsData?.overall_metrics.active_users.toLocaleString()}
+              loading={isLoadingAnalytics}
             />
-          )}
           <Subscriptions />
         </div>
         <UsersFromDifferentAreas />
@@ -314,7 +317,7 @@ export default function Dashboard() {
         showBottomBorder={false}
         showSkeleton={isLoadingUsers}
         isPagination={true}
-        data={tableData}
+        data={clientDummyData}
         serverTotal={data?.meta?.total}
         pageIndexProp={page - 1}
         pageSizeProp={pageSize}

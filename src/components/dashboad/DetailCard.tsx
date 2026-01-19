@@ -1,13 +1,22 @@
 import GreenLineSuccess from "@/icons/green-line-success";
 import InfoLineSuccess from "@/icons/info-line-success";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 export default function DetailCard({
   Title = "Some Title",
   Value = "10,000",
   Percentage = "+5.32%",
+  loading = false,
+}: {
+  Title?: string;
+  Value?: string | React.ReactNode;
+  Percentage?: string | React.ReactNode;
+  loading?: boolean;
 }) {
   // Determine success based on first character of Percentage
-  const isSuccess = Percentage.trim().startsWith("+");
+  const pctText = typeof Percentage === "string" ? Percentage : String(Percentage ?? "")
+  const isSuccess = pctText.trim().startsWith("+");
   // Dynamic colors
   const titleColor = isSuccess
     ? "text-[var(--Color-Text-Text-Success,#30D5C8)]"
@@ -68,7 +77,7 @@ export default function DetailCard({
               text-[var(--Color-Text-Text-Seconary,#1F1740)]
             "
           >
-            {Value}
+            {loading ? <Skeleton width={80} height={28} borderRadius={6} /> : Value}
           </p>
 
           {/* Percentage badge */}
@@ -91,7 +100,7 @@ export default function DetailCard({
                 ${percentageText}
               `}
             >
-              {Percentage}
+              {loading ? <Skeleton width={40} height={18} borderRadius={6} /> : Percentage}
             </p>
           </div>
         </div>

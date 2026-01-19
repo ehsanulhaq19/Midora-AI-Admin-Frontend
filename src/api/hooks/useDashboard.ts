@@ -13,7 +13,6 @@ export const useAnalytics = (params?: AnalyticsRequest) => {
       const response = await dashboardApi.getAnalytics(params)
       return response.data
     },
-    staleTime: 5 * 60 * 1000, // 5 minutes
     retry: 2,
   })
 }
