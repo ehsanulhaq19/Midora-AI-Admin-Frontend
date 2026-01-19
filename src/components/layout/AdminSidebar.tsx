@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useAppSelector } from "@/store/hooks";
 import { useRouter, usePathname } from "next/navigation";
 import DashboardIcon from "@/icons/dashboard-icon";
 import UsersIcon from "@/icons/users-icon";
@@ -104,6 +105,14 @@ export const AdminSidebar: React.FC = () => {
 
   // Determine effective open state: on mobile, use isMobileOpen; otherwise always open
   const effectiveIsOpen = isMobile ? isMobileOpen : true;
+
+  const user = useAppSelector((s) => s.auth.user)
+
+  const getInitials = (first?: string | null, last?: string | null) => {
+    const f = first?.trim()?.[0]?.toUpperCase() || "U";
+    const l = last?.trim()?.[0]?.toUpperCase() || "";
+    return f + l;
+  }
 
   return (
     <>
@@ -304,7 +313,7 @@ export const AdminSidebar: React.FC = () => {
                   title={"User"}
                 >
                   <div className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white text-xs font-semibold">
-                    {"U"}
+                    {getInitials(user?.first_name, user?.last_name)}
                   </div>
                 </button>
               ) : (
@@ -318,14 +327,14 @@ export const AdminSidebar: React.FC = () => {
                   title={"User"}
                 >
                   <div className="w-9 h-9 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-semibold flex-shrink-0">
-                    {"U"}
+                    {getInitials(user?.first_name, user?.last_name)}
                   </div>
                   <div className="flex flex-col items-start grow gap-1 flex-1 relative">
                     <div
                       className="font-h02-heading02 w-fit tracking-[var(--h05-heading05-letter-spacing)] [font-style:var(--h05-heading05-font-style)] font-[number:var(--h02-heading02-font-weight)] text-center whitespace-nowrap leading-[var(--h05-heading05-line-height)] relative"
                       style={{ color: "var(--tokens-color-text-text-brand)" }}
                     >
-                      {"User"}
+                      {user ? `${user.first_name ?? ""} ${user.last_name ?? ""}`.trim() : "User"}
                     </div>
                     <div
                       className="font-h02-heading02 w-fit tracking-[var(--text-small-letter-spacing)] text-[14px] [font-style:var(--text-small-font-style)] font-[number:var(--text-small-font-weight)] text-center whitespace-nowrap leading-[var(--text-small-line-height)] relative"

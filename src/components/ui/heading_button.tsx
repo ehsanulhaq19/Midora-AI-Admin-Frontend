@@ -3,12 +3,23 @@ import SearchIcon from "@/icons/search-icon";
 import { LogOut } from "lucide-react";
 import { useLogout } from "@/api/hooks/useAuth";
 import React, { useState, useRef, useEffect } from "react";
+import { useAppSelector } from "@/store/hooks";
 
 export default function HeadingButton({ heading = "Dashboard" }) {
   const logout = useLogout()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement | null>(null)
   const closeTimer = useRef<number | null>(null)
+  const user: any = useAppSelector((s) => s.auth.user)
+  console.log("User in HeadingButton:", user)
+
+  
+
+  const getInitials = (first?: string | null, last?: string | null) => {
+    const f = first?.trim()?.[0]?.toUpperCase() || "U";
+    const l = last?.trim()?.[0]?.toUpperCase() || "";
+    return f + l;
+  }
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -63,7 +74,9 @@ export default function HeadingButton({ heading = "Dashboard" }) {
         >
           <div className="flex items-center cursor-pointer gap-2">
             <div className="flex items-center justify-center w-[48px] h-[48px] pt-[11px] pb-[13px] bg-[rgb(238,242,255)] rounded-[36px]">
-              <p className="text-[#4F46E5] text-center font-['Plus_Jakarta_Sans'] text-[18px] font-extrabold leading-[24px] tracking-[-0.144px]">SL</p>
+              <p className="text-[#4F46E5] text-center font-['Plus_Jakarta_Sans'] text-[18px] font-extrabold leading-[24px] tracking-[-0.144px]">
+                {getInitials(user?.first_name, user?.last_name)}
+              </p>
             </div>
             <ChevronDown className="w-6 h-6" />
           </div>

@@ -317,7 +317,7 @@ export default function Dashboard() {
         showBottomBorder={false}
         showSkeleton={isLoadingUsers}
         isPagination={true}
-        data={clientDummyData}
+        data={tableData}
         serverTotal={data?.meta?.total}
         pageIndexProp={page - 1}
         pageSizeProp={pageSize}
