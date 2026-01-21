@@ -250,7 +250,7 @@ export default function Dashboard() {
     w-full
     [font-family:'Poppins',Helvetica]
     text-[20px]
-    dark:text-[color:var(--tokens-color-text-text-primary)]
+    dark:text-[color:var(----tokens-color-text-text-primary)]
     font-semibold
     leading-[20px]
     tracking-[-1px]

@@ -5,6 +5,7 @@ import { useLogout } from "@/api/hooks/useAuth";
 import React, { useState, useRef, useEffect } from "react";
 import { useAppSelector } from "@/store/hooks";
 import BackButtonIcon from "@/icons/back-button";
+import { useTheme } from "@/hooks/use-theme";
 
 export default function HeadingButton({
   heading = "Dashboard",
@@ -15,12 +16,14 @@ export default function HeadingButton({
   onBack?: () => void;
   showBackButton?: boolean;
 }) {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
+
   const logout = useLogout();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
   const closeTimer = useRef<number | null>(null);
   const user: any = useAppSelector((s) => s.auth.user);
-  console.log("User in HeadingButton:", user);
 
   const getInitials = (first?: string | null, last?: string | null) => {
     const f = first?.trim()?.[0]?.toUpperCase() || "U";
@@ -43,7 +46,7 @@ export default function HeadingButton({
       {showBackButton && onBack && (
         <div className="flex gap-3 items-center justify-center">
           <div onClick={onBack}>
-            <BackButtonIcon />
+            <BackButtonIcon color={isDark ? "white" : "black"} />
           </div>
           <h2 className="app-text-secondary dark:text-[color:var(--tokens-color-text-text-neutral)] ml-10 lg:ml-0 lg:mt-0 !font-[Poppins] !text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
             {heading}

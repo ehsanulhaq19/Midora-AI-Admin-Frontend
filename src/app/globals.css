@@ -91,12 +91,10 @@
   --tokens-color-surface-surface-button: var(
     --premitives-color-light-purple-1000
   );
-  --tokens-color-surface-surface-button-inactive: var(
-    --premitives-color-light-purple-400
-  );
-  --tokens-color-surface-surface-button-pressed: var(
-    --premitives-color-dark-puprle-1000
-  );
+  --tokens-color-surface-surface-button-inactive: rgba(107, 67, 146, 0.4)
+    --tokens-color-surface-surface-button-pressed: var(
+      --premitives-color-dark-puprle-1000
+    );
   --tokens-color-surface-surface-dark: var(--premitives-color-dark-puprle-900);
   --tokens-color-surface-surface-primary: var(
     --premitives-color-light-gray-2000
@@ -106,9 +104,9 @@
   );
   --tokens-color-text-text-brand: var(--premitives-color-light-purple-1000);
   --tokens-color-text-text-neutral: var(--premitives-color-light-gray-2000);
-  --tokens-color-text-text-primary: var(--premitives-color-darkgray-900);
+  ----tokens-color-text-text-primary: var(--premitives-color-darkgray-900);
   --tokens-color-text-text-seconary: var(--premitives-color-dark-puprle-1000);
-  --tokens-color-text-text-inactive-2: #6b728099;
+  --tokens-color-text-text-inactive-2: rgba(41, 50, 65, 0.5);
   --tokens-color-text-text-inactive-3: rgba(41, 50, 65, 0.5);
   --tokens-color-text-text-conversation: var(
     --premitives-color-darkgray-conversation
@@ -132,7 +130,7 @@
     --premitives-color-brand-purple-1000
   );
   --tokens-color-icon-dropdown: var(--premitives-color-dropdown-icon);
-  --tokens-color-border-border-inactive: var(--premitives-color-light-gray-300);
+  --tokens-color-border-border-inactive: rgba(41, 50, 65, 0.1);
   --tokens-color-border-border-active: var(
     --premitives-color-light-purple-1000
   );
@@ -194,8 +192,9 @@
   --Color-Border-Border-Info: #ff6c504d; /* red/orange text */
   --Color-Text-Text-Warning: #f40;
   --Color-Text-Text-Inactive-2: #29324180;
-
-  --Color-Text-Text-Seconary: #1f1740; /* secondary text (used in dashboard) */
+  --Color-Text-Text-Brand: #6b4392;
+  --Color-Surface-Surface-Tertiary: rgba(107, 67, 146, 0.1);
+  --Color-Text-Text-Secondary: #1f1740; /* secondary text (used in dashboard) */
   --Color-Surface-Surface-Success: #28c7a233;
   --Color-Surface-Surface-Neutral: #2932410d;
 
@@ -222,17 +221,22 @@
   /* Main background: #212121, Sidebar panel: #181818 */
   --tokens-color-text-text-primary: rgba(242, 242, 242, 0.8);
   --tokens-color-text-text-seconary: rgba(242, 242, 242, 0.6);
-  --Color-Text-Text-Seconary: rgba(242, 242, 242, 0.6);
+  --Color-Text-Text-Secondary: rgba(242, 242, 242, 0.6);
+  --Color-Surface-Surface-Primary: #181818;
+  --Color-Surface-Surface-Button-Inactive: rgba(107, 67, 146, 0.4);
+  --Color-Icon-Surface-Icon-Accent: #d1adf9;
+  --Color-Text-Text-Brand: #d1adf9;
+  --Color-Surface-Surface-Tertiary: rgba(107, 67, 146, 0.1);
+  --Color-Text-Text-Inactive-2: rgba(242, 242, 242, 0.4);
+
   --tokens-color-text-text-neutral: #ffffff;
   --tokens-color-surface-surface-primary: #181818;
-  --Color-Surface-Surface-Primary: #181818;
-  --tokens-color-icon-surface-icon-accent: #d1adf9;
-  --tokens-color-surface-surface-button: #40414f;
-  --tokens-color-surface-surface-button-inactive: rgba(64, 65, 79, 0.4);
+  --tokens-color-surface-surface-button: #74758a;
+  --tokens-color-surface-surface-button-inactive: rgba(107, 67, 146, 0.4);
   --tokens-color-surface-surface-button-pressed: #343541;
-  --tokens-color-surface-surface-dark: #181818;
+  --tokens-color-surface-surface-dark: #da4343;
   --tokens-color-surface-surface-tertiary: #212121;
-  --tokens-color-text-text-inactive-2: rgba(255, 255, 255, 0.5);
+  --tokens-color-text-text-inactive-2: rgba(242, 242, 242, 0.4);
   --tokens-color-text-text-inactive-3: rgba(255, 255, 255, 0.4);
   --tokens-color-surface-surface-neutral: #212121;
   --tokens-color-surface-surface-sidebar-shrunk: #181818;
@@ -507,7 +511,7 @@ html[data-theme="dark"] body {
     letter-spacing: -0.075px;
   }
 
-   /* Dark mode override */
+  /* Dark mode override */
   [data-theme="dark"] .table-content-styles {
     color: var(--Color-Text-Text-Neutral, #fff);
   }
@@ -522,6 +526,10 @@ html[data-theme="dark"] body {
     font-weight: 400;
     line-height: 20px; /* 133.333% */
     letter-spacing: -0.075px;
+  }
+
+  [data-theme="dark"] .table-content-styles-light {
+    color: var(--Color-Text-Text-Neutral, #fff);
   }
 
   .table-header-cell {
@@ -822,7 +830,7 @@ html[data-theme="dark"] body {
   }
 
   .pagination-info {
-    color: var(--Color-Text-Text-Seconary, #1f1740);
+    color: var(--Color-Text-Text-Secondary, #1f1740);
     font-size: 14px;
   }
 
@@ -969,7 +977,7 @@ html[data-theme="dark"] body {
     background-color: var(
       --tokens-color-surface-surface-card-default
     ) !important;
-    color: var(--tokens-color-text-text-primary) !important;
+    color: var(----tokens-color-text-text-primary) !important;
   }
 
   /* Sidebar separator styling */

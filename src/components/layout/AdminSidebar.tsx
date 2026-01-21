@@ -195,7 +195,7 @@ export const AdminSidebar: React.FC = () => {
                     {logoHovered ? (
                       <MinusSquare
                         className="w-5 h-5 transition-transform group-hover:scale-105"
-                        color="var(--tokens-color-text-text-primary)"
+                        color="var(----tokens-color-text-text-primary)"
                       />
                     ) : isDark ? (
                       <img
@@ -228,7 +228,7 @@ export const AdminSidebar: React.FC = () => {
                     >
                       <MinusSquare
                         className="w-5 h-5"
-                        color="var(--tokens-color-text-text-primary)"
+                        color="var(----tokens-color-text-text-primary)"
                       />
                     </button>
                   </Tooltip>

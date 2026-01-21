@@ -19,10 +19,10 @@ export default function CountryProgressBar({
       <UsCountry />
 
       <div className="flex flex-col gap-[0.5px] min-w-[120px]">
-        <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Public_Sans'] text-[15px] font-semibold leading-[21px] [font-feature-settings:'liga'_off,'clig'_off] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
+        <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-['Public_Sans'] text-[15px] font-semibold leading-[21px] [font-feature-settings:'liga'_off,'clig'_off] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
           {value}
         </p>
-        <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Public_Sans'] text-[13px] font-normal leading-[20px] [font-feature-settings:'liga'_off,'clig'_off] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
+        <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-['Public_Sans'] text-[13px] font-normal leading-[20px] [font-feature-settings:'liga'_off,'clig'_off] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
           {country}
         </p>
       </div>

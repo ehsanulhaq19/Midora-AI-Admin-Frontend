@@ -11,7 +11,10 @@ interface UserProfileModalProps {
   onBack: () => void;
 }
 
-const UserProfileModal: React.FC<UserProfileModalProps> = ({ user, onBack }) => {
+const UserProfileModal: React.FC<UserProfileModalProps> = ({
+  user,
+  onBack,
+}) => {
   // Represent the user as an array with a single object for table consumption
   const userData = user
     ? [
@@ -193,11 +196,11 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({ user, onBack }) => 
 
           <div className="flex flex-col md:flex-row gap-4 self-center">
             <div className="flex flex-col gap-2 items-start">
-              <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-[Poppins] whitespace-normal text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
+              <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] whitespace-normal text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
                 {user?.name || "John Doe"}
               </p>
 
-              <span className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.5))] font-[Poppins] text-[16px] font-normal leading-[22.4px]">
+              <span className="text-[var(--tokens-color-text-text-inactive-2,rgba(41,50,65,0.5))] font-[Poppins] text-[16px] font-normal leading-[22.4px]">
                 @{user?.username || "john"}
               </span>
             </div>
@@ -224,7 +227,7 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({ user, onBack }) => 
             Notify
           </CustomButton>
           <CustomButton variant="third" className="!w-fit">
-            Inactive
+            In-Active
           </CustomButton>
         </div>
       </div>
@@ -234,14 +237,14 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({ user, onBack }) => 
         columns={columns}
         noPadding={true}
         showBottomBorder={false}
-        className="!bg-white"
+        className="!bg-white dark:!bg-transparent"
         data={userData}
       />
 
-      <p className="bg-[var(--Color-Border-Border-Inactive,rgba(41,50,65,0.1))]  border-b-[1px] mb-6"></p>
+      <p className="border-b-[1px] border-[color:var(--tokens-color-border-border-inactive)] mb-6"></p>
 
       {/* Payments */}
-      <h3 className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-[Poppins] text-[20px] font-semibold leading-[20px] tracking-[-1px] mb-5">
+      <h3 className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[20px] font-semibold leading-[20px] tracking-[-1px] mb-5 dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
         {" "}
         Payments
       </h3>
@@ -249,35 +252,35 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({ user, onBack }) => 
       <div className="flex flex-col md:flex-row items-stretch gap-12">
         <CustomBankCard />
 
-        <div className="w-px bg-[var(--Color-Border-Border-Inactive,rgba(41,50,65,0.1))]" />
+        <div className="w-px bg-[color:var(--tokens-color-border-border-inactive)]" />
 
         {/* Payment Details */}
         <div className="flex flex-col gap-[26px]">
           <div className="flex flex-col gap-2">
-            <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px]">
+            <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
               Next Payment
             </p>
-            <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.5))] font-[Poppins] text-[16px] font-normal leading-[22.4px]">
+            <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.5))] font-[Poppins] text-[16px] font-normal leading-[22.4px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
               22-01-25
             </p>
           </div>
 
           {/* 2nd */}
           <div className="flex flex-col gap-2">
-            <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px]">
+            <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
               Amount
             </p>
-            <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.5))] font-[Poppins] text-[16px] font-normal leading-[22.4px]">
+            <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.5))] font-[Poppins] text-[16px] font-normal leading-[22.4px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
               $ 57.00
             </p>
           </div>
 
           {/* Third */}
           <div className="flex flex-col gap-2">
-            <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px]">
+            <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
               Total Amount Paid
             </p>
-            <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.5))] font-[Poppins] text-[16px] font-normal leading-[22.4px]">
+            <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.5))] font-[Poppins] text-[16px] font-normal leading-[22.4px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
               $ 22,459,33.00
             </p>
           </div>

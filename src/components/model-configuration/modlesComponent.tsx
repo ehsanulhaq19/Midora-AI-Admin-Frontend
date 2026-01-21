@@ -63,7 +63,7 @@ export default function ModelComponent({ modelConfigurationData }: any) {
                   className="h-[36px] w-[36px]"
                 />
                 <p
-                  className="text-[var(--Color-Text-Text-Primary,rgba(41,50,65,0.9))]
+                  className="text-[var(--tokens-color-text-text-primary,rgba(41,50,65,0.9))]
                             font-[Poppins] text-[16px] font-medium
                             leading-[16px] tracking-[-0.8px]"
                 >
@@ -108,14 +108,14 @@ export default function ModelComponent({ modelConfigurationData }: any) {
                     {/* Sub Model Name */}
                     <p
                       onClick={(e) => e.stopPropagation()}
-                      className="text-[var(--Color-Text-Text-Primary,rgba(41,50,65,0.9))] font-[Poppins] text-[16px] font-medium leading-[16px] tracking-[-0.8px]"
+                      className="text-[var(--tokens-color-text-text-primary,rgba(41,50,65,0.9))] font-[Poppins] text-[16px] font-medium leading-[16px] tracking-[-0.8px]"
                     >
                       {subModel.name}
                     </p>
                     <div className="flex items-center gap-4">
                       <button
                         onClick={(e) => e.stopPropagation()}
-                        className="px-[10px] py-[6px] flex items-center justify-center rounded-[16px] border-[1.5px] border-[rgba(0,0,0,0)] bg-[var(--Color-Surface-Surface-Neutral,rgba(41,50,65,0.05))] overflow-hidden text-center text-ellipsis text-[var(--Color-Text-Text-Seconary,#1F1740)] font-[Poppins] text-[14px] font-normal leading-[19.6px]"
+                        className="px-[10px] py-[6px] flex items-center justify-center rounded-[16px] border-[1.5px] border-[rgba(0,0,0,0)] bg-[var(--Color-Surface-Surface-Neutral,rgba(41,50,65,0.05))] overflow-hidden text-center text-ellipsis text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[14px] font-normal leading-[19.6px]"
                       >
                         {subModel.status}
                       </button>

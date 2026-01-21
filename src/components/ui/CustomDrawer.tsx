@@ -1,5 +1,6 @@
 "use client";
 
+import { useTheme } from "@/hooks/use-theme";
 import CloseIcon from "@/icons/close-icon";
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
@@ -12,7 +13,15 @@ type CustomDrawerProps = {
   className?: string;
 };
 
-export default function CustomDrawer({ title, onClose, open = false, children, className, }: CustomDrawerProps) {
+export default function CustomDrawer({
+  title,
+  onClose,
+  open = false,
+  children,
+  className,
+}: CustomDrawerProps) {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -77,7 +86,9 @@ export default function CustomDrawer({ title, onClose, open = false, children, c
   if (!mounted) return null;
 
   const portalContent = (
-    <div className={`fixed inset-0 z-50 ${visible || closing ? "" : "pointer-events-none"}`}>
+    <div
+      className={`fixed inset-0 z-50 ${visible || closing ? "" : "pointer-events-none"}`}
+    >
       {/* Backdrop */}
       <div
         onClick={handleRequestClose}
@@ -88,7 +99,7 @@ export default function CustomDrawer({ title, onClose, open = false, children, c
 
       {/* Drawer */}
       <aside
-        className={`absolute  overflow-x-hidden right-0 top-0 h-screen overflow-y-auto mb-24 max-w-[665px] w-full md:m-4 bg-white rounded-[20px] p-10 flex flex-col items-start gap-9 shadow-xl transform transition-transform duration-300 ${
+        className={`absolute  overflow-x-hidden right-0 top-0 h-screen overflow-y-auto mb-24 max-w-[665px] w-full md:m-4 bg-[var(--tokens-color-surface-surface-primary,#fff)] rounded-[20px] p-10 flex flex-col items-start gap-9 shadow-xl transform transition-transform duration-300 ${
           visible && !closing ? "translate-x-0" : "translate-x-full"
         } ${className ?? ""}`}
         role="dialog"
@@ -99,7 +110,7 @@ export default function CustomDrawer({ title, onClose, open = false, children, c
           <h2
             id="custom-drawer-title"
             className="
-  text-[var(--Color-Text-Text-Seconary,#1F1740)]
+  text-[var(--Color-Text-Text-Secondary,#1F1740)]
   font-[Poppins]
   text-[24px]
   font-normal
@@ -116,14 +127,12 @@ export default function CustomDrawer({ title, onClose, open = false, children, c
             className="text-gray-500 hover:text-gray-700 focus:outline-none"
           >
             {/* Close icon */}
-            <CloseIcon />
+
+            <CloseIcon color={isDark ? "#595959" : undefined} />
           </button>
         </header>
 
-        <div
-          className="w-full flex-1 "
-          style={{ scrollbarGutter: "stable" }}
-        >
+        <div className="w-full flex-1 " style={{ scrollbarGutter: "stable" }}>
           {children}
         </div>
       </aside>

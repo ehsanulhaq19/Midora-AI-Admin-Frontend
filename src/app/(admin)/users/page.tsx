@@ -87,10 +87,10 @@ export default function Users() {
             />
           </div>
           <div className="flex flex-col items-start">
-            <p className="overflow-hidden text-ellipsis text-[#281D1B] font-['Public_Sans'] text-[15px] font-bold leading-[20px] tracking-[-0.075px] self-stretch line-clamp-1">
+            <p className="overflow-hidden text-ellipsis text-[#281D1B] font-['Public_Sans'] text-[15px] font-bold leading-[20px] tracking-[-0.075px] self-stretch line-clamp-1 dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
               {info.getValue()}
             </p>
-            <span className="overflow-hidden text-ellipsis text-[rgba(46,25,20,0.62)] font-['Public_Sans'] text-[13px] font-normal leading-[16px] tracking-[-0.065px]">
+            <span className="overflow-hidden text-ellipsis text-[rgba(46,25,20,0.62)] font-['Public_Sans'] text-[13px] font-normal leading-[16px] tracking-[-0.065px] dark:text-[#f2f2f266]">
               {info.getValue()}
             </span>
           </div>
@@ -294,7 +294,7 @@ export default function Users() {
           <CustomTable
             tableName={t("dashboard.newUpcomingUsers")}
             columns={columns}
-            className="!bg-white"
+            className="!bg-white dark:!bg-transparent"
             data={dummyData}
           />
         </div>

@@ -57,14 +57,14 @@ export default function UsersCard({
     <div className="flex flex-col justify-center items-start p-[10.03px_149.613px_10.03px_10.03px] gap-[7.522px] rounded-[6.687px] border-[0.836px] border-[var(--Color-Surface-Surface-Primary,#FFF)] bg-[var(--Color-Surface-Surface-Primary,#FFF)]">
       <div className="flex items-center gap-[7.522px]">
         <BulletSVG />
-        <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] dark:text-[var(--Color-Text-Text-Neutral,#FFF)] font-['Poppins'] text-[11.504px] font-normal leading-[15.045px] tracking-[-0.418px] whitespace-nowrap">
+        <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] dark:text-[var(--Color-Text-Text-Neutral,#FFF)] font-['Poppins'] text-[11.504px] font-normal leading-[15.045px] tracking-[-0.418px] whitespace-nowrap">
           {Title}
         </p>
       </div>
 
       {/* Value + Percentage */}
       <div className="flex items-center justify-center gap-[8.358px] font-Inter">
-        <p className="text-[20.06px] font-Inter font-medium leading-[23.403px] tracking-[-0.836px] text-[var(--Color-Text-Text-Seconary,#1F1740)] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
+        <p className="text-[20.06px] font-Inter font-medium leading-[23.403px] tracking-[-0.836px] text-[var(--Color-Text-Text-Secondary,#1F1740)] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
           {loading ? (
             <Skeleton
               width={64}

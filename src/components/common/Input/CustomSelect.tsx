@@ -19,7 +19,7 @@ interface CustomSelectProps {
   defaultValue?: string | number;
   mode?: "select" | "date";
   onChange?: (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => void;
 }
 
@@ -69,10 +69,13 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       ...provided,
       padding: variant === "secondary" ? "12px" : "8px",
       minHeight: variant === "secondary" ? "40px" : "auto",
-      borderRadius: "6.687px",
-      border: isDark
-        ? "1px solid var(--Color-Surface-Surface-Neutral, #212121)"
-        : "#d1d5db",
+      borderRadius: variant === "secondary" ? "12px" : "6.687px",
+      border:
+        variant === "secondary"
+          ? "1px solid var(--tokens-color-border-border-inactive)"
+          : isDark
+            ? "1px solid var(--Color-Surface-Surface-Neutral, #212121)"
+            : "1px solid #d1d5db",
       background: isDark
         ? "var(--Color-Surface-Surface-Primary, #181818)"
         : "#fff",
@@ -89,8 +92,8 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       color: isDark
         ? "#FFF"
         : variant === "secondary"
-        ? "var(--Color-Text-Text-Inactive-2, rgba(41, 50, 65, 0.50))"
-        : "var(--Color-Text-Text-Seconary,#1F1740)",
+          ? "var(--Color-Text-Text-Inactive-2, rgba(41, 50, 65, 0.50))"
+          : "var(--Color-Text-Text-Secondary,#1F1740)",
       textAlign: "center",
       width: "100%",
       fontFamily: "Poppins",
@@ -115,9 +118,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       backgroundColor: isDark
         ? "var(--Color-Surface-Surface-Primary, #181818)"
         : "#f3f4f6",
-      color: isDark
-        ? "#fff"
-        : "var(--Color-Text-Text-Seconary,#1F1740)",
+      color: isDark ? "#fff" : "var(--Color-Text-Text-Secondary,#1F1740)",
       "&:active": {
         backgroundColor: isDark
           ? "var(--Color-Surface-Surface-Primary, #181818)"
@@ -136,10 +137,13 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   const controlStyle: React.CSSProperties = {
     padding: variant === "secondary" ? "12px" : "8px",
     minHeight: variant === "secondary" ? "40px" : undefined,
-    borderRadius: "6.687px",
-    border: isDark
-      ? "1px solid var(--Color-Surface-Surface-Neutral, #212121)"
-      : "1px solid #d1d5db",
+    borderRadius: variant === "secondary" ? 12 : 6.687,
+    border:
+      variant === "secondary"
+        ? "1px solid var(--tokens-color-border-border-inactive)"
+        : isDark
+          ? "1px solid var(--Color-Surface-Surface-Neutral, #212121)"
+          : "1px solid #d1d5db",
     fontFamily: "Poppins",
     fontWeight: variant === "secondary" ? 400 : 400,
     fontSize: variant === "secondary" ? "16px" : "11.504px",
@@ -160,8 +164,8 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   const textColor = isDark
     ? "#FFF"
     : variant === "secondary"
-    ? "var(--Color-Text-Text-Inactive-2, rgba(41, 50, 65, 0.50))"
-    : "var(--Color-Text-Text-Seconary,#1F1740)";
+      ? "var(--Color-Text-Text-Inactive-2, rgba(41, 50, 65, 0.50))"
+      : "var(--Color-Text-Text-Secondary,#1F1740)";
 
   return (
     <>

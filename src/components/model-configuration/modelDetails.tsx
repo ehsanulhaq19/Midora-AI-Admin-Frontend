@@ -17,7 +17,7 @@ export default function ModelDetails() {
     <>
       {/* // First */}
       <div className="flex flex-col gap-4 mb-9">
-        <p className="text-[var(--Color-Text-Text-Primary,rgba(41,50,65,0.9))] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px]">
+        <p className="text-[var(--tokens-color-text-text-primary,rgba(41,50,65,0.9))] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px]">
           API Key
         </p>
 
@@ -36,7 +36,7 @@ export default function ModelDetails() {
       </div>
       {/* // Second */}
       <div className="flex flex-col gap-4 mb-9">
-        <p className="text-[var(--Color-Text-Text-Primary,rgba(41,50,65,0.9))] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px]">
+        <p className="text-[var(--tokens-color-text-text-primary,rgba(41,50,65,0.9))] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px]">
           Add New API
         </p>
 
@@ -61,7 +61,7 @@ export default function ModelDetails() {
 
       {/* Fourth */}
       <div className="flex flex-col gap-4  w-full  mb-9">
-        <p className="text-[var(--Color-Text-Text-Primary,rgba(41,50,65,0.9))] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px]">
+        <p className="text-[var(--tokens-color-text-text-primary,rgba(41,50,65,0.9))] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px]">
           System Prompt
         </p>
 

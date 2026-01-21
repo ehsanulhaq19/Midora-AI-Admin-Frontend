@@ -125,8 +125,8 @@ module.exports = {
           "var(--tokens-color-surface-surface-tertiary)",
         "tokens-color-text-text-neutral":
           "var(--tokens-color-text-text-neutral)",
-        "tokens-color-text-text-primary":
-          "var(--tokens-color-text-text-primary)",
+        "--tokens-color-text-text-primary":
+          "var(----tokens-color-text-text-primary)",
         "tokens-color-text-text-seconary":
           "var(--tokens-color-text-text-seconary)",
         "tokens-color-text-text-brand": "var(--tokens-color-text-text-brand)",

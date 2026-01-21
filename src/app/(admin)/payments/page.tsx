@@ -10,6 +10,7 @@ import VisaIcon from "@/icons/visa-icon";
 import CustomDrawer from "@/components/ui/CustomDrawer";
 import React from "react";
 import PaymentDetails from "@/components/payments/PaymentDetails";
+import { useTheme } from "@/hooks/use-theme";
 
 // Dummy data for the table
 const dummyData = [
@@ -76,10 +77,12 @@ const dummyData = [
 ];
 
 export default function Payments() {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
   const { t } = useTranslation();
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const [selectedPayment, setSelectedPayment] = React.useState<any | null>(
-    null
+    null,
   );
 
   const columns = [
@@ -133,8 +136,9 @@ export default function Payments() {
             "text-[var(--Color-Text-Text-Warning,#f40)] bg-[var(--Color-Surface-Surface-Error)]";
           bulletColor = "#f40";
         } else if (status === "Incomplete") {
-          colorClass =
-            "text-[var(--Color-Text-Text-Primary)] bg-[var(--Color-Surface-Surface-Neutral)]";
+          colorClass = !isDark
+            ? "text-[var(--tokens-color-text-text-primary)] bg-[var(--Color-Surface-Surface-Neutral)]"
+            : "text-[var(--tokens-color-text-text-primary)] bg-[var(--Color-Surface-Surface-Button-Inactive)]";
           bulletColor = "rgba(41, 50, 65, 0.90)";
         } else if (status === "Pending") {
           colorClass =
@@ -168,7 +172,9 @@ export default function Payments() {
         return (
           <div className="flex gap-2 items-center">
             <span className={`table-content-styles-light`}>
-              {info.getValue() === "Visa" && <VisaIcon fill="#000" />}
+              {info.getValue() === "Visa" && (
+                <VisaIcon fill={isDark ? "#fff" : "#000"} />
+              )}
             </span>
             <span className={`table-content-styles-light`}>
               {info.row.original.paymentCard}
@@ -239,19 +245,30 @@ export default function Payments() {
           <CustomSelect
             variant="secondary"
             mode="date"
-            options={[{ value: "last7days", label: t("payments.filters.date") }]}
+            options={[
+              { value: "last7days", label: t("payments.filters.date") },
+            ]}
           />
           <CustomSelect
             variant="secondary"
-            options={[{ value: "last7days", label: t("payments.filters.allPayments") }]}
+            options={[
+              { value: "last7days", label: t("payments.filters.allPayments") },
+            ]}
           />
           <CustomSelect
             variant="secondary"
-            options={[{ value: "last7days", label: t("payments.filters.status") }]}
+            options={[
+              { value: "last7days", label: t("payments.filters.status") },
+            ]}
           />
           <CustomSelect
             variant="secondary"
-            options={[{ value: "last7days", label: t("payments.filters.paymentMethod") }]}
+            options={[
+              {
+                value: "last7days",
+                label: t("payments.filters.paymentMethod"),
+              },
+            ]}
           />
         </div>
       </div>
@@ -260,7 +277,7 @@ export default function Payments() {
       <CustomTable
         tableName={t("payments.tableName")}
         columns={columns}
-        className="!bg-white"
+        className="!bg-white dark:!bg-transparent"
         data={dummyData}
       />
 
@@ -271,7 +288,7 @@ export default function Payments() {
           open={drawerOpen}
           onClose={() => setDrawerOpen(false)}
         >
-          <PaymentDetails data={selectedPayment} />
+          <PaymentDetails data={selectedPayment} isDark={isDark} />
         </CustomDrawer>
       )}
     </>

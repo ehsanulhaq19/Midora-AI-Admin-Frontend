@@ -104,7 +104,7 @@ export default function CustomTable({
       {showTableName && (
         <div className="flex w-full items-start justify-between mb-4">
           <p
-            className={`overflow-hidden text-ellipsis whitespace-nowrap text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[24px] font-normal leading-[24px] tracking-[-1.2px] ${
+            className={`overflow-hidden text-ellipsis whitespace-nowrap text-[var(--Color-Text-Text-Secondary,#1F1740)] font-['Poppins'] text-[24px] font-normal leading-[24px] tracking-[-1.2px] ${
               isDark ? "dark:text-[var(--Color-Text-Text-Neutral,#FFF)]" : ""
             }`}
           >

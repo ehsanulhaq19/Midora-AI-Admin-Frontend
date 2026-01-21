@@ -81,7 +81,7 @@ export default function DetailCard({
               font-bold
               leading-[40px]
               tracking-[-0.34px]
-              text-[var(--Color-Text-Text-Seconary,#1F1740)]
+              text-[var(--Color-Text-Text-Secondary,#1F1740)]
             "
           >
             {loading ? (

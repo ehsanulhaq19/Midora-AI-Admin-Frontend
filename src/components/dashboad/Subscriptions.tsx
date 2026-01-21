@@ -74,7 +74,7 @@ const isDark = mounted && resolvedTheme === "dark";
         style: {
           colors: isDark
             ? "var(--Color-Text-Text-Neutral,#FFF)"
-            : "var(--Color-Text-Text-Seconary, #1F1740)",
+            : "var(--Color-Text-Text-Secondary, #1F1740)",
           fontSize: "10px",
           fontFamily: "Poppins",
           fontWeight: 400,
@@ -93,7 +93,7 @@ const isDark = mounted && resolvedTheme === "dark";
         style: {
           colors: isDark
             ? "var(--Color-Text-Text-Neutral,#FFF)"
-            : "var(--Color-Text-Text-Seconary, #1F1740)",
+            : "var(--Color-Text-Text-Secondary, #1F1740)",
           fontSize: "10px",
           fontFamily: "Poppins",
           fontWeight: 400,
@@ -122,7 +122,7 @@ const isDark = mounted && resolvedTheme === "dark";
       {/* Header */}
       <div className="flex flex-col justify-center items-start gap-[8.358px]">
         <div className="flex w-full justify-between items-start">
-          <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[14px] font-normal leading-[15.045px] tracking-[-0.418px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
+          <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-['Poppins'] text-[14px] font-normal leading-[15.045px] tracking-[-0.418px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
             {t("dashboard.subscriptions")}
           </p>
           <p className="self-start">

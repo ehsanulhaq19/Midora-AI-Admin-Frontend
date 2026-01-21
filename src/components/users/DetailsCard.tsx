@@ -48,7 +48,7 @@ export default function DetailsCard({
     leading-[100%]
     tracking-[-0.2px]
     self-stretch
-    text-[color:var(--Color-Text-Text-Seconary)]
+    text-[color:var(--Color-Text-Text-Secondary)]
   `}
       >
         {value}

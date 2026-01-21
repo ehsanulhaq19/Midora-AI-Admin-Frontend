@@ -22,11 +22,11 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   switch (variant) {
     case "secondary":
       variantClasses =
-        "bg-[#6B4392]  text-[#FFFEFE] px-[36px] py-[18px] text-[16px] font-['SF Pro'] font-normal leading-normal tracking-[-0.48px]";
+        "bg-[#6B4392] dark:bg-[color:var(--Color-Icon-Surface-Icon-Accent)] text-[#FFFEFE] dark:text-[color:var(--Color-Surface-Surface-Primary)] px-[36px] py-[18px] text-[16px] font-['SF Pro'] font-normal leading-normal tracking-[-0.48px]";
       break;
     case "third":
       variantClasses =
-        "bg-[var(--Color-Surface-Surface-Button-Inactive)] text-[var(--Color-Text-Text-Brand,#6B4392)] px-[36px] py-[18px] text-[16px] font-['SF Pro'] font-normal leading-normal tracking-[-0.48px]";
+        "bg-[var(--Color-Surface-Surface-Button-Inactive)] text-[var(--Color-Text-Text-Brand,#6B4392)] dark:text-[var(--Color-Text-Text-Neutral)] px-[36px] py-[18px] text-[16px] font-['SF Pro'] font-normal leading-normal tracking-[-0.48px]";
       break;
     case "primary":
     default:

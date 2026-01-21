@@ -45,7 +45,7 @@ export default function UsersSummary({
       <div className="flex flex-col justify-center items-start gap-[8.358px]">
         {/* Total Users + Last 7 days Container */}
         <div className="flex w-full justify-between items-start">
-          <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] dark:text-[var(--Color-Text-Text-Neutral)] font-['Poppins'] text-[14px] font-normal leading-[15.045px] tracking-[-0.418px]">
+          <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] dark:text-[var(--Color-Text-Text-Neutral)] font-['Poppins'] text-[14px] font-normal leading-[15.045px] tracking-[-0.418px]">
             {t("dashboard.totalUsers")}
           </p>
           <p className="self-start">
@@ -66,7 +66,7 @@ export default function UsersSummary({
               font-medium
               leading-[48.478px]
               tracking-[-1.672px]
-              text-[var(--Color-Text-Text-Seconary,#1F1740)]
+              text-[var(--Color-Text-Text-Secondary,#1F1740)]
               dark:text-[var(--Color-Text-Text-Neutral,#FFF)]
             "
           >
