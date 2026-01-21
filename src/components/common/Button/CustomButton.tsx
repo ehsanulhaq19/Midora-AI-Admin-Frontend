@@ -40,7 +40,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
       <span
         className={`
           text-[#A1A1A1]
-          dark: text-[var(--tokens-color-text-text-neutral)]
+          dark:text-[var(--tokens-color-text-text-neutral)]
           text-center
           font-[SF Pro]
           text-[14px]
