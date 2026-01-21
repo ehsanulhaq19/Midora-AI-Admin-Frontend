@@ -25,15 +25,18 @@ const CustomInput: React.FC<CustomInputProps> = ({
         className={`
           flex
           w-full
+          dark:bg-[color:var(--tokens-color-surface-surface-neutral)]
           [font-family:'Poppins',Helvetica]
           px-[24px] py-[12px]
           ${withIcon ? "pr-[50px]" : ""} 
           items-center
           rounded-[12px]
           border
+          dark:border-[color:var(--tokens-color-border-border-inactive)]
           ${error ? "border-red-500 border-[1.5px]" : ""}
           text-base
           font-normal
+          dark:placeholder-[color:var(--tokens-color-text-text-neutral)]
           leading-[140%]
           text-black
           ${className}

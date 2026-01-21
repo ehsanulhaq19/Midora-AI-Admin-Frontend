@@ -7,16 +7,20 @@ import { useTranslation } from "@/hooks/use-language";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useLogin } from "@/api/hooks/useAuth";
-import { useEffect } from 'react';
-import toast from "react-hot-toast";
+import { useEffect } from "react";
+import { useTheme } from "@/hooks/use-theme";
 
 export default function SignupPage() {
   const router = useRouter();
   const { t } = useTranslation();
   const loginMutation = useLogin();
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
 
   const validationSchema = Yup.object().shape({
-    username: Yup.string().email("Please enter a valid email").required("Email is required"),
+    username: Yup.string()
+      .email("Please enter a valid email")
+      .required("Email is required"),
     password: Yup.string()
       .required("Password is required")
       .min(8, "Password must be at least 8 characters"),
@@ -52,9 +56,15 @@ export default function SignupPage() {
               className="flex flex-col w-[120px] sm:w-[140px] lg:w-[154px] items-start gap-2.5 cursor-pointer hover:opacity-80 transition-opacity duration-200"
             >
               <img
-                className="relative self-stretch w-full aspect-[5.19] object-cover"
+                className="block dark:hidden w-full aspect-[5.19] object-cover"
                 alt="Midora AI Logo"
                 src="/img/logo.png"
+              />
+
+              <img
+                className="hidden dark:block w-full object-cover"
+                alt="Midora AI Logo"
+                src="/img/dark-logo-text.png"
               />
             </a>
           </div>
@@ -70,7 +80,7 @@ export default function SignupPage() {
 
             <form
               onSubmit={formik.handleSubmit}
-              className="flex w-full p-[24px] flex-col gap-4 items-center rounded-[24px] bg-white shadow-[ -6px_4px_33.2px_0_rgba(77,48,113,0.10) ]"
+              className="flex w-full p-[24px] flex-col gap-4 items-center rounded-[24px] bg-white dark:bg-[color:var(--tokens-color-surface-surface-neutral)] shadow-[ -6px_4px_33.2px_0_rgba(77,48,113,0.10) ]"
             >
               <CustomInput
                 fullWidth
@@ -123,10 +133,10 @@ export default function SignupPage() {
               </div>
             </form>
 
-            <p className="mt-[4px] text-center text-[#A1A1A1] font-SF-Pro text-[14px] font-normal leading-normal">
+            <p className="mt-[4px] text-center text-[#A1A1A1] dark:text-[color:var(--tokens-color-text-text-neutral)] font-SF-Pro text-[14px] font-normal leading-normal">
               {t("signup.byContinuing")}&nbsp;
               <span>our </span>
-              <span className="text-[#2C1D3D] underline font-SF-Pro text-[14px] font-normal leading-normal">
+              <span className="text-[#2C1D3D] dark:text-[color:var(--tokens-color-text-text-neutral)] underline font-SF-Pro text-[14px] font-normal leading-normal">
                 {t("signup.privacyPolicy")}
               </span>
             </p>

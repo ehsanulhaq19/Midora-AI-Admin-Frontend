@@ -7,11 +7,11 @@ export default function UsersByCountry() {
   return (
     <>
       <div className="pr-6 pl-6 flex items-start w-full justify-between">
-        <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[18px] font-semibold leading-[26px] tracking-[-0.36px]">
+        <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[18px] font-semibold leading-[26px] tracking-[-0.36px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
           {t('dashboard.usersByCountry')}
         </p>
 
-        <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[14px] font-normal leading-[26px] tracking-[-0.28px]">
+        <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[14px] font-normal leading-[26px] tracking-[-0.28px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
           {t('dashboard.traffic')}
         </p>
       </div>

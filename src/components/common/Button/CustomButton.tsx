@@ -1,7 +1,6 @@
 import React from "react";
 
-interface CustomButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface CustomButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
   isLoading?: boolean;
   variant?: "primary" | "secondary" | "third";
@@ -23,7 +22,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   switch (variant) {
     case "secondary":
       variantClasses =
-        "bg-[#6B4392] text-[#FFFEFE] px-[36px] py-[18px] text-[16px] font-['SF Pro'] font-normal leading-normal tracking-[-0.48px]";
+        "bg-[#6B4392]  text-[#FFFEFE] px-[36px] py-[18px] text-[16px] font-['SF Pro'] font-normal leading-normal tracking-[-0.48px]";
       break;
     case "third":
       variantClasses =
@@ -32,7 +31,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
     case "primary":
     default:
       variantClasses =
-        "bg-surface-button-active text-[#FFFEFE] px-[74px] py-[18px] text-base font-SF-Pro font-normal leading-normal tracking-[-0.03em]";
+        "bg-surface-button-active dark:bg-[var(--tokens-color-icon-surface-icon-accent)] text-[var(--tokens-color-surface-surface-primary)] px-[74px] py-[18px] text-base font-SF-Pro font-normal leading-normal tracking-[-0.03em]";
       break;
   }
 
@@ -41,6 +40,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
       <span
         className={`
           text-[#A1A1A1]
+          dark: text-[var(--tokens-color-text-text-neutral)]
           text-center
           font-[SF Pro]
           text-[14px]

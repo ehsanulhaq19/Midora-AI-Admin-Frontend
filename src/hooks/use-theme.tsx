@@ -36,7 +36,7 @@ const getResolvedTheme = (theme: Theme): ResolvedTheme => {
   return theme
 }
 
-export function ThemeProvider({ children, defaultTheme = 'system' }: ThemeProviderProps) {
+export function ThemeProvider({ children, defaultTheme = 'light' }: ThemeProviderProps) {
   const [theme, setThemeState] = useState<Theme>(defaultTheme)
   const [mounted, setMounted] = useState(false)
   const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(getResolvedTheme(defaultTheme))
@@ -84,8 +84,10 @@ export function ThemeProvider({ children, defaultTheme = 'system' }: ThemeProvid
       
       if (newSystemTheme === 'dark') {
         root.setAttribute('data-theme', 'dark')
+        root.classList.add('dark')
       } else {
         root.removeAttribute('data-theme')
+        root.classList.remove('dark')
       }
       
       requestAnimationFrame(() => {
@@ -110,8 +112,10 @@ export function ThemeProvider({ children, defaultTheme = 'system' }: ThemeProvid
     // Set data-theme attribute for CSS variables
     if (resolved === 'dark') {
       root.setAttribute('data-theme', 'dark')
+      root.classList.add('dark')
     } else {
       root.removeAttribute('data-theme')
+      root.classList.remove('dark')
     }
     
     // Save theme preference to localStorage
@@ -173,8 +177,10 @@ export const setTheme = (theme: Theme): void => {
   const root = document.documentElement
   if (resolved === 'dark') {
     root.setAttribute('data-theme', 'dark')
+    root.classList.add('dark')
   } else {
     root.removeAttribute('data-theme')
+    root.classList.remove('dark')
   }
 }
 
@@ -207,8 +213,10 @@ export const resetThemeToSystem = (): void => {
   const root = document.documentElement
   if (resolved === 'dark') {
     root.setAttribute('data-theme', 'dark')
+    root.classList.add('dark')
   } else {
     root.removeAttribute('data-theme')
+    root.classList.remove('dark')
   }
 }
 

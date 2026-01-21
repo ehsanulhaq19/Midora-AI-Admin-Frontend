@@ -116,11 +116,11 @@ export default function Dashboard() {
             </div>
 
             <div className="flex flex-col items-start">
-              <p className="overflow-hidden text-ellipsis text-[#281D1B] font-['Public_Sans'] text-[15px] font-bold leading-[20px] tracking-[-0.075px] line-clamp-1">
+              <p className="overflow-hidden text-ellipsis text-[#281D1B] font-['Public_Sans'] text-[15px] font-bold leading-[20px] tracking-[-0.075px] line-clamp-1 dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
                 {fullName}
               </p>
 
-              <span className="overflow-hidden text-ellipsis text-[rgba(46,25,20,0.62)] font-['Public_Sans'] text-[13px] font-normal leading-[16px] tracking-[-0.065px]">
+              <span className="overflow-hidden text-ellipsis text-[rgba(46,25,20,0.62)] font-['Public_Sans'] text-[13px] font-normal leading-[16px] tracking-[-0.065px] dark:text-[#f2f2f266]">
                 @{username}
               </span>
             </div>
@@ -250,6 +250,7 @@ export default function Dashboard() {
     w-full
     [font-family:'Poppins',Helvetica]
     text-[20px]
+    dark:text-[color:var(--tokens-color-text-text-primary)]
     font-semibold
     leading-[20px]
     tracking-[-1px]
@@ -299,11 +300,11 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
         {/* First Grid Data  */}
         <div className="flex flex-col gap-5">
-            <UsersSummary
-              userMetrics={analyticsData?.user_metrics}
-              activeUsers={analyticsData?.overall_metrics.active_users.toLocaleString()}
-              loading={isLoadingAnalytics}
-            />
+          <UsersSummary
+            userMetrics={analyticsData?.user_metrics}
+            activeUsers={analyticsData?.overall_metrics.active_users.toLocaleString()}
+            loading={isLoadingAnalytics}
+          />
           <Subscriptions />
         </div>
         <UsersFromDifferentAreas />

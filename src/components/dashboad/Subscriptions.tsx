@@ -1,15 +1,18 @@
 "use client";
 import { CustomSelect } from "../common/Input/CustomSelect";
-import { useTranslation } from '@/hooks/use-language'
+import { useTranslation } from "@/hooks/use-language";
 import dynamic from "next/dynamic";
 import { ApexOptions } from "apexcharts";
+import { useTheme } from "@/hooks/use-theme";
 
 const ReactApexChart = dynamic(() => import("react-apexcharts"), {
   ssr: false,
 });
 
 export default function Subscriptions() {
-  const { t } = useTranslation()
+    const { resolvedTheme, mounted } = useTheme();
+const isDark = mounted && resolvedTheme === "dark";
+  const { t } = useTranslation();
   // Dummy data shaped to your reference
   const categories = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const data = [1000, 6200, 2000, 6000, 4800, 3600, 3200];
@@ -69,7 +72,9 @@ export default function Subscriptions() {
       categories,
       labels: {
         style: {
-          colors: "var(--Color-Text-Text-Seconary, #1F1740)",
+          colors: isDark
+            ? "var(--Color-Text-Text-Neutral,#FFF)"
+            : "var(--Color-Text-Text-Seconary, #1F1740)",
           fontSize: "10px",
           fontFamily: "Poppins",
           fontWeight: 400,
@@ -86,7 +91,9 @@ export default function Subscriptions() {
           return (val / 1000).toFixed(0) + "K";
         },
         style: {
-          colors: "var(--Color-Text-Text-Seconary, #1F1740)",
+          colors: isDark
+            ? "var(--Color-Text-Text-Neutral,#FFF)"
+            : "var(--Color-Text-Text-Seconary, #1F1740)",
           fontSize: "10px",
           fontFamily: "Poppins",
           fontWeight: 400,
@@ -94,6 +101,7 @@ export default function Subscriptions() {
         offsetX: -6,
       },
     },
+
     markers: {
       size: 0,
       colors: ["#6B4392"],
@@ -114,18 +122,27 @@ export default function Subscriptions() {
       {/* Header */}
       <div className="flex flex-col justify-center items-start gap-[8.358px]">
         <div className="flex w-full justify-between items-start">
-          <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[14px] font-normal leading-[15.045px] tracking-[-0.418px]">
-            {t('dashboard.subscriptions')}
+          <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[14px] font-normal leading-[15.045px] tracking-[-0.418px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
+            {t("dashboard.subscriptions")}
           </p>
           <p className="self-start">
-            <CustomSelect options={[{ value: "last7days", label: t('dashboard.last7days') }]} />
+            <CustomSelect
+              options={[
+                { value: "last7days", label: t("dashboard.last7days") },
+              ]}
+            />
           </p>
         </div>
       </div>
 
       {/* Chart */}
       <div className="w-full">
-        <ReactApexChart options={options} series={series} type="area" height={350} />
+        <ReactApexChart
+          options={options}
+          series={series}
+          type="area"
+          height={350}
+        />
       </div>
     </div>
   );

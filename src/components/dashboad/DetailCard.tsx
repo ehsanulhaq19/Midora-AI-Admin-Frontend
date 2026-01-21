@@ -2,6 +2,7 @@ import GreenLineSuccess from "@/icons/green-line-success";
 import InfoLineSuccess from "@/icons/info-line-success";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { useTheme } from "@/hooks/use-theme";
 
 export default function DetailCard({
   Title = "Some Title",
@@ -29,6 +30,12 @@ export default function DetailCard({
   const percentageText = isSuccess
     ? "text-[var(--Color-Text-Text-Success,#30D5C8)]"
     : "text-[var(--Color-Text-Text-Info,rgba(255,108,80,0.90))]";
+
+  const { resolvedTheme, mounted } = useTheme();
+  const isDark = mounted ? resolvedTheme === "dark" : false;
+
+  const skeletonBaseColor = isDark ? "#2C2C2C" : "#E0E0E0";
+  const skeletonHighlightColor = isDark ? "#3A3A3A" : "#F5F5F5";
 
   return (
     <div
@@ -77,7 +84,17 @@ export default function DetailCard({
               text-[var(--Color-Text-Text-Seconary,#1F1740)]
             "
           >
-            {loading ? <Skeleton width={80} height={28} borderRadius={6} /> : Value}
+            {loading ? (
+              <Skeleton
+                width={80}
+                height={28}
+                borderRadius={6}
+                baseColor={skeletonBaseColor}
+                highlightColor={skeletonHighlightColor}
+              />
+            ) : (
+              Value
+            )}
           </p>
 
           {/* Percentage badge */}
@@ -100,7 +117,17 @@ export default function DetailCard({
                 ${percentageText}
               `}
             >
-              {loading ? <Skeleton width={40} height={18} borderRadius={6} /> : Percentage}
+              {loading ? (
+                <Skeleton
+                  width={40}
+                  height={18}
+                  borderRadius={6}
+                  baseColor={skeletonBaseColor}
+                  highlightColor={skeletonHighlightColor}
+                />
+              ) : (
+                Percentage
+              )}
             </p>
           </div>
         </div>

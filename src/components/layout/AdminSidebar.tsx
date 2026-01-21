@@ -106,13 +106,13 @@ export const AdminSidebar: React.FC = () => {
   // Determine effective open state: on mobile, use isMobileOpen; otherwise always open
   const effectiveIsOpen = isMobile ? isMobileOpen : true;
 
-  const user = useAppSelector((s) => s.auth.user)
+  const user: any = useAppSelector((s) => s.auth.user);
 
   const getInitials = (first?: string | null, last?: string | null) => {
     const f = first?.trim()?.[0]?.toUpperCase() || "U";
     const l = last?.trim()?.[0]?.toUpperCase() || "";
     return f + l;
-  }
+  };
 
   return (
     <>
@@ -259,7 +259,7 @@ export const AdminSidebar: React.FC = () => {
                           className={`w-full flex items-center justify-center p-3 rounded-lg transition-colors ${
                             isSelected
                               ? "text-[var(--tokens-color-text-text-brand)]"
-                              : "text-[#1F1740]"
+                              : "text-[#1F1740] dark:text-[color:var(--tokens-color-text-text-neutral)]"
                           } `}
                         >
                           <Icon
@@ -268,7 +268,7 @@ export const AdminSidebar: React.FC = () => {
                             className={
                               isSelected
                                 ? "text-[var(--tokens-color-text-text-brand)]"
-                                : "text-[#1F1740]"
+                                : "text-[#1F1740] dark:text-[#fff]"
                             }
                           />
                         </button>
@@ -283,8 +283,12 @@ export const AdminSidebar: React.FC = () => {
                             : "text-[#1F1740]"
                         } `}
                       >
-                        <Icon width="24" height="24" />
-                        <span className="text-base font-normal leading-[140%] font-[Poppins]">
+                        <Icon
+                          width="24"
+                          height="24"
+                          className="dark:text-[#fff]"
+                        />
+                        <span className="text-base dark:text-[color:var(--tokens-color-text-text-neutral)] font-normal leading-[140%] font-[Poppins]">
                           {item.label}
                         </span>
                       </button>
@@ -334,7 +338,9 @@ export const AdminSidebar: React.FC = () => {
                       className="font-h02-heading02 w-fit tracking-[var(--h05-heading05-letter-spacing)] [font-style:var(--h05-heading05-font-style)] font-[number:var(--h02-heading02-font-weight)] text-center whitespace-nowrap leading-[var(--h05-heading05-line-height)] relative"
                       style={{ color: "var(--tokens-color-text-text-brand)" }}
                     >
-                      {user ? `${user.first_name ?? ""} ${user.last_name ?? ""}`.trim() : "User"}
+                      {user
+                        ? `${user.first_name ?? ""} ${user.last_name ?? ""}`.trim()
+                        : "User"}
                     </div>
                     <div
                       className="font-h02-heading02 w-fit tracking-[var(--text-small-letter-spacing)] text-[14px] [font-style:var(--text-small-font-style)] font-[number:var(--text-small-font-weight)] text-center whitespace-nowrap leading-[var(--text-small-line-height)] relative"

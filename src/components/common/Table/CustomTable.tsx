@@ -10,6 +10,7 @@ import { CustomSelect } from "../Input/CustomSelect";
 import React from "react";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { useTheme } from "@/hooks/use-theme";
 
 type CustomTableProps = {
   tableName?: string;
@@ -49,6 +50,9 @@ export default function CustomTable({
   onPageChange,
   onPageSizeChange,
 }: CustomTableProps) {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
+
   // Pagination state (client-side)
   const [pageIndex, setPageIndex] = React.useState(0);
   const [pageSize, setPageSize] = React.useState(initialPageSize);
@@ -65,7 +69,6 @@ export default function CustomTable({
 
   const paginatedData = React.useMemo(() => {
     if (!isPagination) return safeData;
-    // If server-side mode is enabled, parent controls paging and we should not slice locally
     if (serverMode) return safeData;
     const start = pageIndex * pageSize;
     return safeData.slice(start, start + pageSize);
@@ -80,12 +83,15 @@ export default function CustomTable({
   const headerCount = table.getHeaderGroups()[0]?.headers.length ?? 0;
 
   const gridTemplateColumns =
-  headerCount > 2
-    ? `220px repeat(${Math.max(0, headerCount - 2)}, minmax(200px, 1fr)) 120px`
-    : headerCount === 2
-    ? "minmax(200px, 1fr) 120px"
-    : "minmax(200px, 1fr)";
+    headerCount > 2
+      ? `220px repeat(${Math.max(0, headerCount - 2)}, minmax(200px, 1fr)) 120px`
+      : headerCount === 2
+      ? "minmax(200px, 1fr) 120px"
+      : "minmax(200px, 1fr)";
 
+  // Skeleton styles for dark mode
+  const skeletonBaseColor = isDark ? "#2C2C2C" : "#E0E0E0";
+  const skeletonHighlightColor = isDark ? "#3A3A3A" : "#F5F5F5";
 
   return (
     <div
@@ -97,7 +103,11 @@ export default function CustomTable({
     >
       {showTableName && (
         <div className="flex w-full items-start justify-between mb-4">
-          <p className="overflow-hidden text-ellipsis whitespace-nowrap text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
+          <p
+            className={`overflow-hidden text-ellipsis whitespace-nowrap text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[24px] font-normal leading-[24px] tracking-[-1.2px] ${
+              isDark ? "dark:text-[var(--Color-Text-Text-Neutral,#FFF)]" : ""
+            }`}
+          >
             {tableName}
           </p>
           <CustomSelect
@@ -123,7 +133,11 @@ export default function CustomTable({
                 {headerGroup.headers.map((header, idx) => (
                   <th
                     key={header.id}
-                    className="table-header-cell table-cell-pad text-left"
+                    className={`table-header-cell table-cell-pad text-left ${
+                      isDark
+                        ? "dark:text-[var(--Color-Text-Text-Neutral,#FFF)]"
+                        : ""
+                    }`}
                     style={{
                       display: "block",
                       ...(idx === headerCount - 1
@@ -152,90 +166,101 @@ export default function CustomTable({
             ))}
           </thead>
           <tbody>
-            {showSkeleton ? (
-              Array.from({ length: isPagination ? effectivePageSize : Math.max(5, headerCount || 1) }).map((_, rIdx) => (
-                <tr
-                  key={`skeleton-${rIdx}`}
-                  className="table-row"
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns,
-                    gap: "8px",
-                    alignItems: "center",
-                    borderBottom: showBottomBorder
-                      ? "1px solid var(--Color-Border-Border-Inactive, rgba(41, 50, 65, 0.10))"
-                      : undefined,
-                  }}
-                >
-                  {Array.from({ length: Math.max(1, headerCount) }).map((__, cIdx) => (
-                    <td
-                      key={`skeleton-cell-${rIdx}-${cIdx}`}
-                      className="table-body-cell table-cell-pad"
-                      style={{
-                        display: "block",
-                        paddingTop: showBottomBorder ? 30 : undefined,
-                        paddingBottom: showBottomBorder ? 30 : undefined,
-                        ...(cIdx === headerCount - 1
-                          ? {
-                              justifySelf: showBottomBorder ? "end" : "start",
-                              textAlign: "left",
-                              paddingLeft: 16,
-                            }
-                          : {}),
-                      }}
-                    >
-                      <Skeleton height={16} />
-                    </td>
-                  ))}
-                </tr>
-              ))
-            ) : (
-              table.getRowModel().rows.map((row) => (
-                <tr
-                  key={row.id}
-                  className="table-row"
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns,
-                    gap: "8px",
-                    alignItems: "center",
-                    borderBottom: showBottomBorder
-                      ? "1px solid var(--Color-Border-Border-Inactive, rgba(41, 50, 65, 0.10))"
-                      : undefined,
-                  }}
-                >
-                  {row.getVisibleCells().map((cell, idx) => (
-                    <td
-                      key={cell.id}
-                      className="table-body-cell table-cell-pad"
-                      // Left-align the action trigger but offset it by the same left padding
-                      style={{
-                        display: "block",
-                        paddingTop: showBottomBorder ? 30 : undefined,
-                        paddingBottom: showBottomBorder ? 30 : undefined,
-                        ...(idx === headerCount - 1
-                          ? {
-                              justifySelf: showBottomBorder ? "end" : "start",
-                              textAlign: "left",
-                              paddingLeft: 16,
-                            }
-                          : {}),
-                      }}
-                    >
-                      <span
-                        className="truncate block"
-                        title={String(cell.getValue() ?? "")}
+            {showSkeleton
+              ? Array.from({
+                  length: isPagination
+                    ? effectivePageSize
+                    : Math.max(5, headerCount || 1),
+                }).map((_, rIdx) => (
+                  <tr
+                    key={`skeleton-${rIdx}`}
+                    className="table-row"
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns,
+                      gap: "8px",
+                      alignItems: "center",
+                      borderBottom: showBottomBorder
+                        ? "1px solid var(--Color-Border-Border-Inactive, rgba(41, 50, 65, 0.10))"
+                        : undefined,
+                    }}
+                  >
+                    {Array.from({ length: Math.max(1, headerCount) }).map(
+                      (_, cIdx) => (
+                        <td
+                          key={`skeleton-cell-${rIdx}-${cIdx}`}
+                          className="table-body-cell table-cell-pad"
+                          style={{
+                            display: "block",
+                            paddingTop: showBottomBorder ? 30 : undefined,
+                            paddingBottom: showBottomBorder ? 30 : undefined,
+                            ...(cIdx === headerCount - 1
+                              ? {
+                                  justifySelf: showBottomBorder ? "end" : "start",
+                                  textAlign: "left",
+                                  paddingLeft: 16,
+                                }
+                              : {}),
+                          }}
+                        >
+                          <Skeleton
+                            height={16}
+                            baseColor={skeletonBaseColor}
+                            highlightColor={skeletonHighlightColor}
+                          />
+                        </td>
+                      )
+                    )}
+                  </tr>
+                ))
+              : table.getRowModel().rows.map((row) => (
+                  <tr
+                    key={row.id}
+                    className="table-row"
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns,
+                      gap: "8px",
+                      alignItems: "center",
+                      borderBottom: showBottomBorder
+                        ? "1px solid var(--Color-Border-Border-Inactive, rgba(41, 50, 65, 0.10))"
+                        : undefined,
+                    }}
+                  >
+                    {row.getVisibleCells().map((cell, idx) => (
+                      <td
+                        key={cell.id}
+                        className={`table-body-cell table-cell-pad ${
+                          isDark
+                            ? "dark:text-[var(--Color-Text-Text-Neutral,#FFF)]"
+                            : ""
+                        }`}
+                        style={{
+                          display: "block",
+                          paddingTop: showBottomBorder ? 30 : undefined,
+                          paddingBottom: showBottomBorder ? 30 : undefined,
+                          ...(idx === headerCount - 1
+                            ? {
+                                justifySelf: showBottomBorder ? "end" : "start",
+                                textAlign: "left",
+                                paddingLeft: 16,
+                              }
+                            : {}),
+                        }}
                       >
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext()
-                        )}
-                      </span>
-                    </td>
-                  ))}
-                </tr>
-              ))
-            )}
+                        <span
+                          className="truncate block"
+                          title={String(cell.getValue() ?? "")}
+                        >
+                          {flexRender(
+                            cell.column.columnDef.cell,
+                            cell.getContext()
+                          )}
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
+                ))}
           </tbody>
         </table>
       </div>

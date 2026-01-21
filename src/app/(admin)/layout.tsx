@@ -15,7 +15,7 @@ export default function AdminLayout({
         <AdminSidebar />
 
         {/* Main Content Area - Responsive margin to account for sidebar */}
-        <main className="flex-1 px-4 py-3 overflow-auto bg-white">
+        <main className="flex-1 px-4 py-3 overflow-auto bg-[color:var(--tokens-color-surface-surface-primary)]">
           {children}
         </main>
       </div>

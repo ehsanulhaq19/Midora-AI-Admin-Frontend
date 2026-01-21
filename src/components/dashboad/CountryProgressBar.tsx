@@ -19,19 +19,30 @@ export default function CountryProgressBar({
       <UsCountry />
 
       <div className="flex flex-col gap-[0.5px] min-w-[120px]">
-        <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Public_Sans'] text-[15px] font-semibold leading-[21px] [font-feature-settings:'liga'_off,'clig'_off]">{value}</p>
-        <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Public_Sans'] text-[13px] font-normal leading-[20px] [font-feature-settings:'liga'_off,'clig'_off]">{country}</p>
+        <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Public_Sans'] text-[15px] font-semibold leading-[21px] [font-feature-settings:'liga'_off,'clig'_off] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
+          {value}
+        </p>
+        <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Public_Sans'] text-[13px] font-normal leading-[20px] [font-feature-settings:'liga'_off,'clig'_off] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
+          {country}
+        </p>
       </div>
 
       {/* Progress bar */}
       <div className="w-full h-[6px] rounded-full bg-[rgba(107,67,146,0.15)] overflow-hidden">
-        <div className="h-full rounded-full bg-[var(--premitives-color-brand-purple-1000)]" style={{ width: `${progress}%` }} />
+        <div
+          className="h-full rounded-full bg-[var(--premitives-color-brand-purple-1000)]"
+          style={{ width: `${progress}%` }}
+        />
       </div>
 
       {/* Status */}
       <div className="flex items-center justify-center gap-1">
-        <ChevronDown className={`w-[20px] h-[20px] transition-transform ${chevronRotation} ${statusColor}`} />
-        <p className={`font-['Public_Sans'] text-[15px] font-semibold leading-[21px] [font-feature-settings:'liga'_off,'clig'_off] ${statusColor}`}>
+        <ChevronDown
+          className={`w-[20px] h-[20px] transition-transform ${chevronRotation} ${statusColor}`}
+        />
+        <p
+          className={`font-['Public_Sans'] text-[15px] font-semibold leading-[21px] [font-feature-settings:'liga'_off,'clig'_off] ${statusColor}`}
+        >
           {progress}%
         </p>
       </div>

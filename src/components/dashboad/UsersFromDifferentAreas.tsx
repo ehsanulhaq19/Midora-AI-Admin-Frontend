@@ -9,6 +9,7 @@ const ReactApexChart = dynamic(() => import("react-apexcharts"), { ssr: false })
 
 export default function UsersFromDifferentAreas() {
   const { t } = useTranslation()
+
   // dummy sparkline-like values
   const values = Array.from({ length: 40 }, () => Math.floor(10 + Math.random() * 70));
 
@@ -61,13 +62,13 @@ export default function UsersFromDifferentAreas() {
       <div className="p-6 flex gap-[30.09px]">
         {" "}
         <div className="flex flex-col gap-2 items-start mb-4 w-full">
-          <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[14px] font-normal leading-[26px] tracking-[-0.28px]">
+          <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[14px] font-normal leading-[26px] tracking-[-0.28px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
             {t('dashboard.usersFromDifferentAreas')}
           </p>
-          <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Public_Sans'] text-[32px] font-bold leading-[32px] tracking-[-0.64px]">
+          <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Public_Sans'] text-[32px] font-bold leading-[32px] tracking-[-0.64px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
             16.5K
           </p>
-          <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[14px] font-medium leading-[20px] tracking-[-0.28px]">
+          <p className="text-[var(--Color-Text-Text-Seconary,#1F1740)] font-['Poppins'] text-[14px] font-medium leading-[20px] tracking-[-0.28px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
             {t('dashboard.usersPerMinute')}
           </p>
 

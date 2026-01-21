@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import { ApexOptions } from "apexcharts";
 import BulletCircleBlack from "@/icons/bullet-circle-black";
-import { tArray } from '@/i18n'
+import { tArray } from "@/i18n";
 
 const ReactApexChart = dynamic(() => import("react-apexcharts"), {
   ssr: false,
@@ -15,20 +15,26 @@ const AGE_DATA_DEFAULT = [
   { value: "20%", label: "41–50 years" },
 ];
 
-import { useTranslation } from '@/hooks/use-language'
+import { useTranslation } from "@/hooks/use-language";
+import { useTheme } from "@/hooks/use-theme";
 
 export default function AgeMetricsChart() {
-  const { t } = useTranslation()
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
+  const { t } = useTranslation();
   const series = [55, 17, 8, 20];
   // Use translations for labels if present, otherwise fall back to defaults
-  const labelsFromI18n = tArray('dashboard.age.labels')
-  const labels = Array.isArray(labelsFromI18n) && labelsFromI18n.length ? labelsFromI18n : AGE_DATA_DEFAULT.map((d) => d.label);
+  const labelsFromI18n = tArray("dashboard.age.labels");
+  const labels =
+    Array.isArray(labelsFromI18n) && labelsFromI18n.length
+      ? labelsFromI18n
+      : AGE_DATA_DEFAULT.map((d) => d.label);
 
   // define slice colors separately so we can compute per-slice dataLabel colors
-  const sliceColors = ["#0B8AF6", "#FFEA00", "#3BC29B",  "#ffffff"];
+  const sliceColors = ["#0B8AF6", "#FFEA00", "#3BC29B", "#ffffff"];
 
   function isLightHex(hex: string) {
-    const c = hex.replace('#', '');
+    const c = hex.replace("#", "");
     const r = parseInt(c.substring(0, 2), 16);
     const g = parseInt(c.substring(2, 4), 16);
     const b = parseInt(c.substring(4, 6), 16);
@@ -36,14 +42,19 @@ export default function AgeMetricsChart() {
     return brightness > 200;
   }
 
-  let dataLabelColors = sliceColors.map((c) => (isLightHex(c) ? '#333' : '#FFFFFF'));
+  let dataLabelColors = sliceColors.map((c) =>
+    isLightHex(c) ? "#333" : "#FFFFFF",
+  );
   dataLabelColors = dataLabelColors.map((col, idx) => {
-    const hex = (sliceColors[idx] || '').toLowerCase();
-    if (hex === '#ffea00') return '#FFFFFF';
+    const hex = (sliceColors[idx] || "").toLowerCase();
+    if (hex === "#ffea00") return "#FFFFFF";
     return col;
   });
 
-  const displayItems = labels.map((label, i) => ({ label, value: `${series[i]}%` }))
+  const displayItems = labels.map((label, i) => ({
+    label,
+    value: `${series[i]}%`,
+  }));
 
   const options: ApexOptions = {
     chart: { type: "donut", toolbar: { show: false } },
@@ -72,9 +83,9 @@ export default function AgeMetricsChart() {
     stroke: { colors: ["transparent"] },
     tooltip: {
       enabled: true,
-      theme: 'light',
-      style: { fontFamily: 'Inter', fontSize: '12px' },
-      y: { formatter: (val) => String(val) + '%' },
+      theme: isDark ? "dark" : "light",
+      style: { fontFamily: "Inter", fontSize: "12px" },
+      y: { formatter: (val) => String(val) + "%" },
     },
     // Let the chart size itself to its container. Use Tailwind to make
     // the container responsive instead of forcing a chart width here.
@@ -101,21 +112,24 @@ export default function AgeMetricsChart() {
   return (
     <div className="p-6">
       <div className="flex flex-col sm:flex-row items-center justify-between">
-        <p className="text-[#1F1740] font-Inter text-[15px] font-medium leading-normal whitespace-nowrap mb-4">
-            {t('dashboard.age.title')}
-          </p>
+        <p className="text-[#1F1740] font-Inter text-[15px] font-medium leading-normal whitespace-nowrap mb-4 dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
+          {t("dashboard.age.title")}
+        </p>
 
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-6">
             {displayItems.map((item, index) => (
               <div key={index} className="flex flex-col items-start">
                 <div className="flex items-center gap-2">
-                  <BulletCircleBlack className="w-[6px] h-[6px] " />
-                  <p className="text-[#1F1740] font-Inter text-[12px] font-medium leading-normal">
+                  <BulletCircleBlack
+                    className="w-[6px] h-[6px]"
+                    fill={isDark ? "#ffffff" : "#1F1740"}
+                  />
+                  <p className="text-[#1F1740] font-Inter text-[12px] font-medium leading-normal dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
                     {item.value}
                   </p>
                 </div>
-                <p className="text-[#1F1740] font-Inter text-[10px] font-normal leading-normal">
+                <p className="text-[#1F1740] font-Inter text-[10px] font-normal leading-normal dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
                   {item.label}
                 </p>
               </div>

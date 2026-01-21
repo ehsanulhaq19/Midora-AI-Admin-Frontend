@@ -73,7 +73,7 @@ export default function ActionsMenu({
         type="button"
         aria-haspopup="true"
         aria-expanded={open}
-        className={`overflow-hidden truncate text-[#281D1B] text-[15px] leading-[20px] font-normal focus:outline-none`}
+        className={`overflow-hidden truncate text-[#281D1B] text-[15px] leading-[20px] font-normal focus:outline-none dark:text-[var(--Color-Text-Text-Neutral,#FFF)]`}
         style={{ fontFamily: '"Public Sans", sans-serif' }}
       >
         ...
@@ -94,12 +94,12 @@ export default function ActionsMenu({
                 transformOrigin: align === "right" ? "top right" : "top left",
               }}
             >
-              <div className="bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden ring-1 ring-black/5">
+              <div className="bg-white dark:bg-gray-950 border border-gray-200 rounded-xl shadow-lg overflow-hidden ring-1 ring-black/5">
                 <ul className="py-1">
                   {actions.map((a, idx) => (
                     <li
                       key={idx}
-                      className="flex items-center gap-3 px-3 py-2 text-sm text-[#281D1B] hover:bg-gray-50 cursor-pointer transition-colors duration-120"
+                      className="flex items-center gap-3 px-3 py-2 text-sm text-[#281D1B] cursor-pointer transition-colors duration-120 dark:text-[var(--Color-Text-Text-Neutral,#FFF)]"
                       onClick={() => {
                         a.onClick?.();
                         setOpen(false);
@@ -112,7 +112,7 @@ export default function ActionsMenu({
                 </ul>
               </div>
             </div>,
-            document.body
+            document.body,
           )
         : null}
 

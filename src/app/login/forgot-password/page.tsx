@@ -36,6 +36,7 @@ export default function forgotPassword() {
         backgroundImage: "url(/img/background-auth.png)",
         backgroundColor: "rgba(255, 255, 255, 0.70)",
         backdropFilter: "blur(10px)",
+        // opacity: 0.7,
       }}
     >
       <header className="relative top-[37px] left-[-2px] md:left-[44px] w-auto md:absolute h-[60px]">

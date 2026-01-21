@@ -45,7 +45,7 @@ export default function HeadingButton({
           <div onClick={onBack}>
             <BackButtonIcon />
           </div>
-          <h2 className="app-text-secondary ml-10 lg:ml-0 lg:mt-0 !font-[Poppins] !text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
+          <h2 className="app-text-secondary dark:text-[color:var(--tokens-color-text-text-neutral)] ml-10 lg:ml-0 lg:mt-0 !font-[Poppins] !text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
             {heading}
           </h2>
         </div>
@@ -56,8 +56,8 @@ export default function HeadingButton({
         </h2>
       )}
       <div className="flex items-center justify-center gap-2">
-        <div className="flex items-center justify-center pt-2 pb-2 pl-5 pr-5">
-          <SearchIcon width={18} height={18} />
+        <div className="flex items-center justify-center w-[48px] h-[48px] pt-[11px] pb-[13px] pl-[11px] pr-[13px] dark:bg-[#303030] dark:rounded-2xl dark:px-4 dark:py-3">
+          <SearchIcon className="text-[#1F1740] dark:text-white" />
         </div>
 
         <div
@@ -92,8 +92,8 @@ export default function HeadingButton({
           aria-expanded={open}
         >
           <div className="flex items-center cursor-pointer gap-2">
-            <div className="flex items-center justify-center w-[48px] h-[48px] pt-[11px] pb-[13px] bg-[rgb(238,242,255)] rounded-[36px]">
-              <p className="text-[#4F46E5] text-center font-['Plus_Jakarta_Sans'] text-[18px] font-extrabold leading-[24px] tracking-[-0.144px]">
+            <div className="flex items-center justify-center w-[48px] h-[48px] pt-[11px] pb-[13px] bg-[rgb(238,242,255)] dark:bg-[#303030] rounded-[36px]">
+              <p className="text-[#4F46E5] dark:text-[color:var(--tokens-color-text-text-neutral)] text-center font-['Plus_Jakarta_Sans'] text-[18px] font-extrabold leading-[24px] tracking-[-0.144px]">
                 {getInitials(user?.first_name, user?.last_name)}
               </p>
             </div>
@@ -115,7 +115,7 @@ export default function HeadingButton({
                   closeTimer.current = null;
                 }, 160);
               }}
-              className="absolute right-0 mt-3 w-48 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50 transition ease-in-out duration-150"
+              className="absolute right-0 mt-3 w-48 bg-white dark:bg-black rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50 transition ease-in-out duration-150"
             >
               <div className="py-2">
                 <button
@@ -123,7 +123,7 @@ export default function HeadingButton({
                     logout.mutate();
                     setOpen(false);
                   }}
-                  className="w-full flex items-center gap-2 px-4 py-2 text-sm text-left hover:bg-gray-50"
+                  className="w-full flex items-center gap-2 px-4 py-2 text-sm text-left "
                 >
                   <LogOut size={16} />
                   <span>Logout</span>

@@ -202,8 +202,6 @@
   --Color-Surface-Surface-Accent: #d1adf933;
   --Color-Surface-Surface-Warning: #f2c6194d;
   --Color-Surface-Surface-Button-Inactive: #6b439266;
-  
-
 
   --Color-Surface-Surface-Error: #ff44004d;
   --Color-Surface-Surface-Info: rgba(
@@ -222,23 +220,26 @@
 /* Dark Mode CSS Variables - ChatGPT-inspired design */
 [data-theme="dark"] {
   /* Main background: #212121, Sidebar panel: #181818 */
-  --tokens-color-text-text-primary: #ffffff;
-  --tokens-color-text-text-seconary: #ffffff;
+  --tokens-color-text-text-primary: rgba(242, 242, 242, 0.8);
+  --tokens-color-text-text-seconary: rgba(242, 242, 242, 0.6);
+  --Color-Text-Text-Seconary: rgba(242, 242, 242, 0.6);
   --tokens-color-text-text-neutral: #ffffff;
-  --tokens-color-surface-surface-primary: #212121;
+  --tokens-color-surface-surface-primary: #181818;
+  --Color-Surface-Surface-Primary: #181818;
+  --tokens-color-icon-surface-icon-accent: #d1adf9;
   --tokens-color-surface-surface-button: #40414f;
   --tokens-color-surface-surface-button-inactive: rgba(64, 65, 79, 0.4);
   --tokens-color-surface-surface-button-pressed: #343541;
   --tokens-color-surface-surface-dark: #181818;
-  --tokens-color-surface-surface-tertiary: rgba(255, 255, 255, 0.1);
+  --tokens-color-surface-surface-tertiary: #212121;
   --tokens-color-text-text-inactive-2: rgba(255, 255, 255, 0.5);
   --tokens-color-text-text-inactive-3: rgba(255, 255, 255, 0.4);
-  --tokens-color-surface-surface-neutral: #181818;
+  --tokens-color-surface-surface-neutral: #212121;
   --tokens-color-surface-surface-sidebar-shrunk: #181818;
   --tokens-color-surface-surface-secondary: rgba(255, 255, 255, 0.05);
   --tokens-color-surface-surface-brand: #40414f;
   --tokens-color-icon-surface-icon-inactive-brand: #ffffff;
-  --tokens-color-border-border-inactive: rgba(255, 255, 255, 0.1);
+  --tokens-color-border-border-inactive: rgba(242, 242, 242, 0.4);
   --tokens-color-border-border-active: rgba(255, 255, 255, 0.2);
   --tokens-color-border-border-subtle: rgba(255, 255, 255, 0.05);
   --tokens-color-text-text-section-header: rgba(255, 255, 255, 0.5);
@@ -284,6 +285,11 @@
   --tokens-color-surface-surface-card-default: #303030;
   --tokens-color-surface-surface-card-hover: #181818;
   --tokens-color-surface-surface-card-purple: #d1adf9;
+}
+
+[data-theme="dark"] .apexcharts-tooltip,
+[data-theme="dark"] .apexcharts-tooltip * {
+  color: #000 !important;
 }
 
 /* Dark mode: When background is surface-card-purple, use surface-dark for text */
@@ -354,7 +360,9 @@ html[data-theme="dark"] body {
   body {
     @apply text-text-primary bg-surface-primary;
     font-family: "Poppins", Helvetica, Arial, sans-serif;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
     font-size: 14px; /* Ensure body uses 14px as base */
     line-height: 1.4; /* Consistent line height with app text classes */
     background-color: #ffffff; /* Default light background */
@@ -499,6 +507,11 @@ html[data-theme="dark"] body {
     letter-spacing: -0.075px;
   }
 
+   /* Dark mode override */
+  [data-theme="dark"] .table-content-styles {
+    color: var(--Color-Text-Text-Neutral, #fff);
+  }
+
   .table-content-styles-light {
     overflow: hidden;
     color: var(--Color-Text-Text-Inactive-2, rgba(41, 50, 65, 0.5));
@@ -522,6 +535,11 @@ html[data-theme="dark"] body {
     line-height: 140%; /* 22.4px */
     letter-spacing: -0.8px;
     white-space: nowrap;
+  }
+
+  /* Dark mode override */
+  [data-theme="dark"] .table-header-cell {
+    color: var(--Color-Text-Text-Neutral, #fff);
   }
 
   .table-body-cell {
@@ -822,7 +840,7 @@ html[data-theme="dark"] body {
 
   .pagination-link {
     background: transparent;
-    color: rgba(107,67,146,0.6);
+    color: rgba(107, 67, 146, 0.6);
     border: none;
     padding: 8px 10px;
     border-radius: 8px;
@@ -847,14 +865,16 @@ html[data-theme="dark"] body {
     border-radius: 10px;
     background: transparent;
     border: none;
-    color: rgba(107,67,146,0.8);
+    color: rgba(107, 67, 146, 0.8);
     font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     box-shadow: none;
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease;
   }
 
   .pagination-button:hover {
@@ -864,7 +884,7 @@ html[data-theme="dark"] body {
   .pagination-button.active {
     background: var(--tokens-color-surface-surface-card-purple, #6b4392);
     color: #fff;
-    box-shadow: 0 8px 20px rgba(107,67,146,0.28);
+    box-shadow: 0 8px 20px rgba(107, 67, 146, 0.28);
     transform: translateY(-4px);
   }
 
@@ -888,24 +908,24 @@ html[data-theme="dark"] body {
   }
 
   /* Dark mode icon colors - white stroke only, no fill */
-  [data-theme="dark"] svg {
+  /* [data-theme="dark"] svg {
     color: #ffffff;
-  }
+  } */
 
   /* Apply white stroke only, remove fill (exclude chart SVGs) */
-  [data-theme="dark"] svg:not(.chart-svg) path {
+  /* [data-theme="dark"] svg:not(.chart-svg) path {
     stroke: #ffffff;
     fill: none;
-  }
+  } */
 
   /* Override icon color for elements with purple background in dark mode */
-  [data-theme="dark"]
+  /* [data-theme="dark"]
     [class*="bg-[color:var(--tokens-color-surface-surface-card-purple)]"]
     svg
     path,
   [data-theme="dark"] .purple-bg-icon-container svg path {
     stroke: var(--tokens-color-surface-surface-dark) !important;
-  }
+  } */
 
   /* Midora logo icons - keep original purple color in both light and dark mode */
   [data-theme="dark"] svg.midora-logo path,
@@ -1012,10 +1032,8 @@ html[data-theme="dark"] body {
 
   /* Background patterns */
   .bg-grid-pattern {
-    background-image: linear-gradient(
-        rgba(168, 85, 247, 0.1) 1px,
-        transparent 1px
-      ),
+    background-image:
+      linear-gradient(rgba(168, 85, 247, 0.1) 1px, transparent 1px),
       linear-gradient(90deg, rgba(168, 85, 247, 0.1) 1px, transparent 1px);
     background-size: 20px 20px;
   }

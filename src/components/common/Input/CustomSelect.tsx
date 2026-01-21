@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown } from "@/icons/chevron-down";
+import { useTheme } from "@/hooks/use-theme";
 import React from "react";
 import Select, { SingleValue, StylesConfig } from "react-select";
 
@@ -31,12 +32,15 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   defaultValue,
   onChange,
 }) => {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
+
   const [selected, setSelected] = React.useState<Option | null>(() => {
     if (defaultValue !== undefined) {
       const v = String(defaultValue);
       return options.find((o) => String(o.value) === v) ?? null;
     }
-    return options[0] ?? null; // auto-select first
+    return options[0] ?? null;
   });
 
   const [dateValue, setDateValue] = React.useState<string>(() => {
@@ -66,7 +70,12 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       padding: variant === "secondary" ? "12px" : "8px",
       minHeight: variant === "secondary" ? "40px" : "auto",
       borderRadius: "6.687px",
-      borderColor: "#d1d5db",
+      border: isDark
+        ? "1px solid var(--Color-Surface-Surface-Neutral, #212121)"
+        : "#d1d5db",
+      background: isDark
+        ? "var(--Color-Surface-Surface-Primary, #181818)"
+        : "#fff",
       fontFamily: "Poppins",
       fontWeight: variant === "secondary" ? 400 : 400,
       fontSize: variant === "secondary" ? "16px" : "11.504px",
@@ -77,10 +86,11 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
     }),
     singleValue: (provided) => ({
       ...provided,
-      color:
-        variant === "secondary"
-          ? "var(--Color-Text-Text-Inactive-2, rgba(41, 50, 65, 0.50))"
-          : "var(--Color-Text-Text-Seconary,#1F1740)",
+      color: isDark
+        ? "#FFF"
+        : variant === "secondary"
+        ? "var(--Color-Text-Text-Inactive-2, rgba(41, 50, 65, 0.50))"
+        : "var(--Color-Text-Text-Seconary,#1F1740)",
       textAlign: "center",
       width: "100%",
       fontFamily: "Poppins",
@@ -94,32 +104,42 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       overflow: "hidden",
       marginTop: "0.5rem",
       zIndex: 50,
+      background: isDark
+        ? "var(--Color-Surface-Surface-Primary, #181818)"
+        : "#fff",
     }),
     option: (provided, state) => ({
       ...provided,
       textAlign: "center",
       cursor: "pointer",
-      backgroundColor: "#f3f4f6",
-      color: "var(--Color-Text-Text-Seconary,#1F1740)",
+      backgroundColor: isDark
+        ? "var(--Color-Surface-Surface-Primary, #181818)"
+        : "#f3f4f6",
+      color: isDark
+        ? "#fff"
+        : "var(--Color-Text-Text-Seconary,#1F1740)",
       "&:active": {
-        backgroundColor: "#f3f4f6", // remove default active blue
+        backgroundColor: isDark
+          ? "var(--Color-Surface-Surface-Primary, #181818)"
+          : "#f3f4f6",
       },
     }),
     indicatorSeparator: () => ({ display: "none" }),
     dropdownIndicator: (provided) => ({
       ...provided,
-      color: "#000",
+      color: isDark ? "#fff" : "#000",
       padding: "0 0.2rem",
-      marginLeft: "12px", // gap between label and chevron
+      marginLeft: "12px",
     }),
   };
 
-  // styles reused for the native date input so it matches the Select control
   const controlStyle: React.CSSProperties = {
     padding: variant === "secondary" ? "12px" : "8px",
     minHeight: variant === "secondary" ? "40px" : undefined,
     borderRadius: "6.687px",
-    border: "1px solid #d1d5db",
+    border: isDark
+      ? "1px solid var(--Color-Surface-Surface-Neutral, #212121)"
+      : "1px solid #d1d5db",
     fontFamily: "Poppins",
     fontWeight: variant === "secondary" ? 400 : 400,
     fontSize: variant === "secondary" ? "16px" : "11.504px",
@@ -131,12 +151,17 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
     display: "flex",
     alignItems: "center",
     gap: "0.5rem",
+    background: isDark
+      ? "var(--Color-Surface-Surface-Primary, #181818)"
+      : "#fff",
+    color: isDark ? "#fff" : "#1F1740",
   };
 
-  const textColor =
-    variant === "secondary"
-      ? "var(--Color-Text-Text-Inactive-2, rgba(41, 50, 65, 0.50))"
-      : "var(--Color-Text-Text-Seconary,#1F1740)";
+  const textColor = isDark
+    ? "#FFF"
+    : variant === "secondary"
+    ? "var(--Color-Text-Text-Inactive-2, rgba(41, 50, 65, 0.50))"
+    : "var(--Color-Text-Text-Seconary,#1F1740)";
 
   return (
     <>
@@ -145,8 +170,6 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
           className={className}
           style={{
             ...controlStyle,
-            color: textColor,
-            background: "#fff",
             maxWidth: "170px",
             paddingLeft: "12px",
             paddingRight: "12px",
