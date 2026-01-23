@@ -231,8 +231,9 @@ export default function Users() {
                 {
                   label: "Profile",
                   onClick: () => {
-                    setSelectedUser(info.row.original);
-                    setIsProfileModalOpen(true);
+                    // setSelectedUser(info.row.original);
+                    // setIsProfileModalOpen(true);
+                    onClick: () => console.log("Profile", info.row.original);
                   },
                 },
               ]}
