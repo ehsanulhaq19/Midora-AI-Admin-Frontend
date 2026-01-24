@@ -10,14 +10,19 @@ RUN apk add --no-cache libc6-compat curl
 # Set working directory
 WORKDIR /app
 
-# Development stage
-FROM base AS development
-
 # Copy package files
 COPY package.json ./
 
-# Install all dependencies (including dev dependencies)
-RUN npm install
+# Install dependencies based on build target
+ARG BUILD_TARGET=production
+RUN if [ "$BUILD_TARGET" = "development" ]; then \
+        npm install; \
+    else \
+        npm install --only=production; \
+    fi
+
+# Development stage
+FROM base AS development
 
 # Copy source code
 COPY . .
@@ -34,20 +39,8 @@ ENV HOSTNAME=0.0.0.0
 # Start development server
 CMD ["npm", "run", "dev"]
 
-# Dependencies stage - install ALL dependencies needed for build
-FROM base AS deps
-
-# Copy package files
-COPY package.json package-lock.json* ./
-
-# Install ALL dependencies (needed for build)
-RUN npm ci
-
 # Builder stage for production
 FROM base AS builder
-
-# Copy dependencies from deps stage
-COPY --from=deps /app/node_modules ./node_modules
 
 # Copy source code
 COPY . .
@@ -87,3 +80,4 @@ EXPOSE 3001
 
 # Start production server
 CMD ["node", "server.js"]
+
