@@ -17,12 +17,7 @@ services:
       - NEXT_TELEMETRY_DISABLED=1
       - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_BACKEND_URL}/api
       - NEXT_PUBLIC_BACKEND_URL=${NEXT_PUBLIC_BACKEND_URL}
-      - CUSTOM_KEY=${CUSTOM_KEY:-dev_key_here}
-    volumes:
-      - .:/app
-      - /app/node_modules
-      - /app/.next
-    command: npm run dev
+      - CUSTOM_KEY=${CUSTOM_KEY}
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3001/api/health"]
@@ -31,14 +26,15 @@ services:
       retries: 3
       start_period: 40s
     networks:
-      - midora-dev-network
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - midora-live-network
+    volumes:
+      - ./logs:/app/logs
+      - ./uploads:/app/uploads
 
 networks:
-  midora-dev-network:
+  midora-live-network:
     driver: bridge
 
 volumes:
-  redis_dev_data:
+  redis_live_data:
 
