@@ -7,7 +7,7 @@ const modelConfigurationData = [
   {
     id: 1,
     model: "Claude",
-    icon: "/img/claude.svg",
+    icon: "/admin/img/claude.svg",
     status: "Active",
     subModels: [
       { name: "Sonnet 4", status: "Active" },
@@ -17,7 +17,7 @@ const modelConfigurationData = [
   {
     id: 2,
     model: "Open AI",
-    icon: "/img/openAi.svg",
+    icon: "/admin/img/openAi.svg",
     status: "Inactive",
     subModels: [
       { name: "Gpt 4", status: "Active" },
@@ -27,7 +27,7 @@ const modelConfigurationData = [
   {
     id: 3,
     model: "Gemini",
-    icon: "/img/gemini.svg",
+    icon: "/admin/img/gemini.svg",
     status: "Active",
     subModels: [
       { name: "Gemini 2.5", status: "Active" },
@@ -37,7 +37,7 @@ const modelConfigurationData = [
   {
     id: 4,
     model: "DeepSeek",
-    icon: "/img/deepseak.svg",
+    icon: "/admin/img/deepseak.svg",
     status: "Inactive",
     subModels: [
       { name: "DeepSeek 2.1", status: "Active" },

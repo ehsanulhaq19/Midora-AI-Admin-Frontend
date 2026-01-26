@@ -52,19 +52,19 @@ export default function SignupPage() {
         <div className="max-w-7xl mx-auto ml-0">
           <div className="flex justify-center">
             <a
-              href="/admin/login"
+              href="/"
               className="flex flex-col w-[120px] sm:w-[140px] lg:w-[154px] items-start gap-2.5 cursor-pointer hover:opacity-80 transition-opacity duration-200"
             >
               <img
                 className="block dark:hidden w-full aspect-[5.19] object-cover"
                 alt="Midora AI Logo"
-                src="/img/logo.png"
+                src="/admin/img/logo.png"
               />
 
               <img
                 className="hidden dark:block w-full object-cover"
                 alt="Midora AI Logo"
-                src="/img/dark-logo-text.png"
+                src="/admin/img/dark-logo-text.png"
               />
             </a>
           </div>
