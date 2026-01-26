@@ -1,6 +1,7 @@
 "use client";
 import ModelComponent from "@/components/model-configuration/modlesComponent";
 import HeadingButton from "@/components/ui/heading_button";
+import { useTranslation } from "@/hooks/use-language";
 
 const modelConfigurationData = [
   {
@@ -15,7 +16,7 @@ const modelConfigurationData = [
   },
   {
     id: 2,
-    model: "Open Ai",
+    model: "Open AI",
     icon: "/img/openAi.svg",
     status: "Inactive",
     subModels: [
@@ -46,19 +47,22 @@ const modelConfigurationData = [
 ];
 
 export default function ModelConfiguration() {
+  const { t } = useTranslation();
+
   return (
     <>
+      {/* Heading */}
       <div className="mb-[56px]">
-        <HeadingButton heading="Model Configuration" />
+        <HeadingButton heading={t("modelConfiguration.title")} />
       </div>
 
-      {/* Modal Configuration */}
-      <div className="flex w-full items-start justify-between mb-4">
-        <p className="overflow-hidden text-ellipsis whitespace-nowrap text-[#281D1B] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px]">
-          Model
+      {/* Model Configuration Info */}
+      <div className="mb-[24px] flex w-full items-start justify-between">
+        <p className="overflow-hidden text-ellipsis whitespace-nowrap text-[#281D1B] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
+          {t("modelConfiguration.model")}
         </p>
-        <p className="overflow-hidden text-ellipsis whitespace-nowrap text-[#281D1B] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px]">
-          Actions
+        <p className="overflow-hidden text-ellipsis whitespace-nowrap text-[#281D1B] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
+          {t("common.actions")}
         </p>
       </div>
 
@@ -66,10 +70,4 @@ export default function ModelConfiguration() {
       <ModelComponent modelConfigurationData={modelConfigurationData} />
     </>
   );
-
-  // return (
-  //   <div className="flex items-center h-screen justify-center">
-  //     <p>Midora Products Page Will Appear Here</p>
-  //   </div>
-  // );
 }

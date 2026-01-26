@@ -69,3 +69,18 @@ export const AuthGuard: React.FC<AuthGuardProps> = ({
 
   return null;
 };
+
+// export const AuthGuard: React.FC<{ children: React.ReactNode; fallback?: React.ReactNode }> = ({
+//   children,
+//   fallback = <div>Checking authentication...</div>,
+// }) => {
+//   // TEMPORARY: always treat as authenticated
+//   const isAuthenticated = true;
+
+//   if (!isAuthenticated) {
+//     return <>{fallback}</>;
+//   }
+
+//   return <>{children}</>;
+// };
+

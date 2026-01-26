@@ -229,7 +229,7 @@ export default function Users() {
                   onClick: () => console.log("Delete", info.row.original),
                 },
                 {
-                  label: "Profile",
+                  label: t("users.profile"),
                   onClick: () => {
                     setSelectedUser(info.row.original);
                     setIsProfileModalOpen(true);

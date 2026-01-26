@@ -14,29 +14,31 @@ import { Tooltip } from "../ui/tooltip";
 import { LogoOnly } from "@/icons/logo-only";
 import { MinusSquare } from "@/icons/minus-square";
 import { useTheme } from "@/hooks/use-theme";
+import { useTranslation } from '@/hooks/use-language'
 import { LogoText } from "@/icons/logo-text";
 
 interface MenuItem {
   id: string;
-  label: string;
+  labelKey: string;
   icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
 }
 
 const menuItems: MenuItem[] = [
-  { id: "dashboard", label: "Dashboard", icon: DashboardIcon },
-  { id: "users", label: "Users", icon: UsersIcon },
-  { id: "payments", label: "Payments", icon: PaymentIcon },
-  { id: "midora-products", label: "Midora Products", icon: MidoraIcon },
+  { id: "dashboard", labelKey: "common.dashboard", icon: DashboardIcon },
+  { id: "users", labelKey: "users.title", icon: UsersIcon },
+  { id: "payments", labelKey: "common.payments", icon: PaymentIcon },
+  { id: "midora-products", labelKey: "common.midoraProducts", icon: MidoraIcon },
   {
     id: "model-configuration",
-    label: "Model Configuration",
+    labelKey: "modelConfiguration.title",
     icon: ModelConfigurationIcon,
   },
-  { id: "admin", label: "Admin", icon: AdminIcon },
-  { id: "reports", label: "Reports", icon: ReportsIcon },
+  { id: "admin", labelKey: "common.admin", icon: AdminIcon },
+  { id: "reports", labelKey: "common.reports", icon: ReportsIcon },
 ];
 
 export const AdminSidebar: React.FC = () => {
+  const { t } = useTranslation()
   // Start shrunk on small screens (< 1024px), expanded on desktop
   const [isManuallyShrunk, setIsManuallyShrunk] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
@@ -122,7 +124,7 @@ export const AdminSidebar: React.FC = () => {
           type="button"
           onClick={handleToggleSidebar}
           className="fixed top-2 left-2 z-[70] lg:hidden flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-200 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B4392] bg-gradient-to-br from-[#E8D5F5] to-[#C5A8E0] shadow-lg"
-          aria-label="Open sidebar"
+          aria-label={t('common.sidebar.open') || 'Open sidebar'}
         >
           <svg
             className="w-5 h-5"
@@ -183,14 +185,14 @@ export const AdminSidebar: React.FC = () => {
               }`}
             >
               {isShrunk ? (
-                <Tooltip content={"Icon"} position="right">
+                <Tooltip content={t('common.icon')} position="right">
                   <button
                     type="button"
                     onClick={handleToggleSidebar}
                     onMouseEnter={() => setLogoHovered(true)}
                     onMouseLeave={() => setLogoHovered(false)}
                     className="group relative flex items-center justify-center rounded-lg p-2 transition-all duration-200 hover:bg-[color:var(--tokens-color-surface-surface-tertiary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--tokens-color-text-text-brand)]"
-                    aria-label={"expandSidebarLabel"}
+                    aria-label={t('common.sidebar.shrink') || 'Expand sidebar'}
                   >
                     {logoHovered ? (
                       <MinusSquare
@@ -219,12 +221,12 @@ export const AdminSidebar: React.FC = () => {
                   ) : (
                     <LogoText className="relative aspect-[1] !w-[142px] !h-[36px]" />
                   )}
-                  <Tooltip content={"Icon"} position="right">
+                  <Tooltip content={t('common.icon')} position="right">
                     <button
                       type="button"
                       onClick={handleToggleSidebar}
                       className="p-1 hover:bg-[color:var(--tokens-color-surface-surface-tertiary)] rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--tokens-color-text-text-brand)]"
-                      aria-label={"shrinkSidebarLabel"}
+                      aria-label={t('common.sidebar.shrink') || 'Shrink sidebar'}
                     >
                       <MinusSquare
                         className="w-5 h-5"
@@ -252,7 +254,7 @@ export const AdminSidebar: React.FC = () => {
                 return (
                   <li key={item.id} className={liClass}>
                     {isShrunk ? (
-                      <Tooltip content={item.label} position="right">
+                      <Tooltip content={t(item.labelKey)} position="right">
                         <button
                           type="button"
                           onClick={() => router.push(`/${item.id}`)}
@@ -289,7 +291,7 @@ export const AdminSidebar: React.FC = () => {
                           className="dark:text-[#fff]"
                         />
                         <span className="text-base dark:text-[color:var(--tokens-color-text-text-neutral)] font-normal leading-[140%] font-[Poppins]">
-                          {item.label}
+                          {t(item.labelKey)}
                         </span>
                       </button>
                     )}
@@ -314,7 +316,7 @@ export const AdminSidebar: React.FC = () => {
                     backgroundColor:
                       "var(--tokens-color-surface-surface-primary)",
                   }}
-                  title={"User"}
+                  title={t('common.user')}
                 >
                   <div className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white text-xs font-semibold">
                     {getInitials(user?.first_name, user?.last_name)}
@@ -328,7 +330,7 @@ export const AdminSidebar: React.FC = () => {
                     backgroundColor:
                       "var(--tokens-color-surface-surface-primary)",
                   }}
-                  title={"User"}
+                  title={t('common.user')}
                 >
                   <div className="w-9 h-9 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-semibold flex-shrink-0">
                     {getInitials(user?.first_name, user?.last_name)}
@@ -340,13 +342,13 @@ export const AdminSidebar: React.FC = () => {
                     >
                       {user
                         ? `${user.first_name ?? ""} ${user.last_name ?? ""}`.trim()
-                        : "User"}
+                        : t('common.user')}
                     </div>
                     <div
                       className="font-h02-heading02 w-fit tracking-[var(--text-small-letter-spacing)] text-[14px] [font-style:var(--text-small-font-style)] font-[number:var(--text-small-font-weight)] text-center whitespace-nowrap leading-[var(--text-small-line-height)] relative"
                       color="var(--tokens-color-text-text-inactive-2)"
                     >
-                      Admin
+                      {t('common.admin')}
                     </div>
                   </div>
                 </button>

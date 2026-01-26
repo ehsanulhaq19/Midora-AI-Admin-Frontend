@@ -22,6 +22,8 @@ export const payments = {
     inactivePayments: 'In-active Payments',
     failedPayments: 'Failed Payments',
   },
+  nextPayment: 'Next Payment',
+  totalAmountPaid: 'Total Amount Paid',
   filters: {
     date: 'Date',
     allPayments: 'All Payments',
