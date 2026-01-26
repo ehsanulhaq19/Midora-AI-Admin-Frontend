@@ -1,11 +1,14 @@
+"use client"
+
 import { ChevronDown } from "@/icons/chevron-down";
 import SearchIcon from "@/icons/search-icon";
-import { LogOut } from "lucide-react";
+import { LogOut, Sun, Moon } from "lucide-react";
 import { useLogout } from "@/api/hooks/useAuth";
 import React, { useState, useRef, useEffect } from "react";
 import { useAppSelector } from "@/store/hooks";
 import BackButtonIcon from "@/icons/back-button";
 import { useTheme } from "@/hooks/use-theme";
+import { useTranslation } from '@/hooks/use-language'
 
 export default function HeadingButton({
   heading = "Dashboard",
@@ -16,7 +19,8 @@ export default function HeadingButton({
   onBack?: () => void;
   showBackButton?: boolean;
 }) {
-  const { resolvedTheme } = useTheme();
+  const { t } = useTranslation()
+  const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
   const logout = useLogout();
@@ -41,6 +45,11 @@ export default function HeadingButton({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const toggleTheme = () => {
+    if (!setTheme) return;
+    setTheme(isDark ? "light" : "dark");
+  };
+
   return (
     <div className="w-full flex items-center justify-between lg:static fixed top-0 left-0 right-0 z-50 bg-[color:var(--tokens-color-surface-surface-neutral)] px-4 py-3 lg:px-0 lg:py-0 lg:z-auto lg:bg-transparent">
       {showBackButton && onBack && (
@@ -49,19 +58,33 @@ export default function HeadingButton({
             <BackButtonIcon color={isDark ? "white" : "black"} />
           </div>
           <h2 className="app-text-secondary dark:text-[color:var(--tokens-color-text-text-neutral)] ml-10 lg:ml-0 lg:mt-0 !font-[Poppins] !text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
-            {heading}
+            {heading === 'Dashboard' ? t('common.dashboard') : heading}
           </h2>
         </div>
       )}
       {!showBackButton && (
         <h2 className="app-text-secondary ml-10 lg:ml-0 lg:mt-0 !font-[Poppins] !text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
-          {heading}
+          {heading === 'Dashboard' ? t('common.dashboard') : heading}
         </h2>
       )}
       <div className="flex items-center justify-center gap-2">
         <div className="flex items-center justify-center w-[48px] h-[48px] pt-[11px] pb-[13px] pl-[11px] pr-[13px] dark:bg-[#303030] dark:rounded-2xl dark:px-4 dark:py-3">
           <SearchIcon className="text-[#1F1740] dark:text-white" />
         </div>
+
+        {/* Theme toggle button */}
+        {/* <button
+          onClick={toggleTheme}
+          aria-pressed={isDark}
+          title={isDark ? t('common.switchToLightMode') : t('common.switchToDarkMode')}
+          className="flex items-center justify-center w-[40px] h-[40px] bg-[rgb(238,242,255)] dark:bg-[#303030] rounded-[10px]"
+        >
+          {isDark ? (
+            <Sun className="w-5 h-5 text-white" />
+          ) : (
+            <Moon className="w-5 h-5 text-[#4F46E5]" />
+          )}
+        </button> */}
 
         <div
           ref={ref}
@@ -129,7 +152,7 @@ export default function HeadingButton({
                   className="w-full flex items-center gap-2 px-4 py-2 text-sm text-left "
                 >
                   <LogOut size={16} />
-                  <span>Logout</span>
+                  <span>{t('common.logout')}</span>
                 </button>
               </div>
             </div>

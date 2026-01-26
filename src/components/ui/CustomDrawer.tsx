@@ -111,6 +111,7 @@ export default function CustomDrawer({
             id="custom-drawer-title"
             className="
   text-[var(--Color-Text-Text-Secondary,#1F1740)]
+  dark:text-[var(--Color-Text-Text-Neutral,#FFF)]
   font-[Poppins]
   text-[24px]
   font-normal

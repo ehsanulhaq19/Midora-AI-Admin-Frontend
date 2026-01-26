@@ -8,6 +8,9 @@ import { welcome } from './welcome'
 import { dashboard } from './dashboard'
 import { users } from './users'
 import { payments } from './payments'
+import { admin } from './admin'
+import { modelConfiguration } from './modelConfiguration'
+
 
 import { signup } from './login'
 
@@ -17,6 +20,9 @@ export const enTranslations = {
   dashboard,
   signup,
   users,
+  admin,
   payments
+  ,
+  modelConfiguration
 }
 

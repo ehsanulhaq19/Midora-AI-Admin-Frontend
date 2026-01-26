@@ -38,7 +38,7 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
   const columns = [
     {
-      header: "Email",
+      header: t('admin.columns.email'),
       accessorKey: "email",
       cell: (info: any) => {
         return (
@@ -223,12 +223,12 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({
         </div>
 
         <div className="mt-4 md:mt-0 flex items-start gap-4">
-          <CustomButton variant="secondary" className="!w-fit">
-            Notify
-          </CustomButton>
-          <CustomButton variant="third" className="!w-fit">
-            In-Active
-          </CustomButton>
+                <CustomButton variant="secondary" className="!w-fit">
+                  {t('users.notify')}
+                </CustomButton>
+                <CustomButton variant="third" className="!w-fit">
+                  {t('users.inactive')}
+                </CustomButton>
         </div>
       </div>
 
@@ -245,8 +245,7 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
       {/* Payments */}
       <h3 className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[20px] font-semibold leading-[20px] tracking-[-1px] mb-5 dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-        {" "}
-        Payments
+        {t('common.payments')}
       </h3>
 
       <div className="flex flex-col md:flex-row items-stretch gap-12">
@@ -258,7 +257,7 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({
         <div className="flex flex-col gap-[26px]">
           <div className="flex flex-col gap-2">
             <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-              Next Payment
+              {t('payments.nextPayment')}
             </p>
             <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.5))] font-[Poppins] text-[16px] font-normal leading-[22.4px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
               22-01-25
@@ -268,7 +267,7 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({
           {/* 2nd */}
           <div className="flex flex-col gap-2">
             <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-              Amount
+              {t('payments.columns.amount')}
             </p>
             <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.5))] font-[Poppins] text-[16px] font-normal leading-[22.4px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
               $ 57.00
@@ -278,7 +277,7 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({
           {/* Third */}
           <div className="flex flex-col gap-2">
             <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[16px] font-semibold leading-[22.4px] tracking-[-0.8px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-              Total Amount Paid
+              {t('payments.totalAmountPaid')}
             </p>
             <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.5))] font-[Poppins] text-[16px] font-normal leading-[22.4px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
               $ 22,459,33.00

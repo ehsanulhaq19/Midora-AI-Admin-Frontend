@@ -20,4 +20,7 @@ export const users = {
         allUsers: 'All Users',
         sortBy: 'Sort By',
     }
+    ,
+    notify: 'Notify',
+    inactive: 'In-Active'
 }

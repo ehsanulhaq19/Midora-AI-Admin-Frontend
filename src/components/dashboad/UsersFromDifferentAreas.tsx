@@ -15,7 +15,7 @@ export default function UsersFromDifferentAreas() {
 
   const series = [
     {
-      name: "Users",
+      name: t('users.title'),
       data: values,
     },
   ];

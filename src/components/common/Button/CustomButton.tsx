@@ -31,7 +31,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
     case "primary":
     default:
       variantClasses =
-        "bg-surface-button-active dark:bg-[var(--tokens-color-icon-surface-icon-accent)] text-[var(--tokens-color-surface-surface-primary)] px-[74px] py-[18px] text-base font-SF-Pro font-normal leading-normal tracking-[-0.03em]";
+        "bg-surface-button-active dark:bg-[var(--Color-Icon-Surface-Icon-Accent)] text-[var(--tokens-color-surface-surface-primary)] px-[74px] py-[18px] text-base font-SF-Pro font-normal leading-normal tracking-[-0.03em]";
       break;
   }
 

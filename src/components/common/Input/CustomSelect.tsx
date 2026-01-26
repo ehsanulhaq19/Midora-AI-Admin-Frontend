@@ -16,6 +16,7 @@ interface CustomSelectProps {
   variant?: "primary" | "secondary";
   compact?: boolean;
   placeholder?: string;
+  textStart?: boolean;
   defaultValue?: string | number;
   mode?: "select" | "date";
   onChange?: (
@@ -27,6 +28,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   options,
   className = "",
   placeholder,
+  textStart = false,
   variant = "primary",
   mode = "select",
   defaultValue,
@@ -83,7 +85,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       fontWeight: variant === "secondary" ? 400 : 400,
       fontSize: variant === "secondary" ? "16px" : "11.504px",
       lineHeight: variant === "secondary" ? "140%" : "15.045px",
-      textAlign: "center",
+      textAlign: textStart ? "left" : "center",
       cursor: "pointer",
       boxShadow: state.isFocused ? "0 0 0 2px rgba(0,0,0,0.05)" : "none",
     }),
@@ -94,7 +96,8 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
         : variant === "secondary"
           ? "var(--Color-Text-Text-Inactive-2, rgba(41, 50, 65, 0.50))"
           : "var(--Color-Text-Text-Secondary,#1F1740)",
-      textAlign: "center",
+      textAlign: textStart ? "left" : "center",
+
       width: "100%",
       fontFamily: "Poppins",
       fontWeight: variant === "secondary" ? 400 : 400,
@@ -113,7 +116,8 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
     }),
     option: (provided, state) => ({
       ...provided,
-      textAlign: "center",
+      textAlign: textStart ? "left" : "center",
+
       cursor: "pointer",
       backgroundColor: isDark
         ? "var(--Color-Surface-Surface-Primary, #181818)"
@@ -148,7 +152,8 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
     fontWeight: variant === "secondary" ? 400 : 400,
     fontSize: variant === "secondary" ? "16px" : "11.504px",
     lineHeight: variant === "secondary" ? "140%" : "15.045px",
-    textAlign: "center",
+    textAlign: textStart ? "left" : "center",
+
     cursor: "pointer",
     boxSizing: "border-box",
     width: "100%",
