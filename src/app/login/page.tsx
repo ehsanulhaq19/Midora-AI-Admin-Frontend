@@ -52,7 +52,7 @@ export default function SignupPage() {
         <div className="max-w-7xl mx-auto ml-0">
           <div className="flex justify-center">
             <a
-              href="/"
+              href="/admin/login"
               className="flex flex-col w-[120px] sm:w-[140px] lg:w-[154px] items-start gap-2.5 cursor-pointer hover:opacity-80 transition-opacity duration-200"
             >
               <img

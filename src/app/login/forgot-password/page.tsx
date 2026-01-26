@@ -53,7 +53,7 @@ export default function ForgotPassword() {
           <div className="max-w-7xl mx-auto">
             <div className="flex justify-center md:justify-start">
               <a
-                href="/"
+                href="/admin/login"
                 className="flex flex-col w-[120px] sm:w-[140px] lg:w-[154px] items-start gap-2.5 cursor-pointer hover:opacity-80 transition-opacity duration-200"
               >
                 <img
