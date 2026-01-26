@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "@/hooks/use-theme";
 
 export default function ResetPassword() {
+  
   const { t } = useTranslation();
   const router = useRouter();
   const { resolvedTheme } = useTheme();
@@ -37,7 +38,7 @@ export default function ResetPassword() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: `url(${isDark ? "/img/dark-auth.jpg" : "/img/background-auth.png"})`,
+            backgroundImage: `url(${isDark ? "/admin/img/dark-auth.jpg" : "/admin/img/background-auth.png"})`,
           }}
         />
         {/* Dark overlay with 50% opacity */}
@@ -56,12 +57,12 @@ export default function ResetPassword() {
                 <img
                   className="block dark:hidden w-full aspect-[5.19] object-cover"
                   alt="Midora AI Logo"
-                  src="/img/logo.png"
+                  src="/admin/img/logo.png"
                 />
                 <img
                   className="hidden dark:block w-full object-cover"
                   alt="Midora AI Logo"
-                  src="/img/dark-logo-text.png"
+                  src="/admin/img/dark-logo-text.png"
                 />
               </a>
             </div>

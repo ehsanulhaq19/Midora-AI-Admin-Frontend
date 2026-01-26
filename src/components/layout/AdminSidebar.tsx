@@ -201,7 +201,7 @@ export const AdminSidebar: React.FC = () => {
                       />
                     ) : isDark ? (
                       <img
-                        src="/img/dark_logo.svg"
+                        src="/admin/img/dark_logo.svg"
                         alt="Logo"
                         className="h-5 w-auto transition-transform group-hover:scale-105"
                       />
@@ -214,7 +214,7 @@ export const AdminSidebar: React.FC = () => {
                 <>
                   {isDark ? (
                     <img
-                      src="/img/dark-logo-text.png"
+                      src="/admin/img/dark-logo-text.png"
                       alt="Logo"
                       className="!w-[142px] !h-[36px]"
                     />

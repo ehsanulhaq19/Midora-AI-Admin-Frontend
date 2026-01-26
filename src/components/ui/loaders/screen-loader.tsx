@@ -49,7 +49,7 @@ export const ScreenLoader: React.FC<ScreenLoaderProps> = ({
       <div className="relative">
         <div className="w-16 h-16 animate-spin" style={{ animation: 'spin 3s linear infinite' }}>
           {isDark ? (
-            <img src="/img/dark_logo.svg" alt="Logo" className="w-full h-full" />
+            <img src="/admin/img/dark_logo.svg" alt="Logo" className="w-full h-full" />
           ) : (
             <LogoOnly className="w-full h-full" />
           )}
