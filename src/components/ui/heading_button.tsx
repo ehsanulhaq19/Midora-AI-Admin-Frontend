@@ -76,7 +76,7 @@ export default function HeadingButton({
         </div>
 
         {/* Theme toggle button */}
-        <button
+        {/* <button
           onClick={toggleTheme}
           aria-pressed={isDark}
           title={isDark ? t('common.switchToLightMode') : t('common.switchToDarkMode')}
@@ -87,7 +87,7 @@ export default function HeadingButton({
           ) : (
             <Moon className="w-5 h-5 text-[#4F46E5]" />
           )}
-        </button>
+        </button> */}
 
         <div
           ref={ref}
