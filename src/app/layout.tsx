@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter } from "next/font/google";
 import "@/app/globals.css";
+import "react-day-picker/style.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   publisher: "Midora AI",
   robots: "noindex, nofollow",
   icons: {
-    icon: [{ url: "/favicon-light.svg" }],
+    icon: [{ url: "/admin/favicon-light.svg" }],
   },
   openGraph: {
     title: "Midora AI Admin - Admin Dashboard",
