@@ -54,12 +54,15 @@ export default function HeadingButton({
     <div className="w-full flex items-center justify-between lg:static fixed top-0 left-0 right-0 z-50 bg-[color:var(--tokens-color-surface-surface-neutral)] px-4 py-3 lg:px-0 lg:py-0 lg:z-auto lg:bg-transparent">
       {showBackButton && onBack && (
         <div className="flex gap-3 items-center justify-center">
-          <div onClick={onBack}>
+          <div onClick={onBack} className="hidden lg:block cursor-pointer"  >
             <BackButtonIcon color={isDark ? "white" : "black"} />
           </div>
           <h2 className="app-text-secondary dark:text-[color:var(--tokens-color-text-text-neutral)] ml-10 lg:ml-0 lg:mt-0 !font-[Poppins] !text-[24px] font-normal leading-[24px] tracking-[-1.2px]">
             {heading === 'Dashboard' ? t('common.dashboard') : heading}
           </h2>
+           <div onClick={onBack} className="mr-4 lg:hidden cursor-pointer">
+            <BackButtonIcon color={isDark ? "white" : "black"} />
+          </div>
         </div>
       )}
       {!showBackButton && (
@@ -73,7 +76,7 @@ export default function HeadingButton({
         </div>
 
         {/* Theme toggle button */}
-        {/* <button
+        <button
           onClick={toggleTheme}
           aria-pressed={isDark}
           title={isDark ? t('common.switchToLightMode') : t('common.switchToDarkMode')}
@@ -84,7 +87,7 @@ export default function HeadingButton({
           ) : (
             <Moon className="w-5 h-5 text-[#4F46E5]" />
           )}
-        </button> */}
+        </button>
 
         <div
           ref={ref}

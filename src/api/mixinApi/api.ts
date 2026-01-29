@@ -101,7 +101,7 @@ async function makeApiCall<T>({
         tokenManager.clearTokens();
 
         setTimeout(() => {
-          window.location.href = "/login";
+          window.location.href = "/admin/login";
         }, 1500);
 
         // Throw to let callers handle the failure as needed
@@ -116,14 +116,14 @@ async function makeApiCall<T>({
       tokenManager.clearTokens();
 
       setTimeout(() => {
-        window.location.href = "/login";
+        window.location.href = "/admin/login";
       }, 1500);
     }
 
     // Handle 403 Forbidden
     if (response?.status === 403) {
       toast.error("You are not authorized to access this page.");
-      window.location.href = "/login";
+      window.location.href = "/admin/login";
     }
 
     throw error;

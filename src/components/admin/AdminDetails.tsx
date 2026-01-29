@@ -1,12 +1,12 @@
 "use client";
 
 import React from "react";
-import ArrowUpIcon from "@/icons/arrow-up";
-import { useTranslation } from '@/hooks/use-language'
+import { useTranslation } from "@/hooks/use-language";
 import BulletCircleBlack from "@/icons/bullet-circle-black";
-import VisaIcon from "@/icons/visa-icon";
 import { CustomSelect } from "../common/Input/CustomSelect";
 import CustomToggle from "../common/Input/CustomToggle";
+import CustomButton from "../common/Button/CustomButton";
+import EditIcon from "@/icons/edit-icon";
 
 type Props = {
   user: any | null;
@@ -14,7 +14,7 @@ type Props = {
 };
 
 export default function AdminDetails({ user, isDark }: Props) {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
   const d = user ?? {};
   const status = user?.status || "Paid";
 
@@ -37,13 +37,16 @@ export default function AdminDetails({ user, isDark }: Props) {
 
   return (
     <div className="flex flex-col gap-[36px]">
-      <div className="flex items-start gap-6">
-        <div className="w-[84px] h-[84px] rounded-full self-center bg-gray-300 overflow-hidden">
+      <div className="flex items-start gap-6 relative">
+        <div className="w-[84px] h-[84px]  rounded-full self-center bg-gray-300 overflow-hidden">
           <img
             src={`https://i.pravatar.cc/150?u=${user?.username || "John"}`}
             alt={user?.name || "John Doe"}
             className="w-full h-full object-cover"
           />
+        </div>
+        <div className="bg-[#1F1740] dark:bg-white w-9 h-9 flex items-center justify-center rounded-[99px] p-[10px] absolute left-[58px] bottom-[4px]">
+          <EditIcon stroke={!isDark ? "#FFF" : "#000"} />
         </div>
 
         <div className="flex flex-col md:flex-row gap-4 self-center">
@@ -76,13 +79,13 @@ export default function AdminDetails({ user, isDark }: Props) {
 
       <div className="flex flex-col">
         <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[16px] font-semibold leading-[1.4] tracking-[-0.8px] mb-[25px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-          {t('admin.detailsTitle')}
+          {t("admin.detailsTitle")}
         </p>
 
         <div className="flex w-full flex-col gap-9">
           <div className="flex gap-4 flex-col sm:flex-row justify-between items-start">
             <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.50))] font-[Poppins] text-[14px] font-normal leading-[1.4] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-              {t('admin.columns.email')}
+              {t("admin.columns.email")}
             </p>
             <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[14px] font-bold leading-normal dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
               {d.email ?? d.email ?? "#886949474"}
@@ -91,7 +94,7 @@ export default function AdminDetails({ user, isDark }: Props) {
 
           <div className="flex flex-col gap-4 sm:flex-row justify-between items-start sm:items-center">
             <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.50))] font-[Poppins] text-[14px] font-normal leading-[1.4] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-              {t('admin.columns.status')}
+              {t("admin.columns.status")}
             </p>
             <div
               className={` ${colorClass} flex px-[10px] py-[6px] justify-center items-center gap-[10px] rounded-[16px] border-[1.5px] border-[rgba(0,0,0,0)] `}
@@ -105,32 +108,34 @@ export default function AdminDetails({ user, isDark }: Props) {
 
           <div className="flex flex-col gap-4 sm:flex-row justify-between items-start">
             <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.50))] font-[Poppins] text-[14px] font-normal leading-[1.4] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-              {t('admin.columns.activeSince')}
+              {t("admin.columns.activeSince")}
             </p>
             <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[14px] font-bold leading-normal dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
               {d.activeSince ?? "Aug 28, 2023 2:40 PM"}
             </p>
           </div>
 
-            <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[16px] font-semibold leading-[1.4] tracking-[-0.8px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-              {t('admin.permissions.title')}
-            </p>
+          <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[16px] font-semibold leading-[1.4] tracking-[-0.8px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
+            {t("admin.permissions.title")}
+          </p>
 
           <CustomSelect
             variant="secondary"
             className="!text-start"
             textStart={true}
-            options={[{ value: "last7days", label: t('admin.permissions.allAccess') }]}
+            options={[
+              { value: "last7days", label: t("admin.permissions.allAccess") },
+            ]}
           />
 
           <div className="flex flex-col gap-4 sm:flex-row justify-between items-start">
             <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.50))] font-[Poppins] text-[14px] font-normal leading-[1.4] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-              {t('admin.notifications.title')}
+              {t("admin.notifications.title")}
             </p>
 
             <div className="flex items-center gap-4">
               <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.50))] font-[Poppins] text-[14px] font-normal leading-[1.4] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-                {t('admin.notifications.canSend')}
+                {t("admin.notifications.canSend")}
               </p>
               <CustomToggle checked={true} onChange={() => {}} />
             </div>
@@ -138,18 +143,23 @@ export default function AdminDetails({ user, isDark }: Props) {
 
           <div className="flex flex-col gap-4 sm:flex-row justify-between items-start">
             <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.50))] font-[Poppins] text-[14px] font-normal leading-[1.4] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-              {t('admin.paymentDetails.title')}
+              {t("admin.paymentDetails.title")}
             </p>
 
             <div className="flex items-center gap-4">
               <p className="text-[var(--Color-Text-Text-Inactive-2,rgba(41,50,65,0.50))] font-[Poppins] text-[14px] font-normal leading-[1.4] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-                {t('admin.paymentDetails.canCheck')}
+                {t("admin.paymentDetails.canCheck")}
               </p>
               <CustomToggle checked={true} onChange={() => {}} />
             </div>
           </div>
 
           <p className="bg-[var(--Color-Border-Border-Inactive,rgba(41,50,65,0.10))] border-t-[1px] border-t-[var(--Color-Border-Border-Inactive,rgba(41,50,65,0.10))]"></p>
+
+          <div className="flex items-center justify-center gap-4">
+            <CustomButton variant="secondary">Delete</CustomButton>
+            <CustomButton variant="third">Edit Access</CustomButton>
+          </div>
         </div>
       </div>
     </div>
