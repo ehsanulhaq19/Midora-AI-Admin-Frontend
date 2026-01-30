@@ -107,7 +107,7 @@ export default function Dashboard() {
 
         return (
           <div className="flex items-start gap-2">
-            <div className="w-[40px] h-[40px] rounded-full bg-gray-300 overflow-hidden">
+            <div className="w-[40px] h-[40px] rounded-full bg-gray-300 overflow-hidden hidden sm:block">
               <img
                 src={`https://i.pravatar.cc/150?u=${username}`}
                 alt={fullName}
