@@ -87,11 +87,11 @@ export default function CustomTable({
   const gridTemplateColumns = React.useMemo(() => {
     if (isMobile) {
       // First column + Actions only
-      return "1fr 120px";
+      return "280px 120px";
     }
 
     if (headerCount > 2)
-      return `220px repeat(${Math.max(0, headerCount - 2)}, minmax(200px, 1fr)) 120px`;
+      return `280px repeat(${Math.max(0, headerCount - 2)}, minmax(200px, 1fr)) 120px`; // first column 280px
 
     if (headerCount === 2) return "minmax(200px, 1fr) 120px";
 
