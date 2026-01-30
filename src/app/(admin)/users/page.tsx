@@ -279,12 +279,14 @@ export default function Users() {
             <div className="flex items-start gap-5">
               <CustomSelect
                 variant="secondary"
+                defaultValue={"last7days"}
                 options={[
                   { value: "last7days", label: t("users.filters.allUsers") },
                 ]}
               />
               <CustomSelect
                 variant="secondary"
+                placeholder={t("users.filters.sortBy")}
                 options={[
                   { value: "last7days", label: t("users.filters.sortBy") },
                 ]}

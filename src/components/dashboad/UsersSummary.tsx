@@ -50,6 +50,7 @@ export default function UsersSummary({
           </p>
           <p className="self-start">
             <CustomSelect
+            defaultValue={"last7days"}
               options={[
                 { value: "last7days", label: t("dashboard.last7days") },
               ]}

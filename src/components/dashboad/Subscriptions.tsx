@@ -10,8 +10,8 @@ const ReactApexChart = dynamic(() => import("react-apexcharts"), {
 });
 
 export default function Subscriptions() {
-    const { resolvedTheme, mounted } = useTheme();
-const isDark = mounted && resolvedTheme === "dark";
+  const { resolvedTheme, mounted } = useTheme();
+  const isDark = mounted && resolvedTheme === "dark";
   const { t } = useTranslation();
   // Dummy data shaped to your reference
   const categories = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -127,6 +127,7 @@ const isDark = mounted && resolvedTheme === "dark";
           </p>
           <p className="self-start">
             <CustomSelect
+              defaultValue={"last7days"}
               options={[
                 { value: "last7days", label: t("dashboard.last7days") },
               ]}

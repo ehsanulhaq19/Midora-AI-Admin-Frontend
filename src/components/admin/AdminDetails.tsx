@@ -156,7 +156,7 @@ export default function AdminDetails({ user, isDark }: Props) {
 
           <p className="bg-[var(--Color-Border-Border-Inactive,rgba(41,50,65,0.10))] border-t-[1px] border-t-[var(--Color-Border-Border-Inactive,rgba(41,50,65,0.10))]"></p>
 
-          <div className="flex items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <CustomButton variant="secondary">Delete</CustomButton>
             <CustomButton variant="third">Edit Access</CustomButton>
           </div>
