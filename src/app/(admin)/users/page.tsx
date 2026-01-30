@@ -79,7 +79,7 @@ export default function Users() {
       accessorKey: "name",
       cell: (info: any) => (
         <div className="flex items-start gap-2">
-          <div className="w-[40px] h-[40px]  rounded-full border border-[rgba(0,0,0,0)] bg-gray-300 overflow-hidden">
+          <div className="w-[40px] h-[40px]  rounded-full border border-[rgba(0,0,0,0)] bg-gray-300 overflow-hidden  hidden sm:block">
             <img
               src={`https://i.pravatar.cc/150?u=${info.getValue()}`}
               alt="User Avatar"

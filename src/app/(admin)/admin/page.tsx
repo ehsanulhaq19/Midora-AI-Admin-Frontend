@@ -117,7 +117,7 @@ export default function Admin() {
         const name = info.getValue();
         return (
           <div className="flex items-start gap-2">
-            <div className="w-10 h-10 rounded-full border border-transparent bg-gray-300 overflow-hidden flex-shrink-0">
+            <div className="w-10 h-10 rounded-full border border-transparent bg-gray-300 overflow-hidden flex-shrink-0  hidden sm:block">
               <img
                 src={`https://i.pravatar.cc/150?u=${info.row.original.id}`}
                 alt={`${name}'s avatar`}
@@ -229,16 +229,12 @@ export default function Admin() {
             <CustomSelect
               variant="secondary"
               defaultValue={"last7days"}
-              options={[
-                { value: "last7days", label: "All Admin" },
-              ]}
+              options={[{ value: "last7days", label: "All Admin" }]}
             />
             <CustomSelect
               variant="secondary"
               placeholder={t("admin.filters.sortBy")}
-              options={[
-                { value: "last7days", label: "Last 7 Days" },
-              ]}
+              options={[{ value: "last7days", label: "Last 7 Days" }]}
             />
           </div>
         </div>
