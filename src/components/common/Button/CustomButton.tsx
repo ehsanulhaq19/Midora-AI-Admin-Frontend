@@ -11,7 +11,7 @@ interface CustomButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement
 const CustomButton: React.FC<CustomButtonProps> = ({
   children,
   variant = "primary",
-  fullWidth = false,
+  fullWidth = true,
   isAnchorTag = false,
   isLoading = false,
   className = "",
@@ -70,6 +70,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
         hover:opacity-90
         active:scale-[0.98]
         disabled:opacity-50
+        whitespace-nowrap
         disabled:cursor-not-allowed
         ${variantClasses}
         ${isLoading ? "opacity-50 cursor-not-allowed" : ""}

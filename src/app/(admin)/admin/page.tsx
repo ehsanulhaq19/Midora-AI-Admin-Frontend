@@ -23,17 +23,23 @@ interface AdminUser {
 type StatusType = AdminUser["status"];
 
 // Status configuration
-const STATUS_CONFIG: Record<StatusType, { colorClass: string; bulletColor: string }> = {
+const STATUS_CONFIG: Record<
+  StatusType,
+  { colorClass: string; bulletColor: string }
+> = {
   Paid: {
-    colorClass: "text-[var(--Color-Text-Text-Success,#30D5C8)] bg-[var(--Color-Surface-Surface-Success)]",
+    colorClass:
+      "text-[var(--Color-Text-Text-Success,#30D5C8)] bg-[var(--Color-Surface-Surface-Success)]",
     bulletColor: "#30D5C8",
   },
   Abusive: {
-    colorClass: "text-[var(--Color-Text-Text-Warning,#f40)] bg-[var(--Color-Surface-Surface-Error)]",
+    colorClass:
+      "text-[var(--Color-Text-Text-Warning,#f40)] bg-[var(--Color-Surface-Surface-Error)]",
     bulletColor: "#f40",
   },
   Unpaid: {
-    colorClass: "text-[var(--Color-Text-Text-Info)] bg-[var(--Color-Surface-Surface-Info)]",
+    colorClass:
+      "text-[var(--Color-Text-Text-Info)] bg-[var(--Color-Surface-Surface-Info)]",
     bulletColor: "rgba(255,108,80,0.9)",
   },
 };
@@ -136,11 +142,9 @@ export default function Admin() {
       accessorKey: "type",
       cell: (info: any) => {
         const type = info.getValue();
-        const translatedType = type === 'Admin' ? t('common.admin') : type;
+        const translatedType = type === "Admin" ? t("common.admin") : type;
         return (
-          <span className="table-content-styles-light">
-            {translatedType}
-          </span>
+          <span className="table-content-styles-light">{translatedType}</span>
         );
       },
     },
@@ -148,18 +152,14 @@ export default function Admin() {
       header: t("admin.columns.activeSince"),
       accessorKey: "activeSince",
       cell: (info: any) => (
-        <span className="table-content-styles-light">
-          {info.getValue()}
-        </span>
+        <span className="table-content-styles-light">{info.getValue()}</span>
       ),
     },
     {
       header: t("admin.columns.email"),
       accessorKey: "email",
       cell: (info: any) => (
-        <span className="table-content-styles-light">
-          {info.getValue()}
-        </span>
+        <span className="table-content-styles-light">{info.getValue()}</span>
       ),
     },
     {
@@ -223,17 +223,21 @@ export default function Admin() {
         <div className="mb-9">
           <HeadingButton heading={t("admin.title")} />
         </div>
-        
+
         <div className="pt-10 lg:pt-0 flex w-full gap-6 flex-wrap items-end justify-end mb-6">
           <div className="flex items-start gap-5">
             <CustomSelect
               variant="secondary"
-              options={[{ value: "last7days", label: t('admin.filters.allUsers') }]}
+              defaultValue={"last7days"}
+              options={[
+                { value: "last7days", label: "All Admin" },
+              ]}
             />
             <CustomSelect
               variant="secondary"
+              placeholder={t("admin.filters.sortBy")}
               options={[
-                { value: "last7days", label: t("users.filters.sortBy") },
+                { value: "last7days", label: "Last 7 Days" },
               ]}
             />
           </div>
@@ -247,15 +251,15 @@ export default function Admin() {
         />
       </div>
 
-      <CustomDrawer
-        title={t("admin.detailsTitle")}
-        open={drawerOpen}
-        onClose={handleDrawerClose}
-      >
-        {selectedUser && (
-          <AdminDetails user={selectedUser} isDark={isDark} />
-        )}
-      </CustomDrawer>
+      {selectedUser && (
+        <CustomDrawer
+          title={t("admin.detailsTitle")}
+          open={drawerOpen}
+          onClose={handleDrawerClose}
+        >
+          {selectedUser && <AdminDetails user={selectedUser} isDark={isDark} />}
+        </CustomDrawer>
+      )}
     </>
   );
 }
