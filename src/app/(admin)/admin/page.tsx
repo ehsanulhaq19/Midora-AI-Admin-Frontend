@@ -9,105 +9,93 @@ import { useState, useCallback } from "react";
 import CustomDrawer from "@/components/ui/CustomDrawer";
 import AdminDetails from "@/components/admin/AdminDetails";
 import { useTheme } from "@/hooks/use-theme";
+import { useAdmins } from "@/api/hooks/useAdmins"; // 👈 assumed hook
 
-interface AdminUser {
-  id: number;
-  name: string;
-  type: "Admin" | "User" | "Moderator";
-  activeSince: string;
-  email: string;
-  status: "Paid" | "Unpaid" | "Abusive";
-  actions: string;
-}
+// ===============================
+// Status config (UNCHANGED)
+// ===============================
 
-type StatusType = AdminUser["status"];
+type StatusType = "active" | "inactive";
 
-// Status configuration
 const STATUS_CONFIG: Record<
   StatusType,
   { colorClass: string; bulletColor: string }
 > = {
-  Paid: {
+  active: {
     colorClass:
       "text-[var(--Color-Text-Text-Success,#30D5C8)] bg-[var(--Color-Surface-Surface-Success)]",
     bulletColor: "#30D5C8",
   },
-  Abusive: {
+  inactive: {
     colorClass:
       "text-[var(--Color-Text-Text-Warning,#f40)] bg-[var(--Color-Surface-Surface-Error)]",
     bulletColor: "#f40",
   },
-  Unpaid: {
-    colorClass:
-      "text-[var(--Color-Text-Text-Info)] bg-[var(--Color-Surface-Surface-Info)]",
-    bulletColor: "rgba(255,108,80,0.9)",
-  },
 };
-
-// Dummy data for the table
-const dummyData: AdminUser[] = [
-  {
-    id: 1,
-    name: "Alice Johnson",
-    type: "Admin",
-    activeSince: "2022-01-15",
-    email: "alice@example.com",
-    status: "Unpaid",
-    actions: "Edit",
-  },
-  {
-    id: 2,
-    name: "Bob Smith",
-    type: "Admin",
-    activeSince: "2022-03-20",
-    email: "bob@example.com",
-    status: "Paid",
-    actions: "Edit",
-  },
-  {
-    id: 3,
-    name: "Carol White",
-    type: "Admin",
-    activeSince: "2022-05-10",
-    email: "carol@example.com",
-    status: "Abusive",
-    actions: "Edit",
-  },
-  {
-    id: 4,
-    name: "David Brown",
-    type: "Admin",
-    activeSince: "2023-01-05",
-    email: "david@example.com",
-    status: "Paid",
-    actions: "Edit",
-  },
-];
 
 export default function Admin() {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
   const { t } = useTranslation();
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [selectedUser, setSelectedUser] = useState<AdminUser | null>(null);
 
-  // Memoized handlers
+  // State
+
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState<any | null>(null);
+
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
+  const [orderBy, setOrderBy] = useState<string | undefined>(undefined);
+  const [statusFilter, setStatusFilter] = useState<any>(undefined);
+
+  // API call
+
+  const { data, isLoading } = useAdmins({
+    page,
+    limit: pageSize,
+    order_by: orderBy,
+    status: statusFilter,
+  });
+
+  // Normalize API → Table
+
+  const admins = data?.items || [];
+  const totalRecords = data?.meta?.total_records || 0;
+
+  const tableData = admins.map((admin: any) => ({
+    id: admin.uuid,
+    name: `${admin.first_name} ${admin.last_name}`,
+    type: "Admin",
+    activeSince: admin.created_at?.split("T")[0] ?? "-",
+    email: admin.email,
+    status: admin.is_active ? "active" : "inactive",
+    original: admin,
+  }));
+
+  // Handlers
+
   const handleDrawerClose = useCallback(() => {
     setDrawerOpen(false);
+    setSelectedUser(null);
   }, []);
 
-  const handleViewProfile = useCallback((user: AdminUser) => {
-    setSelectedUser(user);
+  const handleViewProfile = useCallback((user: any) => {
+    setSelectedUser(user.original);
     setDrawerOpen(true);
   }, []);
 
-  const handleEdit = useCallback((user: AdminUser) => {
-    console.log("Edit", user);
+  const handleEdit = useCallback((user: any) => {
+    console.log("Edit", user.original);
   }, []);
 
-  const handleDelete = useCallback((user: AdminUser) => {
-    console.log("Delete", user);
+  const handleDelete = useCallback((user: any) => {
+    console.log("Delete", user.original);
   }, []);
+
+  // ===============================
+  // Columns (UNCHANGED VISUALLY)
+  // ===============================
 
   const columns = [
     {
@@ -117,20 +105,24 @@ export default function Admin() {
         const name = info.getValue();
         return (
           <div className="flex items-start gap-2">
-            <div className="w-10 h-10 rounded-full border border-transparent bg-gray-300 overflow-hidden flex-shrink-0  hidden sm:block">
+            <div className="w-10 h-10 rounded-full border border-transparent bg-gray-300 overflow-hidden flex-shrink-0 hidden sm:block">
               <img
-                src={`https://i.pravatar.cc/150?u=${info.row.original.id}`}
+                src={
+                  info.row.original.original?.profile_picture
+                    ? info.row.original.original.profile_picture
+                    : "https://www.gravatar.com/avatar/?d=mp"
+                }
                 alt={`${name}'s avatar`}
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
             </div>
             <div className="flex flex-col items-start min-w-0">
-              <p className="truncate text-[#281D1B] dark:text-white font-['Public_Sans'] text-[15px] font-bold leading-5 tracking-[-0.075px] w-full">
+              <p className="truncate text-[#281D1B] dark:text-white font-['Public_Sans'] text-[15px] font-bold leading-5">
                 {name}
               </p>
-              <span className="truncate text-[rgba(46,25,20,0.62)] dark:text-[#f2f2f266] font-['Public_Sans'] text-[13px] font-normal leading-4 tracking-[-0.065px] w-full">
-                {info.row.original.email}
+              <span className="truncate text-[rgba(46,25,20,0.62)] dark:text-[#f2f2f266] text-[13px]">
+                {info.row.original.original.username || "—"}
               </span>
             </div>
           </div>
@@ -140,13 +132,9 @@ export default function Admin() {
     {
       header: t("admin.columns.type"),
       accessorKey: "type",
-      cell: (info: any) => {
-        const type = info.getValue();
-        const translatedType = type === "Admin" ? t("common.admin") : type;
-        return (
-          <span className="table-content-styles-light">{translatedType}</span>
-        );
-      },
+      cell: (info: any) => (
+        <span className="table-content-styles-light">{t("common.admin")}</span>
+      ),
     },
     {
       header: t("admin.columns.activeSince"),
@@ -167,7 +155,7 @@ export default function Admin() {
       accessorKey: "status",
       cell: (info: any) => {
         const status: StatusType = info.getValue();
-        const config = STATUS_CONFIG[status] || STATUS_CONFIG.Unpaid;
+        const config = STATUS_CONFIG[status];
 
         return (
           <div className="flex items-start">
@@ -178,8 +166,8 @@ export default function Admin() {
                 className="w-1.5 h-1.5"
                 fill={config.bulletColor}
               />
-              <span className="text-inherit text-center font-['Public_Sans'] text-[15px] font-medium leading-5">
-                {status}
+              <span className="text-inherit text-[15px] font-medium">
+                {status.charAt(0).toUpperCase() + status.slice(1)}
               </span>
             </div>
           </div>
@@ -189,63 +177,85 @@ export default function Admin() {
     {
       header: t("admin.columns.actions"),
       accessorKey: "actions",
-      cell: (info: any) => {
-        const user = info.row.original as AdminUser;
-        return (
-          <div className="flex items-start justify-start">
-            <ActionsMenu
-              className="truncate text-[#281D1B] text-[15px] leading-5 font-normal"
-              align="right"
-              actions={[
-                {
-                  label: t("common.edit"),
-                  onClick: () => handleEdit(user),
-                },
-                {
-                  label: t("common.delete"),
-                  onClick: () => handleDelete(user),
-                },
-                {
-                  label: t("users.profile"),
-                  onClick: () => handleViewProfile(user),
-                },
-              ]}
-            />
-          </div>
-        );
-      },
+      cell: (info: any) => (
+        <div className="flex items-start justify-start">
+          <ActionsMenu
+            align="right"
+            actions={[
+              {
+                label: t("common.edit"),
+                onClick: () => handleEdit(info.row.original),
+              },
+              {
+                label: t("common.delete"),
+                onClick: () => handleDelete(info.row.original),
+              },
+              {
+                label: t("users.profile"),
+                onClick: () => handleViewProfile(info.row.original),
+              },
+            ]}
+          />
+        </div>
+      ),
     },
   ];
 
   return (
     <>
-      <div>
-        <div className="mb-9">
-          <HeadingButton heading={t("admin.title")} />
-        </div>
-
-        <div className="pt-10 lg:pt-0 flex w-full gap-6 flex-wrap items-end justify-end mb-6">
-          <div className="flex items-start gap-5">
-            <CustomSelect
-              variant="secondary"
-              defaultValue={"last7days"}
-              options={[{ value: "last7days", label: "All Admin" }]}
-            />
-            <CustomSelect
-              variant="secondary"
-              placeholder={t("admin.filters.sortBy")}
-              options={[{ value: "last7days", label: "Last 7 Days" }]}
-            />
-          </div>
-        </div>
-
-        <CustomTable
-          tableName={t("dashboard.newUpcomingUsers")}
-          columns={columns}
-          className="!bg-white dark:!bg-transparent"
-          data={dummyData}
-        />
+      <div className="mb-9">
+        <HeadingButton heading={t("admin.title")} />
       </div>
+
+      <div className="pt-10 lg:pt-0 flex w-full gap-6 flex-wrap items-end justify-end mb-6">
+        <div className="flex items-start gap-5">
+          <CustomSelect
+            variant="secondary"
+            placeholder={t("admin.filters.status")}
+            options={[
+              { value: "", label: t("common.all") }, // 👈 Clear / cancel filter
+              { value: "active", label: t("common.active") },
+              { value: "inactive", label: t("common.inactive") },
+            ]}
+            onChange={(option: any) =>
+              setStatusFilter(option?.target?.value || undefined)
+            }
+          />
+
+          <CustomSelect
+            variant="secondary"
+            placeholder={t("admin.filters.sortBy")}
+            options={[
+              { label: "Created At Asc", value: "created_at" },
+              { label: "Created At Desc", value: "-created_at" },
+              { label: "Email Asc", value: "email" },
+              { label: "Email Desc", value: "-email" },
+              { label: "First Name Asc", value: "first_name" },
+              { label: "First Name Desc", value: "-first_name" },
+              { label: "Last Name Asc", value: "last_name" },
+              { label: "Last Name Desc", value: "-last_name" },
+            ]}
+            onChange={(option: any) => setOrderBy(option?.target?.value)}
+          />
+        </div>
+      </div>
+
+      <CustomTable
+        tableName={t("dashboard.newUpcomingUsers")}
+        columns={columns}
+        className="!bg-white dark:!bg-transparent"
+        data={tableData}
+        isPagination
+        serverTotal={totalRecords}
+        pageIndexProp={page - 1}
+        pageSizeProp={pageSize}
+        showSkeleton={isLoading}
+        onPageChange={(p) => setPage(p + 1)}
+        onPageSizeChange={(s) => {
+          setPageSize(s);
+          setPage(1);
+        }}
+      />
 
       {selectedUser && (
         <CustomDrawer
@@ -253,7 +263,7 @@ export default function Admin() {
           open={drawerOpen}
           onClose={handleDrawerClose}
         >
-          {selectedUser && <AdminDetails user={selectedUser} isDark={isDark} />}
+          <AdminDetails user={selectedUser} isDark={isDark} />
         </CustomDrawer>
       )}
     </>

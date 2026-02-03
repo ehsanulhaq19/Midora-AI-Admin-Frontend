@@ -3,16 +3,18 @@
  * Combines all English translation modules
  */
 
-import { common } from './common'
-import { welcome } from './welcome'
-import { dashboard } from './dashboard'
-import { users } from './users'
-import { payments } from './payments'
-import { admin } from './admin'
-import { modelConfiguration } from './modelConfiguration'
+import { common } from "./common";
+import { welcome } from "./welcome";
+import { dashboard } from "./dashboard";
+import { users } from "./users";
+import { payments } from "./payments";
+import { admin } from "./admin";
+import { modelConfiguration } from "./modelConfiguration";
+import { reports } from "./reports";
+import { midora } from "./midora-products";
 
 
-import { signup } from './login'
+import { signup } from "./login";
 
 export const enTranslations = {
   common,
@@ -21,8 +23,8 @@ export const enTranslations = {
   signup,
   users,
   admin,
-  payments
-  ,
-  modelConfiguration
-}
-
+  reports,
+  payments,
+  modelConfiguration,
+  midora
+};

@@ -20,7 +20,6 @@ const CustomInput: React.FC<CustomInputProps> = ({
   withIcon = false,
   icon,
   onIconClick,
-  type,
   useDatePicker,
   ...props
 }) => {
@@ -28,7 +27,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
   const [showPicker, setShowPicker] = useState(false);
   const defaultClassNames = getDefaultClassNames();
 
-  const isDateInput = type === "date" || useDatePicker;
+  const isDateInput = props.type === "date" || useDatePicker;
 
   return (
     <div className={`relative ${fullWidth ? "w-full" : "w-[360px]"}`}>
