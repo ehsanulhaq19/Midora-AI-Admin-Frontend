@@ -27,7 +27,9 @@ export default function ForgotPassword() {
     onSubmit: (values) => {
       forgotMutation.mutate(values, {
         onSuccess: () => {
-          router.push("/login/new-password");
+          router.push(
+            `/login/new-password?email=${encodeURIComponent(values.email)}`,
+          );
         },
       });
     },

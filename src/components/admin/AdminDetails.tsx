@@ -7,6 +7,10 @@ import { CustomSelect } from "../common/Input/CustomSelect";
 import CustomToggle from "../common/Input/CustomToggle";
 import CustomButton from "../common/Button/CustomButton";
 import EditIcon from "@/icons/edit-icon";
+import dayjs from "dayjs";
+import localizedFormat from "dayjs/plugin/localizedFormat";
+
+dayjs.extend(localizedFormat);
 
 type Props = {
   user: any | null;
@@ -16,16 +20,17 @@ type Props = {
 export default function AdminDetails({ user, isDark }: Props) {
   const { t } = useTranslation();
   const d = user ?? {};
-  const status = user?.status || "Paid";
+  console.log(d);
+  const status = d?.is_active ? "active" : "inactive";
 
   // Determine color classes
   let colorClass = "";
   let bulletColor = "";
-  if (status === "Paid") {
+  if (status === "active") {
     colorClass =
       "text-[var(--Color-Text-Text-Success,#30D5C8)] bg-[var(--Color-Surface-Surface-Success)]";
     bulletColor = "#30D5C8";
-  } else if (status === "Abusive") {
+  } else if (status === "inactive") {
     colorClass =
       "text-[var(--Color-Text-Text-Warning,#f40)] bg-[var(--Color-Surface-Surface-Error)]";
     bulletColor = "#f40";
@@ -40,7 +45,11 @@ export default function AdminDetails({ user, isDark }: Props) {
       <div className="flex items-start gap-6 relative">
         <div className="w-[84px] h-[84px]  rounded-full self-center bg-gray-300 overflow-hidden">
           <img
-            src={`https://i.pravatar.cc/150?u=${user?.username || "John"}`}
+            src={
+              d?.profile_picture
+                ? d?.profile_picture
+                : "https://www.gravatar.com/avatar/?d=mp"
+            }
             alt={user?.name || "John Doe"}
             className="w-full h-full object-cover"
           />
@@ -52,7 +61,7 @@ export default function AdminDetails({ user, isDark }: Props) {
         <div className="flex flex-col md:flex-row gap-4 self-center">
           <div className="flex flex-col gap-2 items-start">
             <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] whitespace-normal text-[24px] font-normal leading-[24px] tracking-[-1.2px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-              {user?.name || "John Doe"}
+              {d?.first_name || "John Doe"} {d?.last_name || ""}
             </p>
 
             <span className="text-[var(--tokens-color-text-text-inactive-2,rgba(41,50,65,0.5))] font-[Poppins] text-[16px] font-normal leading-[22.4px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
@@ -68,7 +77,8 @@ export default function AdminDetails({ user, isDark }: Props) {
                 fill={bulletColor}
               />
               <span className="text-inherit text-[15px] font-medium leading-[20px] font-['Public_Sans']">
-                {status}
+                {status.charAt(0).toUpperCase() + status.slice(1) ||
+                  "Successful"}
               </span>
             </div>
           </div>
@@ -101,7 +111,8 @@ export default function AdminDetails({ user, isDark }: Props) {
             >
               <BulletCircleBlack width="6px" height="6px" fill={bulletColor} />
               <span className="overflow-hidden  text-center truncate font-[Public Sans] text-[15px] font-medium leading-[20px]">
-                {d.status ?? "Successful"}
+                {status.charAt(0).toUpperCase() + status.slice(1) ||
+                  "Successful"}
               </span>
             </div>
           </div>
@@ -111,7 +122,9 @@ export default function AdminDetails({ user, isDark }: Props) {
               {t("admin.columns.activeSince")}
             </p>
             <p className="text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[14px] font-bold leading-normal dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
-              {d.activeSince ?? "Aug 28, 2023 2:40 PM"}
+              {d.created_at
+                ? dayjs(d.created_at).format("MMM D, YYYY h:mm A")
+                : "—"}
             </p>
           </div>
 

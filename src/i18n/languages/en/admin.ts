@@ -12,6 +12,7 @@ export const admin = {
     filters: {
         allUsers: 'All Users',
         sortBy: 'Sort By',
+        status: "Status",
     }
 ,
     permissions: {

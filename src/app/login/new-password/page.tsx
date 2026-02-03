@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import CustomButton from "@/components/common/Button/CustomButton";
 import CustomInput from "@/components/common/Input/CustomInput";
 import { useTranslation } from "@/hooks/use-language";
@@ -7,16 +8,30 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useRouter } from "next/navigation";
 import { useTheme } from "@/hooks/use-theme";
+import { useResetPassword } from "@/api/hooks/useAuth";
+
+export interface ResetPasswordRequest {
+  email: string;
+  otp_code: string;
+  new_password: string;
+}
 
 export default function ResetPassword() {
   const { t } = useTranslation();
   const router = useRouter();
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
+  const searchParams = useSearchParams();
+  const email = searchParams.get("email") || "";
+
+  const resetPasswordMutation = useResetPassword(); // your API hook
 
   const formik = useFormik({
-    initialValues: { password: "", confirmPassword: "" },
+    initialValues: { otp: "", password: "", confirmPassword: "" },
     validationSchema: Yup.object({
+      otp: Yup.string()
+        .required("OTP is required")
+        .matches(/^\d+$/, "OTP must be numeric"),
       password: Yup.string()
         .required("Password is required")
         .min(8, "Password must be at least 8 characters"),
@@ -24,20 +39,33 @@ export default function ResetPassword() {
         .oneOf([Yup.ref("password")], "Passwords must match")
         .required("Confirm password is required"),
     }),
-    onSubmit: (values) => {
-      // TODO: call API to set the new password
-      router.push("/login");
+    onSubmit: async (values) => {
+      try {
+        const payload: ResetPasswordRequest = {
+          email: email,
+          otp_code: values.otp,
+          new_password: values.password,
+        };
+        await resetPasswordMutation.mutateAsync(payload);
+        router.push("/login");
+      } catch (err) {
+        console.error(err);
+      }
     },
   });
 
   return (
     <div className="relative h-full w-full">
-      {/* Background with dark mode support */}
+      {/* Background image with overlay */}
       <div className="absolute inset-0">
         <div
           className="absolute inset-0 bg-cover bg-center"
-           style={{
-            backgroundImage: `url(${isDark ? "/admin/img/dark-auth.jpg" : "/admin/img/background-auth.png"})`,
+          style={{
+            backgroundImage: `url(${
+              isDark
+                ? "/admin/img/dark-auth.jpg"
+                : "/admin/img/background-auth.png"
+            })`,
           }}
         />
         <div className="absolute inset-0 dark:bg-black/50" />
@@ -45,7 +73,6 @@ export default function ResetPassword() {
 
       {/* Content */}
       <div className="relative h-screen grid place-items-center">
-        {/* Header / Logo */}
         <header className="absolute top-[37px] left-[44px] w-auto h-[60px]">
           <div className="max-w-7xl mx-auto">
             <div className="flex justify-center md:justify-start">
@@ -68,7 +95,6 @@ export default function ResetPassword() {
           </div>
         </header>
 
-        {/* Form Card */}
         <div className="flex flex-col items-center justify-center gap-[36px] w-full max-w-[408px] p-[24px] rounded-[24px]">
           <h2 className="app-text-secondary text-center font-[Poppins] text-[36px] font-light leading-[36px] tracking-[-1.8px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]">
             {t("signup.setNewPasswordTitle")}
@@ -78,6 +104,29 @@ export default function ResetPassword() {
             onSubmit={formik.handleSubmit}
             className="flex w-full flex-col gap-[20px] items-center"
           >
+            {/* OTP Field */}
+            <CustomInput
+              fullWidth
+              type="text"
+              id="otp"
+              name="otp"
+              placeholder={t("signup.otpPlaceholder") || "Enter OTP"}
+              className="!bg-transparent border border-[rgba(31,23,64,0.30)] placeholder:text-[rgba(41,50,65,0.90)]"
+              value={formik.values.otp}
+              onChange={(e) => {
+                // Only allow numbers
+                const numericValue = e.target.value.replace(/\D/g, "");
+                formik.setFieldValue("otp", numericValue);
+              }}
+              onBlur={formik.handleBlur}
+              error={
+                formik.touched.otp && formik.errors.otp
+                  ? String(formik.errors.otp)
+                  : undefined
+              }
+            />
+
+            {/* New Password */}
             <CustomInput
               fullWidth
               type="password"
@@ -95,6 +144,7 @@ export default function ResetPassword() {
               }
             />
 
+            {/* Confirm Password */}
             <CustomInput
               fullWidth
               type="password"
