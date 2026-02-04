@@ -49,6 +49,12 @@ export interface ForgotPasswordRequest {
     email: string
 }
 
+export interface ResetPasswordRequest {
+    email: string
+    otp_code: string
+    new_password: string
+}
+
 export interface ForgotPasswordResponse {
     success: boolean
     data: {

@@ -99,7 +99,7 @@ export default function CustomDrawer({
 
       {/* Drawer */}
       <aside
-        className={`absolute  overflow-x-hidden right-0 top-0 h-screen overflow-y-auto mb-24 max-w-[665px] w-full md:m-4 bg-[var(--tokens-color-surface-surface-primary,#fff)] rounded-[20px] p-10 flex flex-col items-start gap-9 shadow-xl transform transition-transform duration-300 ${
+        className={`absolute overflow-x-hidden right-0 top-0 h-full overflow-y-auto mb-24 max-w-[665px] w-full md:m-4 bg-[var(--tokens-color-surface-surface-primary,#fff)] rounded-[20px] p-10 flex flex-col items-start gap-9 shadow-xl transform transition-transform duration-300 ${
           visible && !closing ? "translate-x-0" : "translate-x-full"
         } ${className ?? ""}`}
         role="dialog"
@@ -111,6 +111,7 @@ export default function CustomDrawer({
             id="custom-drawer-title"
             className="
   text-[var(--Color-Text-Text-Secondary,#1F1740)]
+  dark:text-[var(--Color-Text-Text-Neutral,#FFF)]
   font-[Poppins]
   text-[24px]
   font-normal

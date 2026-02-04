@@ -79,7 +79,7 @@ export default function Users() {
       accessorKey: "name",
       cell: (info: any) => (
         <div className="flex items-start gap-2">
-          <div className="w-[40px] h-[40px]  rounded-full border border-[rgba(0,0,0,0)] bg-gray-300 overflow-hidden">
+          <div className="w-[40px] h-[40px]  rounded-full border border-[rgba(0,0,0,0)] bg-gray-300 overflow-hidden  hidden sm:block">
             <img
               src={`https://i.pravatar.cc/150?u=${info.getValue()}`}
               alt="User Avatar"
@@ -229,11 +229,11 @@ export default function Users() {
                   onClick: () => console.log("Delete", info.row.original),
                 },
                 {
-                  label: "Profile",
+                  label: t("users.profile"),
                   onClick: () => {
-                    // setSelectedUser(info.row.original);
-                    // setIsProfileModalOpen(true);
-                    onClick: () => console.log("Profile", info.row.original);
+                    setSelectedUser(info.row.original);
+                    setIsProfileModalOpen(true);
+                    // onClick: () => console.log("Profile", info.row.original);
                   },
                 },
               ]}
@@ -279,12 +279,14 @@ export default function Users() {
             <div className="flex items-start gap-5">
               <CustomSelect
                 variant="secondary"
+                defaultValue={"last7days"}
                 options={[
                   { value: "last7days", label: t("users.filters.allUsers") },
                 ]}
               />
               <CustomSelect
                 variant="secondary"
+                placeholder={t("users.filters.sortBy")}
                 options={[
                   { value: "last7days", label: t("users.filters.sortBy") },
                 ]}

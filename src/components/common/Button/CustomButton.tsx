@@ -11,7 +11,7 @@ interface CustomButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement
 const CustomButton: React.FC<CustomButtonProps> = ({
   children,
   variant = "primary",
-  fullWidth = false,
+  fullWidth = true,
   isAnchorTag = false,
   isLoading = false,
   className = "",
@@ -31,7 +31,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
     case "primary":
     default:
       variantClasses =
-        "bg-surface-button-active dark:bg-[var(--tokens-color-icon-surface-icon-accent)] text-[var(--tokens-color-surface-surface-primary)] px-[74px] py-[18px] text-base font-SF-Pro font-normal leading-normal tracking-[-0.03em]";
+        "bg-surface-button-active dark:bg-[var(--Color-Icon-Surface-Icon-Accent)] text-[var(--tokens-color-surface-surface-primary)] px-[74px] py-[18px] text-base font-SF-Pro font-normal leading-normal tracking-[-0.03em]";
       break;
   }
 
@@ -70,6 +70,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
         hover:opacity-90
         active:scale-[0.98]
         disabled:opacity-50
+        whitespace-nowrap
         disabled:cursor-not-allowed
         ${variantClasses}
         ${isLoading ? "opacity-50 cursor-not-allowed" : ""}

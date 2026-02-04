@@ -58,7 +58,7 @@ export const GroupWrapper: React.FC<GroupWrapperProps> = ({ className }) => {
               <img
                 className="absolute w-[22px] sm:w-[26px] md:w-[30px] h-[22px] sm:h-[26px] md:h-[30px] top-[6px] sm:top-[8px] md:top-[9px] left-2 sm:left-3 object-cover rounded-full"
                 alt="User avatar"
-                src="/img/ellipse-27.png"
+                src="/admin/img/ellipse-27.png"
               />
               <p className="absolute top-[6px] sm:top-[9px] md:top-[10px] left-[36px] sm:left-[38px] md:left-[48px] right-2 sm:right-3 font-SF-Pro font-medium text-black text-[9px] sm:text-[11px] md:text-[12px] tracking-[0] leading-[1.3]">
                 There's a problem in our sales funnel. I'm
@@ -199,7 +199,7 @@ export const GroupWrapper: React.FC<GroupWrapperProps> = ({ className }) => {
               <img
                 className="w-[33px] h-[33px] object-cover rounded-full mr-3 flex-shrink-0"
                 alt="User avatar"
-                src="/img/ellipse-27.png"
+                src="/admin/img/ellipse-27.png"
               />
               <p className="font-SF-Pro font-medium text-black text-[13.1px] tracking-[0] leading-[1.3] pt-1">
                 There's a problem in our sales funnel. I'm

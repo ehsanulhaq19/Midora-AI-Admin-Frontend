@@ -3,7 +3,6 @@
 import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAppSelector } from "@/store/hooks";
-import { Spinner } from "@/components/ui/loaders";
 import MidoraIcon from "@/icons/midora-icon";
 import { tokenManager } from "@/lib/token-manager";
 import { useInitializeAuth } from "@/api/hooks/useAuth";

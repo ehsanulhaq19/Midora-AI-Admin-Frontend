@@ -48,15 +48,15 @@ export default function ModelComponent({ modelConfigurationData }: any) {
           <div
             className={`w-full cursor-pointer py-6
                        border-t border-b
-                       border-[var(--Color-Border-Border-Inactive,rgba(41,50,65,0.1))] ${selectedModel === model.id ? "bg-[#F4F5F5] p-4 rounded-2xl my-4" : ""}`}
+                       border-[var(--Color-Border-Border-Inactive,rgba(41,50,65,0.1))] ${selectedModel === model.id ? "bg-[#F4F5F5] dark:bg-[var(--tokens-color-surface-surface-neutral)]  p-4 rounded-2xl my-4" : ""}`}
             onClick={() =>
               setSelectedModel(selectedModel === model.id ? null : model.id)
             }
           >
             <div
-              className={`flex items-center justify-between ${selectedModel === model.id ? "bg-[#EAEBEC] rounded-xl px-3 py-2" : ""}`}
+              className={`flex items-center justify-between ${selectedModel === model.id ? "bg-[#EAEBEC] dark:bg-[var(--tokens-color-surface-surface-neutral)]  rounded-xl px-3 py-2" : ""}`}
             >
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4 ">
                 <img
                   src={model.icon}
                   alt={model.model}
@@ -65,7 +65,7 @@ export default function ModelComponent({ modelConfigurationData }: any) {
                 <p
                   className="text-[var(--tokens-color-text-text-primary,rgba(41,50,65,0.9))]
                             font-[Poppins] text-[16px] font-medium
-                            leading-[16px] tracking-[-0.8px]"
+                            leading-[16px] tracking-[-0.8px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)] "
                 >
                   {model.model}
                 </p>
@@ -108,14 +108,14 @@ export default function ModelComponent({ modelConfigurationData }: any) {
                     {/* Sub Model Name */}
                     <p
                       onClick={(e) => e.stopPropagation()}
-                      className="text-[var(--tokens-color-text-text-primary,rgba(41,50,65,0.9))] font-[Poppins] text-[16px] font-medium leading-[16px] tracking-[-0.8px]"
+                      className="text-[var(--tokens-color-text-text-primary,rgba(41,50,65,0.9))] font-[Poppins] text-[16px] font-medium leading-[16px] tracking-[-0.8px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]"
                     >
                       {subModel.name}
                     </p>
                     <div className="flex items-center gap-4">
                       <button
                         onClick={(e) => e.stopPropagation()}
-                        className="px-[10px] py-[6px] flex items-center justify-center rounded-[16px] border-[1.5px] border-[rgba(0,0,0,0)] bg-[var(--Color-Surface-Surface-Neutral,rgba(41,50,65,0.05))] overflow-hidden text-center text-ellipsis text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[14px] font-normal leading-[19.6px]"
+                        className="px-[10px] py-[6px] flex items-center justify-center rounded-[16px] border-[1.5px] border-[rgba(0,0,0,0)] bg-[var(--Color-Surface-Surface-Neutral,rgba(41,50,65,0.05))] overflow-hidden text-center text-ellipsis text-[var(--Color-Text-Text-Secondary,#1F1740)] font-[Poppins] text-[14px] font-normal leading-[19.6px] dark:text-[var(--Color-Text-Text-Neutral,#FFF)]"
                       >
                         {subModel.status}
                       </button>
@@ -142,7 +142,7 @@ export default function ModelComponent({ modelConfigurationData }: any) {
       ))}
       {drawerOpen && (
         <CustomDrawer
-          title={"Model Details"}
+          title={t('common.details')}
           open={drawerOpen}
           onClose={() => setDrawerOpen(false)}
         >

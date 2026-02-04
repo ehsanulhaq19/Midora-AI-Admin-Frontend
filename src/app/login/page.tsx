@@ -58,13 +58,13 @@ export default function SignupPage() {
               <img
                 className="block dark:hidden w-full aspect-[5.19] object-cover"
                 alt="Midora AI Logo"
-                src="/img/logo.png"
+                src="/admin/img/logo.png"
               />
 
               <img
                 className="hidden dark:block w-full object-cover"
                 alt="Midora AI Logo"
-                src="/img/dark-logo-text.png"
+                src="/admin/img/dark-logo-text.png"
               />
             </a>
           </div>

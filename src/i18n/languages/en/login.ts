@@ -12,6 +12,7 @@ export const signup = {
   emailPlaceholder: 'Write your registered email',
   sendEmail: 'Send Email',
   setNewPasswordTitle: 'Set New Password',
+  otpPlaceholder: 'Enter OTP',
   resetPasswordTitle: 'Reset Password',
   confirmPasswordPlaceholder: 'Confirm Password',
   setPasswordButton: 'Set Password',
