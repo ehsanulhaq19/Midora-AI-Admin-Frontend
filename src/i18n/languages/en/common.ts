@@ -2,8 +2,6 @@
  * English translations - Common terms
  */
 
-import { all } from "axios";
-
 export const common = {
   loading: "Loading...",
   error: "Error",
@@ -46,6 +44,10 @@ export const common = {
   midoraProducts: "Midora Products",
   reports: "Reports",
   actions: "Actions",
+  activate: "Activate",
+  deactivate: "Deactivate",
+  noData: "No data available",
+  noModels: "No models available",
   inputs: {
     emailPlaceholder: "Enter your email",
     passwordPlaceholder: "Enter your password",

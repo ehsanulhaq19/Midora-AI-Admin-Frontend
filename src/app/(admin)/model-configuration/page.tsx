@@ -1,53 +1,21 @@
 "use client";
+import { useEffect, useRef } from "react";
 import ModelComponent from "@/components/model-configuration/modlesComponent";
 import HeadingButton from "@/components/ui/heading_button";
 import { useTranslation } from "@/hooks/use-language";
-
-const modelConfigurationData = [
-  {
-    id: 1,
-    model: "Claude",
-    icon: "/admin/img/claude.svg",
-    status: "Active",
-    subModels: [
-      { name: "Sonnet 4", status: "Active" },
-      { name: "Camelia", status: "Inactive" },
-    ],
-  },
-  {
-    id: 2,
-    model: "Open AI",
-    icon: "/admin/img/openAi.svg",
-    status: "Inactive",
-    subModels: [
-      { name: "Gpt 4", status: "Active" },
-      { name: "Gpt 5", status: "Inactive" },
-    ],
-  },
-  {
-    id: 3,
-    model: "Gemini",
-    icon: "/admin/img/gemini.svg",
-    status: "Active",
-    subModels: [
-      { name: "Gemini 2.5", status: "Active" },
-      { name: "Gemini 3.5", status: "Inactive" },
-    ],
-  },
-  {
-    id: 4,
-    model: "DeepSeek",
-    icon: "/admin/img/deepseak.svg",
-    status: "Inactive",
-    subModels: [
-      { name: "DeepSeek 2.1", status: "Active" },
-      { name: "DeepSeek 3.1", status: "Inactive" },
-    ],
-  },
-];
+import { useServiceProvider } from "@/hooks/use-service-provider";
 
 export default function ModelConfiguration() {
   const { t } = useTranslation();
+  const { providers, loading, error, fetchProviders, toggleModelStatus } = useServiceProvider();
+  const hasFetched = useRef(false);
+
+  useEffect(() => {
+    if (!hasFetched.current) {
+      hasFetched.current = true;
+      fetchProviders();
+    }
+  }, [fetchProviders]);
 
   return (
     <>
@@ -55,6 +23,13 @@ export default function ModelConfiguration() {
       <div className="mb-[56px]">
         <HeadingButton heading={t("modelConfiguration.title")} />
       </div>
+
+      {/* Error Message */}
+      {error && (
+        <div className="mb-[24px] p-4 bg-red-100 border border-red-400 text-red-700 rounded">
+          <p>{error}</p>
+        </div>
+      )}
 
       {/* Model Configuration Info */}
       <div className="mb-[24px] flex w-full items-start justify-between">
@@ -66,8 +41,28 @@ export default function ModelConfiguration() {
         </p>
       </div>
 
+      {/* Loading State */}
+      {loading && (
+        <div className="flex items-center justify-center py-12">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+        </div>
+      )}
+
       {/* Models Component */}
-      <ModelComponent modelConfigurationData={modelConfigurationData} />
+      {!loading && providers.length > 0 && (
+        <ModelComponent 
+          providers={providers} 
+          onRefresh={fetchProviders}
+          onToggleModel={toggleModelStatus}
+        />
+      )}
+
+      {/* Empty State */}
+      {!loading && providers.length === 0 && !error && (
+        <div className="text-center py-12">
+          <p className="text-gray-600">{t("common.noData") || "No providers found"}</p>
+        </div>
+      )}
     </>
   );
 }
